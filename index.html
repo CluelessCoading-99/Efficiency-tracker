@@ -54,6 +54,7 @@
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
     .full-width { width: 100%; margin-top: 6px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
 
     /* Top Bar */
     .top-bar {
@@ -104,41 +105,23 @@
 
     /* View Tabs */
     .view-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: rgba(15, 23, 36, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 5px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(15, 23, 36, 0.92); border: 1px solid var(--border); border-radius: 14px; padding: 5px;
     }
     .view-tab-btn {
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      padding: 9px 12px; border-radius: 10px; background: transparent; color: var(--muted);
+      font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .view-tab-btn.active {
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(16, 185, 129, 0.16));
-      border: 1px solid var(--border-cyan);
-      color: var(--text);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-cyan); color: var(--text); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     /* Period Strip */
     .period-strip {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 10px 7px 14px;
-      background: rgba(15, 23, 36, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      margin-bottom: 14px;
+      padding: 7px 10px 7px 14px; background: rgba(15, 23, 36, 0.92); border: 1px solid var(--border);
+      border-radius: 13px; margin-bottom: 14px;
     }
     .period-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
     .date-controls { display: flex; gap: 6px; align-items: center; flex: 1; max-width: 390px; margin-left: auto; min-width: 0; }
@@ -202,63 +185,26 @@
     .billing-section { margin: 10px 0 8px; }
     .billing-toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     .billing-pill-btn {
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--surface-inset);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.83rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
+      padding: 10px 12px; border-radius: 11px; background: var(--surface-inset); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.83rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .billing-pill-btn.active-retail {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(52, 211, 153, 0.55);
-      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.55); color: var(--emerald-bright);
       box-shadow: 0 2px 10px rgba(16, 185, 129, 0.14);
     }
     .billing-pill-btn.active-warranty {
-      background: rgba(251, 113, 133, 0.16);
-      border-color: rgba(251, 113, 133, 0.55);
-      color: #fda4af;
+      background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.55); color: #fda4af;
       box-shadow: 0 2px 10px rgba(251, 113, 133, 0.14);
     }
 
-    /* Card-level One-Click Billing Toggle Pill */
     .billing-card-btn {
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.45;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.02em; line-height: 1.45; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
     }
-    .billing-card-btn.retail {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.36);
-      color: var(--emerald-bright);
-    }
-    .billing-card-btn.retail:hover {
-      background: rgba(16, 185, 129, 0.24);
-      border-color: rgba(52, 211, 153, 0.65);
-    }
-    .billing-card-btn.warranty {
-      background: rgba(251, 113, 133, 0.15);
-      border: 1px solid rgba(251, 113, 133, 0.42);
-      color: #fda4af;
-    }
-    .billing-card-btn.warranty:hover {
-      background: rgba(251, 113, 133, 0.25);
-      border-color: rgba(251, 113, 133, 0.7);
-    }
+    .billing-card-btn.retail { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.36); color: var(--emerald-bright); }
+    .billing-card-btn.retail:hover { background: rgba(16, 185, 129, 0.24); border-color: rgba(52, 211, 153, 0.65); }
+    .billing-card-btn.warranty { background: rgba(251, 113, 133, 0.15); border: 1px solid rgba(251, 113, 133, 0.42); color: #fda4af; }
+    .billing-card-btn.warranty:hover { background: rgba(251, 113, 133, 0.25); border-color: rgba(251, 113, 133, 0.7); }
 
     /* Backup Banner */
     .backup-banner {
@@ -315,65 +261,23 @@
 
     /* Report Top Bar & Pie Charts */
     .report-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow-card);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow-card);
     }
     .report-toolbar-title { font-size: 0.95rem; font-weight: 800; color: var(--text); }
     .report-toolbar-sub { font-size: 0.76rem; color: var(--muted); margin-top: 1px; }
 
-    .report-layout {
-      display: grid;
-      grid-template-columns: 196px 1fr;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .pie-wrap {
-      position: relative;
-      width: 186px;
-      height: 186px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .pie-svg {
-      width: 186px;
-      height: 186px;
-      transform: rotate(-90deg);
-      overflow: visible;
-    }
-    .pie-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      text-align: center;
-    }
+    .report-layout { display: grid; grid-template-columns: 196px 1fr; gap: 16px; align-items: center; margin-bottom: 14px; }
+    .pie-wrap { position: relative; width: 186px; height: 186px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+    .pie-svg { width: 186px; height: 186px; transform: rotate(-90deg); overflow: visible; }
+    .pie-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
     .pie-center-num { font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--text); }
     .pie-center-lbl { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-top: 2px; }
 
     .report-legend { display: flex; flex-direction: column; gap: 8px; }
     .legend-card {
-      background: var(--surface-inset);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: var(--surface-inset); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .legend-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .legend-swatch { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
@@ -386,25 +290,14 @@
     .report-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-inset); }
     .report-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
     .report-table th {
-      padding: 9px 11px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 23, 36, 0.75);
-      white-space: nowrap;
+      padding: 9px 11px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); border-bottom: 1px solid var(--border); background: rgba(15, 23, 36, 0.75); white-space: nowrap;
     }
     .report-table td { padding: 9px 11px; border-bottom: 1px solid rgba(148, 163, 184, 0.09); color: var(--text-secondary); white-space: nowrap; }
     .report-table tr:last-child td { border-bottom: none; }
     .report-table tfoot td {
-      padding: 9px 11px;
-      font-weight: 800;
-      color: var(--text);
-      background: rgba(15, 23, 36, 0.85);
-      border-top: 1px solid var(--border-strong);
-      white-space: nowrap;
+      padding: 9px 11px; font-weight: 800; color: var(--text);
+      background: rgba(15, 23, 36, 0.85); border-top: 1px solid var(--border-strong); white-space: nowrap;
     }
 
     /* Form & Checklists */
@@ -443,9 +336,16 @@
     .search-scope-note button { background: transparent; color: var(--cyan); padding: 2px 6px; font-size: 0.75rem; text-decoration: underline; }
     .batch-bar {
       background: rgba(34, 211, 238, 0.1); border: 1px solid var(--border-cyan); border-radius: 12px;
-      padding: 9px 12px; margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px 12px; margin-bottom: 11px; display: flex; flex-direction: column; gap: 8px;
     }
-    .print-sheet-header { display: none; }
+    .batch-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .batch-history-toggle {
+      display: inline-flex; flex-direction: row; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 700; color: var(--cyan); cursor: pointer;
+    }
+    .batch-history-toggle input { width: 16px; height: 16px; accent-color: var(--cyan); cursor: pointer; }
+
+    .print-sheet-header, .print-vehicle-history { display: none; }
 
     .job-list { display: flex; flex-direction: column; gap: 10px; }
     .job-item { background: rgba(9, 15, 24, 0.95); border: 1px solid var(--border); border-left-width: 4px; border-radius: 15px; padding: 13px 14px; transition: border-color 0.15s ease; }
@@ -546,10 +446,7 @@
     .toast-action { background: rgba(34, 211, 238, 0.16); border: 1px solid var(--cyan); color: var(--cyan); padding: 4px 10px; font-size: 0.78rem; border-radius: 8px; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    @media (max-width: 540px) {
-      .report-layout { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 540px) { .report-layout { grid-template-columns: 1fr; } }
     @media (max-width: 480px) {
       .period-strip { flex-wrap: wrap; padding: 8px 10px; }
       .date-controls { max-width: 100%; flex-basis: 100%; flex-wrap: wrap; }
@@ -581,7 +478,13 @@
       .speech-bubble { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; font-weight: 500; }
       .speech-bubble::before { display: none !important; }
 
-      /* Report Print Mode */
+      body.print-include-history .print-vehicle-history { display: block !important; margin-top: 10px; padding-top: 9px; border-top: 1px dashed #94a3b8; }
+      .print-vh-title { font-size: 8.8pt; font-weight: 800; color: #111; margin-bottom: 5px; }
+      .print-vh-table { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
+      .print-vh-table th, .print-vh-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; color: #111; vertical-align: top; }
+      .print-vh-table th { background: #f1f5f9 !important; font-weight: 700; }
+      .print-vh-empty { font-size: 8.5pt; color: #475569; font-style: italic; }
+
       body.print-report-mode #jobLogCard { display: none !important; }
       body.print-report-mode #reportView { display: flex !important; flex-direction: column !important; }
       body.print-report-mode #reportView .card { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
@@ -629,25 +532,17 @@
         <div id="backupReminderText" class="backup-banner-text">It's backup day! Save a JSON backup copy of your jobs so you never lose your hours.</div>
       </div>
       <div class="backup-banner-actions">
-        <button type="button" onclick="triggerBackupFromBanner()" class="btn-amber">Backup JSON Now</button>
-        <button type="button" onclick="openJsonInfoSplash()" class="btn-secondary">How Backup Works</button>
+        <button type="button" onclick="performJsonBackup()" class="btn-amber">Backup JSON Now</button>
+        <button type="button" onclick="toggleModal('jsonInfoSplash', true)" class="btn-secondary">How Backup Works</button>
         <button type="button" onclick="dismissBackupBannerToday()" class="btn-secondary">Remind Later</button>
       </div>
     </div>
 
-    <!-- Period Strip Shared Across Views -->
     <div class="period-strip" role="group" aria-label="Reporting Month and Year">
       <span class="period-label">Period</span>
       <div class="date-controls">
         <button type="button" class="period-nav-btn" onclick="shiftMonth(-1)" title="Previous month" aria-label="Previous month">‹</button>
-        <div class="period-month-wrap">
-          <select id="monthSelect" aria-label="Select Month">
-            <option value="0">January</option><option value="1">February</option><option value="2">March</option>
-            <option value="3">April</option><option value="4">May</option><option value="5">June</option>
-            <option value="6">July</option><option value="7">August</option><option value="8">September</option>
-            <option value="9">October</option><option value="10">November</option><option value="11">December</option>
-          </select>
-        </div>
+        <div class="period-month-wrap"><select id="monthSelect" aria-label="Select Month"></select></div>
         <div class="year-box-wrapper">
           <select id="yearSelect" aria-label="Select Year"></select>
           <button type="button" id="addYearBtn" onclick="requestAddNextYear()" class="year-add-inside-btn" title="Add next year" aria-label="Add next year">+</button>
@@ -657,14 +552,13 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
     <nav class="view-tabs" aria-label="Workspace Views">
       <button type="button" id="tabTrackerBtn" class="view-tab-btn active" onclick="switchView('tracker')">📋 Tracker &amp; Log</button>
       <button type="button" id="tabReportBtn" class="view-tab-btn" onclick="switchView('report')">🥧 Monthly Report</button>
     </nav>
 
     <!-- TRACKER VIEW -->
-    <div id="trackerView" style="display:flex; flex-direction:column; gap:14px;">
+    <div id="trackerView" class="stack">
       <section id="telemetryCard" class="card">
         <div class="telemetry-top-grid">
           <div class="kpi-box amber-border">
@@ -685,41 +579,19 @@
             <span id="chartTargetLabel">Target: 0.0h</span>
           </div>
           <div class="bar-chart-row">
-            <div class="bar-meta tabular">
-              <span>Called / Requested</span>
-              <strong id="reqSubtext">0.0 / 0.0 hrs</strong>
-            </div>
-            <div class="bar-track">
-              <div id="reqBar" class="bar-fill-req" style="width: 0%"></div>
-              <div class="bar-target-marker" aria-hidden="true"></div>
-            </div>
+            <div class="bar-meta tabular"><span>Called / Requested</span><strong id="reqSubtext">0.0 / 0.0 hrs</strong></div>
+            <div class="bar-track"><div id="reqBar" class="bar-fill-req" style="width:0%"></div><div class="bar-target-marker" aria-hidden="true"></div></div>
           </div>
           <div class="bar-chart-row">
-            <div class="bar-meta tabular">
-              <span>Sold / Given</span>
-              <strong id="givenSubtext">0.0 / 0.0 hrs</strong>
-            </div>
-            <div class="bar-track">
-              <div id="givenBar" class="bar-fill-given" style="width: 0%"></div>
-              <div class="bar-target-marker" aria-hidden="true"></div>
-            </div>
+            <div class="bar-meta tabular"><span>Sold / Given</span><strong id="givenSubtext">0.0 / 0.0 hrs</strong></div>
+            <div class="bar-track"><div id="givenBar" class="bar-fill-given" style="width:0%"></div><div class="bar-target-marker" aria-hidden="true"></div></div>
           </div>
         </div>
 
         <div class="summary-grid tabular" role="group" aria-label="Working Days and Target Summary">
-          <div>
-            <span class="label">Working Days</span>
-            <strong id="baseDaysDisplay">0</strong>
-            <span id="netDaysSub" class="summary-sub"></span>
-          </div>
-          <div>
-            <span class="label">Adj. Target</span>
-            <strong id="adjTargetDisplay">0.0h</strong>
-          </div>
-          <div id="remainingCell" class="remaining-cell">
-            <span class="label">Remaining to 100%</span>
-            <strong id="remainingHrsDisplay">0.0h</strong>
-          </div>
+          <div><span class="label">Working Days</span><strong id="baseDaysDisplay">0</strong><span id="netDaysSub" class="summary-sub"></span></div>
+          <div><span class="label">Adj. Target</span><strong id="adjTargetDisplay">0.0h</strong></div>
+          <div id="remainingCell" class="remaining-cell"><span class="label">Remaining to 100%</span><strong id="remainingHrsDisplay">0.0h</strong></div>
         </div>
         <div id="bankHolidayNote" class="bank-holiday-note hidden"></div>
       </section>
@@ -748,7 +620,7 @@
           </div>
 
           <div class="categories-section">
-            <span class="sub-options-title">Job Types & Checklists</span>
+            <span class="sub-options-title">Job Types &amp; Checklists</span>
             <div id="categoryCheckboxesContainer" class="main-category-grid"></div>
           </div>
           <div id="dynamicChecklistsContainer"></div>
@@ -784,7 +656,7 @@
               <option value="wip">WIP Number</option>
               <option value="reg">Registration</option>
             </select>
-            <button type="button" id="headerPrintBtn" onclick="printJobs()" class="btn-print" style="padding: 7px 11px; font-size: 0.82rem;" title="Print selected jobs, or the current job list if none are selected">🖨️ Print List</button>
+            <button type="button" id="headerPrintBtn" onclick="printJobs()" class="btn-print" style="padding:7px 11px;font-size:0.82rem;" title="Print selected jobs, or the current job list if none are selected">🖨️ Print List</button>
           </div>
         </div>
 
@@ -799,12 +671,18 @@
         </div>
 
         <div id="batchActionsBar" class="batch-bar hidden">
-          <span id="selectedCountText" style="font-size: 0.84rem; font-weight: 600;">0 jobs selected</span>
-          <div class="batch-bar-actions">
-            <button type="button" onclick="selectAllVisibleJobs()" class="btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;">Select All</button>
-            <button type="button" onclick="clearSelectedJobs()" class="btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;">Clear Selection</button>
-            <button type="button" onclick="deleteSelectedJobs()" class="btn-del" style="padding: 5px 10px; font-size: 0.78rem;">Delete Selected</button>
+          <div class="batch-bar-top">
+            <span id="selectedCountText" style="font-size:0.84rem;font-weight:600;">0 jobs selected</span>
+            <div class="batch-bar-actions">
+              <button type="button" onclick="selectAllVisibleJobs()" class="btn-secondary" style="padding:5px 10px;font-size:0.78rem;">Select All</button>
+              <button type="button" onclick="clearSelectedJobs()" class="btn-secondary" style="padding:5px 10px;font-size:0.78rem;">Clear Selection</button>
+              <button type="button" onclick="deleteSelectedJobs()" class="btn-del" style="padding:5px 10px;font-size:0.78rem;">Delete Selected</button>
+            </div>
           </div>
+          <label class="batch-history-toggle">
+            <input type="checkbox" id="printHistoryCheckbox" />
+            <span>Print vehicle history with WIP</span>
+          </label>
         </div>
 
         <div id="jobList" class="job-list"></div>
@@ -812,7 +690,7 @@
     </div>
 
     <!-- REPORT VIEW -->
-    <div id="reportView" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <div id="reportView" class="hidden stack">
       <div id="printReportHeader" class="print-sheet-header"></div>
 
       <div class="report-toolbar">
@@ -820,45 +698,30 @@
           <div id="reportPeriodSummary" class="report-toolbar-title">Monthly Pie Summary</div>
           <div class="report-toolbar-sub">Automatically updates when you change the Period month or year above</div>
         </div>
-        <button type="button" id="printReportBtn" onclick="printMonthlyReport()" class="btn-print" style="padding: 8px 13px; font-size: 0.83rem;">🖨️ Print Report</button>
+        <button type="button" id="printReportBtn" onclick="printMonthlyReport()" class="btn-print" style="padding:8px 13px;font-size:0.83rem;">🖨️ Print Report</button>
       </div>
 
-      <!-- Chart 1: Work Section Breakdown -->
       <section class="card">
         <div class="list-header">
           <h2 id="reportHeading">Monthly WIP Breakdown</h2>
           <div class="list-header-badges">
-            <button type="button" onclick="openWipChartInfoSplash()" class="info-btn">ⓘ How WIPs Are Allocated</button>
+            <button type="button" onclick="toggleModal('wipChartInfoSplash', true)" class="info-btn">ⓘ How WIPs Are Allocated</button>
             <span id="reportTotalBadge" class="badge tabular">0 WIPs</span>
           </div>
         </div>
-        <p class="hint" style="margin-top:0; margin-bottom:14px;">
+        <p class="hint" style="margin-top:0;margin-bottom:14px;">
           Checks each WIP description for <strong>Sales</strong> (<code>pdi</code>, <code>uci</code>, <code>ucc</code>), <strong>Diagnosis</strong> (<code>inv</code> / <code>investigate</code>), and <strong>Service</strong> (<code>service</code>). Combined WIPs count in each matching section; anything else counts as <strong>Upsell</strong>.
         </p>
-
         <div class="report-layout">
           <div class="pie-wrap">
             <svg id="wipPieSvg" class="pie-svg" viewBox="0 0 120 120" aria-label="Monthly WIP section pie chart"></svg>
-            <div class="pie-center">
-              <span id="pieCenterTotal" class="pie-center-num tabular">0</span>
-              <span class="pie-center-lbl">Distinct WIPs</span>
-            </div>
+            <div class="pie-center"><span id="pieCenterTotal" class="pie-center-num tabular">0</span><span class="pie-center-lbl">Distinct WIPs</span></div>
           </div>
-
           <div id="reportLegend" class="report-legend"></div>
         </div>
-
         <div class="report-table-wrap">
           <table class="report-table tabular">
-            <thead>
-              <tr>
-                <th>Section</th>
-                <th>WIPs</th>
-                <th>Share</th>
-                <th>Req Hrs</th>
-                <th>Given Hrs</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Section</th><th>WIPs</th><th>Share</th><th>Req Hrs</th><th>Given Hrs</th></tr></thead>
             <tbody id="reportTableBody"></tbody>
             <tfoot id="reportTableFoot"></tfoot>
           </table>
@@ -866,42 +729,27 @@
         <p id="reportTotalsNote" class="hint" style="margin-top:10px;"></p>
       </section>
 
-      <!-- Chart 2: Retail vs Warranty / Ext / Used -->
       <section class="card">
         <div class="list-header">
           <h2 id="billingReportHeading">Retail vs. Warranty / Ext / Used</h2>
           <div class="list-header-badges">
-            <button type="button" onclick="openBillingChartInfoSplash()" class="info-btn">ⓘ How Retail &amp; Warranty Work</button>
+            <button type="button" onclick="toggleModal('billingChartInfoSplash', true)" class="info-btn">ⓘ How Retail &amp; Warranty Work</button>
             <span id="billingTotalBadge" class="badge tabular">0 WIPs</span>
           </div>
         </div>
-        <p class="hint" style="margin-top:0; margin-bottom:14px;">
+        <p class="hint" style="margin-top:0;margin-bottom:14px;">
           Splits the month's WIPs by the work type selected when logging or toggled on the job card: <strong>Retail</strong> vs. <strong>Warranty / Ext / Used</strong>.
         </p>
-
         <div class="report-layout">
           <div class="pie-wrap">
             <svg id="billingPieSvg" class="pie-svg" viewBox="0 0 120 120" aria-label="Retail vs Warranty pie chart"></svg>
-            <div class="pie-center">
-              <span id="billingPieCenterTotal" class="pie-center-num tabular">0</span>
-              <span class="pie-center-lbl">Month WIPs</span>
-            </div>
+            <div class="pie-center"><span id="billingPieCenterTotal" class="pie-center-num tabular">0</span><span class="pie-center-lbl">Month WIPs</span></div>
           </div>
-
           <div id="billingLegend" class="report-legend"></div>
         </div>
-
         <div class="report-table-wrap">
           <table class="report-table tabular">
-            <thead>
-              <tr>
-                <th>Work Type</th>
-                <th>WIPs</th>
-                <th>Share</th>
-                <th>Req Hrs</th>
-                <th>Given Hrs</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Work Type</th><th>WIPs</th><th>Share</th><th>Req Hrs</th><th>Given Hrs</th></tr></thead>
             <tbody id="billingTableBody"></tbody>
             <tfoot id="billingTableFoot"></tfoot>
           </table>
@@ -928,14 +776,12 @@
   <!-- CSV Info Splash -->
   <div id="csvInfoSplash" class="modal-backdrop high-z hidden" role="dialog" aria-modal="true">
     <div class="splash-panel left-align">
-      <span class="splash-badge">Excel & CSV Layout Guide</span>
+      <span class="splash-badge">Excel &amp; CSV Layout Guide</span>
       <h2 class="splash-title">How Your Excel File Must Look</h2>
       <p class="splash-copy">Keep your sheet simple with these <strong>5 columns</strong> in order (A–E), using <strong>dot (.) decimals</strong> and plain numbers.</p>
       <div class="excel-preview-wrap">
         <table class="excel-preview-table tabular">
-          <thead>
-            <tr><th>A: Technician</th><th>B: WIP</th><th>C: Date</th><th>D: Requested_Hrs</th><th>E: Given_Hrs</th></tr>
-          </thead>
+          <thead><tr><th>A: Technician</th><th>B: WIP</th><th>C: Date</th><th>D: Requested_Hrs</th><th>E: Given_Hrs</th></tr></thead>
           <tbody>
             <tr><td id="csvPreviewTech1">Richard Harrison</td><td>48291</td><td>2026-11-23</td><td>2.5</td><td>2.5</td></tr>
             <tr><td id="csvPreviewTech2">Richard Harrison</td><td>48304</td><td>2026-11-23</td><td>1.8</td><td>1.5</td></tr>
@@ -947,10 +793,10 @@
         <div class="guide-step"><strong>1. Column A:</strong> Must match the technician in Settings. Other names are ignored.</div>
         <div class="guide-step"><strong>2. Column B:</strong> Numeric WIP. Duplicate WIPs in the file have their hours summed.</div>
         <div class="guide-step"><strong>3. Column C:</strong> YYYY-MM-DD, DD/MM/YYYY or DD-MM-YYYY.</div>
-        <div class="guide-step"><strong>4. Columns D & E:</strong> Plain decimal numbers using <strong>decimal points (.)</strong> rather than commas (e.g. <code>1.6</code>). Make sure your regional options are set to <strong>UK / Great Britain</strong> so Excel and your system output decimal points rather than commas. Leave E blank if pending.</div>
+        <div class="guide-step"><strong>4. Columns D &amp; E:</strong> Plain decimal numbers using <strong>decimal points (.)</strong> rather than commas (e.g. <code>1.6</code>). Make sure your regional options are set to <strong>UK / Great Britain</strong> so Excel and your system output decimal points rather than commas. Leave E blank if pending.</div>
         <div class="guide-step"><strong>5. Save as CSV:</strong> File → Save As → CSV (Comma delimited).</div>
       </div>
-      <div class="splash-actions"><button type="button" onclick="closeCsvInfoSplash()" class="btn-primary">Got It</button></div>
+      <div class="splash-actions"><button type="button" onclick="toggleModal('csvInfoSplash', false)" class="btn-primary">Got It</button></div>
     </div>
   </div>
 
@@ -967,7 +813,7 @@
         <div class="guide-step"><strong>Upsell:</strong> Any job that does not match Sales (PDI / UCI / UCC), Diagnosis, or Service (such as approved follow-up or repair work) is allocated to <strong>Upsell</strong>.</div>
         <div class="guide-step"><strong>Combined Jobs:</strong> If a single job description covers more than one area (for example, <code>Service A + Inv wipers</code> or <code>UCC + Service</code>), it counts in each matching slice so you see every section involved.</div>
       </div>
-      <div class="splash-actions"><button type="button" onclick="closeWipChartInfoSplash()" class="btn-primary">Got It</button></div>
+      <div class="splash-actions"><button type="button" onclick="toggleModal('wipChartInfoSplash', false)" class="btn-primary">Got It</button></div>
     </div>
   </div>
 
@@ -981,7 +827,7 @@
         <div class="guide-step"><strong>Defaults to Retail:</strong> All jobs default to <strong>Retail</strong> automatically unless <strong>Warranty / Ext / Used</strong> is selected when logging the job.</div>
         <div class="guide-step"><strong>Quick Switch Anytime:</strong> You can also click the <strong>Retail</strong> or <strong>Warranty / Ext / Used</strong> pill right on any job card in the Job Log to switch it, and the chart updates immediately.</div>
       </div>
-      <div class="splash-actions"><button type="button" onclick="closeBillingChartInfoSplash()" class="btn-primary">Got It</button></div>
+      <div class="splash-actions"><button type="button" onclick="toggleModal('billingChartInfoSplash', false)" class="btn-primary">Got It</button></div>
     </div>
   </div>
 
@@ -989,14 +835,14 @@
   <div id="jsonInfoSplash" class="modal-backdrop high-z hidden" role="dialog" aria-modal="true">
     <div class="splash-panel left-align">
       <span class="splash-badge">Data Safety Guide</span>
-      <h2 class="splash-title">How JSON Backup & Restore Works</h2>
+      <h2 class="splash-title">How JSON Backup &amp; Restore Works</h2>
       <p class="splash-copy">Your jobs live in this browser. Back up regularly so nothing is lost if cache is cleared.</p>
       <div class="guide-list">
-        <div class="guide-step"><strong>1. Back Up (Tue & Fri):</strong> Click Backup JSON. A file named <code>workshop_backup_YYYY-MM-DD.json</code> downloads.</div>
+        <div class="guide-step"><strong>1. Back Up (Tue &amp; Fri):</strong> Click Backup JSON. A file named <code>workshop_backup_YYYY-MM-DD.json</code> downloads.</div>
         <div class="guide-step"><strong>2. Restore:</strong> Settings → Choose File → Restore JSON. Everything returns.</div>
         <div class="guide-step"><strong>3. Do not edit</strong> the JSON file — just keep the newest copy safe.</div>
       </div>
-      <div class="splash-actions"><button type="button" onclick="closeJsonInfoSplash()" class="btn-primary">Got It</button></div>
+      <div class="splash-actions"><button type="button" onclick="toggleModal('jsonInfoSplash', false)" class="btn-primary">Got It</button></div>
     </div>
   </div>
 
@@ -1004,21 +850,19 @@
   <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-panel">
       <div class="modal-header">
-        <h2>Settings, Import & Export</h2>
-        <button type="button" onclick="closeSettingsModal()" class="close-btn">Done</button>
+        <h2>Settings, Import &amp; Export</h2>
+        <button type="button" onclick="toggleModal('settingsModal', false)" class="close-btn">Done</button>
       </div>
 
       <div class="settings-section">
-        <strong style="font-size: 0.92rem;">Active Technician Profile</strong>
+        <strong style="font-size:0.92rem;">Active Technician Profile</strong>
         <p class="hint">Select your name so CSV imports only load your hours.</p>
-        <div style="margin-top: 8px;">
-          <label>Technician Name <select id="technicianSelect"></select></label>
-        </div>
+        <div style="margin-top:8px;"><label>Technician Name <select id="technicianSelect"></select></label></div>
       </div>
 
       <div class="settings-section">
-        <strong style="font-size: 0.92rem;">Month Target & Attendance</strong>
-        <p class="hint" style="margin-bottom: 8px;">Base target is Monday–Friday only. Add Saturday rotor days as Extra Days. UK Bank Holidays (England &amp; Wales) are deducted automatically. Sick days do not reduce target.</p>
+        <strong style="font-size:0.92rem;">Month Target &amp; Attendance</strong>
+        <p class="hint" style="margin-bottom:8px;">Base target is Monday–Friday only. Add Saturday rotor days as Extra Days. UK Bank Holidays (England &amp; Wales) are deducted automatically. Sick days do not reduce target.</p>
         <div class="settings-grid">
           <label>Daily Target (hrs) <input type="number" id="dailyTargetInput" step="0.1" min="1" max="24" /></label>
           <label>Extra Days (Sat rotor) <input type="number" id="extraDaysInput" step="0.5" min="0" /></label>
@@ -1030,7 +874,7 @@
 
       <div class="settings-section">
         <div class="section-title-row">
-          <strong style="font-size: 0.92rem;">Import CSV Invoiced Hours</strong>
+          <strong style="font-size:0.92rem;">Import CSV Invoiced Hours</strong>
           <button type="button" onclick="openCsvInfoSplash()" class="info-btn">ⓘ CSV Format</button>
         </div>
         <p id="csvTechHint" class="hint">Only imports rows matching Richard Harrison.</p>
@@ -1042,16 +886,16 @@
 
       <div class="settings-section">
         <div class="section-title-row">
-          <strong style="font-size: 0.92rem;">Backup & Restore (JSON)</strong>
-          <button type="button" onclick="openJsonInfoSplash()" class="info-btn">ⓘ How Backup Works</button>
+          <strong style="font-size:0.92rem;">Backup &amp; Restore (JSON)</strong>
+          <button type="button" onclick="toggleModal('jsonInfoSplash', true)" class="info-btn">ⓘ How Backup Works</button>
         </div>
-        <p class="hint">Save a backup every Tuesday & Friday.</p>
+        <p class="hint">Save a backup every Tuesday &amp; Friday.</p>
         <span id="lastBackupStatus" class="backup-status-pill">Last backup: Not backed up yet</span>
         <div class="form-row">
           <button type="button" id="exportJsonBtn" class="btn-primary">Backup JSON</button>
           <button type="button" id="exportCsvBtn" class="btn-secondary">Export CSV</button>
         </div>
-        <div class="form-row" style="margin-top: 8px;">
+        <div class="form-row" style="margin-top:8px;">
           <input type="file" id="jsonFileInput" accept=".json" />
           <button type="button" id="importJsonBtn" class="btn-secondary">Restore JSON</button>
         </div>
@@ -1087,10 +931,10 @@
 
   <!-- Vehicle History Modal -->
   <div id="historyModal" class="modal-backdrop high-z hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel" style="max-width: 480px;">
+    <div class="modal-panel" style="max-width:480px;">
       <div class="modal-header">
         <h2 id="historyTitle">Vehicle History</h2>
-        <button type="button" onclick="closeHistoryModal()" class="close-btn">Close</button>
+        <button type="button" onclick="toggleModal('historyModal', false)" class="close-btn">Close</button>
       </div>
       <div id="historyContent" class="history-list"></div>
     </div>
@@ -1098,6 +942,8 @@
 
   <script>
     const $ = id => document.getElementById(id);
+
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
     const TECHNICIANS = [
       { id: 'richard_harrison', name: 'Richard Harrison', match: 'richard harrison' },
@@ -1168,10 +1014,8 @@
     const getActiveTechnician = () => TECHNICIANS.find(t => t.id === appData.selectedTechId) || TECHNICIANS[0];
     const generateId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     const getLocalDateISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const getHighestYear = () => {
-      const ys = (appData.years || []).map(Number).filter(n => !Number.isNaN(n));
-      return ys.length ? Math.max(...ys) : new Date().getFullYear();
-    };
+    const getHighestYear = () => Math.max(...(appData.years || [new Date().getFullYear()]).map(Number).filter(n => !Number.isNaN(n)));
+    const toggleModal = (id, show) => $(id).classList.toggle('hidden', !show);
 
     function saveData() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
@@ -1195,11 +1039,7 @@
       job.billingType = nextType;
       saveData();
       refreshUI();
-      showToast(
-        `WIP #${job.wip} set to ${nextType === 'warranty' ? 'Warranty / Ext / Used' : 'Retail'}`,
-        'success',
-        2200
-      );
+      showToast(`WIP #${job.wip} set to ${nextType === 'warranty' ? 'Warranty / Ext / Used' : 'Retail'}`, 'success', 2200);
     };
 
     // ========== VIEW SWITCHER & MONTHLY REPORTS ==========
@@ -1216,11 +1056,9 @@
       const text = String(job?.desc || '').toLowerCase();
       const hasServiceChecklist = Boolean(job?.categories && (job.categories.serviceA || job.categories.serviceB));
       const matches = [];
-
       if (/\b(?:pdi|uci|ucc)\b/i.test(text)) matches.push('pdi');
       if (/\binv\b|\binvestigat/i.test(text)) matches.push('diagnosis');
       if (/\bservice\b/i.test(text) || hasServiceChecklist) matches.push('service');
-
       return matches.length ? matches : ['upsell'];
     }
 
@@ -1233,43 +1071,57 @@
       let cumulativeFraction = 0;
       svgEl.innerHTML = slices.map(s => {
         if (!s.value) return '';
-        const fraction = s.value / totalValue;
-        const dashLen = fraction * circumference;
+        const dashLen = (s.value / totalValue) * circumference;
         const dashOffset = -cumulativeFraction * circumference;
-        cumulativeFraction += fraction;
+        cumulativeFraction += s.value / totalValue;
         return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${dashLen.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>`;
       }).join('');
+    }
+
+    function renderBreakdownSection({ svgId, legendId, bodyId, footId, buckets, stats, totalHits, totalReq, totalGiven }) {
+      renderPieSlices($(svgId), buckets.map(b => ({ value: stats[b.key].count, color: b.color })), totalHits);
+
+      $(legendId).innerHTML = buckets.map(b => {
+        const count = stats[b.key].count;
+        const pct = totalHits > 0 ? ((count / totalHits) * 100).toFixed(1) : '0.0';
+        return `
+          <div class="legend-card">
+            <div class="legend-left">
+              <span class="legend-swatch" style="background:${b.color};"></span>
+              <div><div class="legend-name">${escapeHTML(b.label)}</div><div class="legend-rule">${escapeHTML(b.rule)}</div></div>
+            </div>
+            <div class="legend-right tabular"><div class="legend-count">${count} WIP${count === 1 ? '' : 's'}</div><div class="legend-pct">${pct}%</div></div>
+          </div>`;
+      }).join('');
+
+      $(bodyId).innerHTML = buckets.map(b => {
+        const s = stats[b.key];
+        const pct = totalHits > 0 ? ((s.count / totalHits) * 100).toFixed(1) + '%' : '0.0%';
+        return `<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${b.color};margin-right:7px;"></span>${escapeHTML(b.label)}</td><td>${s.count}</td><td>${pct}</td><td>${s.reqHrs.toFixed(1)}h</td><td>${s.givenHrs.toFixed(1)}h</td></tr>`;
+      }).join('');
+
+      $(footId).innerHTML = `<tr><td>Total</td><td>${totalHits}</td><td>${totalHits > 0 ? '100.0%' : '0.0%'}</td><td>${totalReq.toFixed(1)}h</td><td>${totalGiven.toFixed(1)}h</td></tr>`;
     }
 
     function renderMonthlyReport() {
       const year = parseInt($('yearSelect').value, 10) || new Date().getFullYear();
       const month = parseInt($('monthSelect').value, 10);
       const m = Number.isNaN(month) ? new Date().getMonth() : month;
-      const monthName = $('monthSelect').options[m]?.textContent || '';
+      const monthName = MONTHS[m] || '';
       const { monthJobs, totalReq, totalGiven } = getMonthTotals(year, m);
 
       $('reportPeriodSummary').textContent = `${monthName} ${year} — Pie Summary`;
-
-      // 1. Work Section Breakdown (multi-bucket)
       $('reportHeading').textContent = `${monthName} ${year} WIP Breakdown`;
       $('reportTotalBadge').textContent = `${monthJobs.length} WIP${monthJobs.length === 1 ? '' : 's'}`;
       $('pieCenterTotal').textContent = String(monthJobs.length);
 
-      const sectionStats = {
-        pdi: { count: 0, reqHrs: 0, givenHrs: 0 },
-        diagnosis: { count: 0, reqHrs: 0, givenHrs: 0 },
-        service: { count: 0, reqHrs: 0, givenHrs: 0 },
-        upsell: { count: 0, reqHrs: 0, givenHrs: 0 }
-      };
+      const sectionStats = { pdi: { count: 0, reqHrs: 0, givenHrs: 0 }, diagnosis: { count: 0, reqHrs: 0, givenHrs: 0 }, service: { count: 0, reqHrs: 0, givenHrs: 0 }, upsell: { count: 0, reqHrs: 0, givenHrs: 0 } };
+      let totalSliceHits = 0, totalSectionReq = 0, totalSectionGiven = 0;
 
-      let totalSliceHits = 0;
-      let totalSectionReq = 0;
-      let totalSectionGiven = 0;
       monthJobs.forEach(job => {
-        const buckets = getJobReportCategories(job);
         const req = parseFloat(job.reqHrs) || 0;
         const given = (job.givenHrs !== null && job.givenHrs !== '') ? (parseFloat(job.givenHrs) || 0) : 0;
-        buckets.forEach(key => {
+        getJobReportCategories(job).forEach(key => {
           sectionStats[key].count += 1;
           sectionStats[key].reqHrs += req;
           sectionStats[key].givenHrs += given;
@@ -1279,63 +1131,20 @@
         });
       });
 
-      renderPieSlices($('wipPieSvg'), REPORT_BUCKETS.map(b => ({ value: sectionStats[b.key].count, color: b.color })), totalSliceHits);
-
-      $('reportLegend').innerHTML = REPORT_BUCKETS.map(b => {
-        const count = sectionStats[b.key].count;
-        const pct = totalSliceHits > 0 ? ((count / totalSliceHits) * 100).toFixed(1) : '0.0';
-        return `
-          <div class="legend-card">
-            <div class="legend-left">
-              <span class="legend-swatch" style="background:${b.color};"></span>
-              <div>
-                <div class="legend-name">${escapeHTML(b.label)}</div>
-                <div class="legend-rule">${escapeHTML(b.rule)}</div>
-              </div>
-            </div>
-            <div class="legend-right tabular">
-              <div class="legend-count">${count} WIP${count === 1 ? '' : 's'}</div>
-              <div class="legend-pct">${pct}%</div>
-            </div>
-          </div>`;
-      }).join('');
-
-      $('reportTableBody').innerHTML = REPORT_BUCKETS.map(b => {
-        const s = sectionStats[b.key];
-        const pct = totalSliceHits > 0 ? ((s.count / totalSliceHits) * 100).toFixed(1) + '%' : '0.0%';
-        return `
-          <tr>
-            <td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${b.color};margin-right:7px;"></span>${escapeHTML(b.label)}</td>
-            <td>${s.count}</td>
-            <td>${pct}</td>
-            <td>${s.reqHrs.toFixed(1)}h</td>
-            <td>${s.givenHrs.toFixed(1)}h</td>
-          </tr>`;
-      }).join('');
-
-      $('reportTableFoot').innerHTML = `
-        <tr>
-          <td>Total (Matches)</td>
-          <td>${totalSliceHits}</td>
-          <td>${totalSliceHits > 0 ? '100.0%' : '0.0%'}</td>
-          <td>${totalSectionReq.toFixed(1)}h</td>
-          <td>${totalSectionGiven.toFixed(1)}h</td>
-        </tr>`;
+      renderBreakdownSection({
+        svgId: 'wipPieSvg', legendId: 'reportLegend', bodyId: 'reportTableBody', footId: 'reportTableFoot',
+        buckets: REPORT_BUCKETS, stats: sectionStats, totalHits: totalSliceHits, totalReq: totalSectionReq, totalGiven: totalSectionGiven
+      });
 
       const combinedCount = monthJobs.filter(j => getJobReportCategories(j).length > 1).length;
       $('reportTotalsNote').textContent =
         `Distinct WIPs in ${monthName}: ${monthJobs.length} (${totalSliceHits} section match${totalSliceHits === 1 ? '' : 'es'}${combinedCount ? `, ${combinedCount} multi-category WIP${combinedCount === 1 ? '' : 's'}` : ''}) · Month hours: ${totalReq.toFixed(1)}h req / ${totalGiven.toFixed(1)}h given.`;
 
-      // 2. Retail vs Warranty / Ext / Used Breakdown
       $('billingReportHeading').textContent = `Retail vs. Warranty / Ext / Used (${monthName})`;
       $('billingTotalBadge').textContent = `${monthJobs.length} WIP${monthJobs.length === 1 ? '' : 's'}`;
       $('billingPieCenterTotal').textContent = String(monthJobs.length);
 
-      const billingStats = {
-        retail: { count: 0, reqHrs: 0, givenHrs: 0 },
-        warranty: { count: 0, reqHrs: 0, givenHrs: 0 }
-      };
-
+      const billingStats = { retail: { count: 0, reqHrs: 0, givenHrs: 0 }, warranty: { count: 0, reqHrs: 0, givenHrs: 0 } };
       monthJobs.forEach(job => {
         const bKey = normalizeBillingType(job);
         const req = parseFloat(job.reqHrs) || 0;
@@ -1345,63 +1154,24 @@
         billingStats[bKey].givenHrs += given;
       });
 
-      renderPieSlices($('billingPieSvg'), BILLING_BUCKETS.map(b => ({ value: billingStats[b.key].count, color: b.color })), monthJobs.length);
-
-      $('billingLegend').innerHTML = BILLING_BUCKETS.map(b => {
-        const count = billingStats[b.key].count;
-        const pct = monthJobs.length > 0 ? ((count / monthJobs.length) * 100).toFixed(1) : '0.0';
-        return `
-          <div class="legend-card">
-            <div class="legend-left">
-              <span class="legend-swatch" style="background:${b.color};"></span>
-              <div>
-                <div class="legend-name">${escapeHTML(b.label)}</div>
-                <div class="legend-rule">${escapeHTML(b.rule)}</div>
-              </div>
-            </div>
-            <div class="legend-right tabular">
-              <div class="legend-count">${count} WIP${count === 1 ? '' : 's'}</div>
-              <div class="legend-pct">${pct}%</div>
-            </div>
-          </div>`;
-      }).join('');
-
-      $('billingTableBody').innerHTML = BILLING_BUCKETS.map(b => {
-        const s = billingStats[b.key];
-        const pct = monthJobs.length > 0 ? ((s.count / monthJobs.length) * 100).toFixed(1) + '%' : '0.0%';
-        return `
-          <tr>
-            <td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${b.color};margin-right:7px;"></span>${escapeHTML(b.label)}</td>
-            <td>${s.count}</td>
-            <td>${pct}</td>
-            <td>${s.reqHrs.toFixed(1)}h</td>
-            <td>${s.givenHrs.toFixed(1)}h</td>
-          </tr>`;
-      }).join('');
-
-      $('billingTableFoot').innerHTML = `
-        <tr>
-          <td>Total</td>
-          <td>${monthJobs.length}</td>
-          <td>${monthJobs.length > 0 ? '100.0%' : '0.0%'}</td>
-          <td>${totalReq.toFixed(1)}h</td>
-          <td>${totalGiven.toFixed(1)}h</td>
-        </tr>`;
+      renderBreakdownSection({
+        svgId: 'billingPieSvg', legendId: 'billingLegend', bodyId: 'billingTableBody', footId: 'billingTableFoot',
+        buckets: BILLING_BUCKETS, stats: billingStats, totalHits: monthJobs.length, totalReq, totalGiven
+      });
     }
 
     window.printMonthlyReport = () => {
       const year = parseInt($('yearSelect').value, 10) || new Date().getFullYear();
       const month = parseInt($('monthSelect').value, 10);
       const m = Number.isNaN(month) ? new Date().getMonth() : month;
-      const monthName = $('monthSelect').options[m]?.textContent || '';
+      const monthName = MONTHS[m] || '';
       const { monthJobs, totalReq, totalGiven } = getMonthTotals(year, m);
       const retailCount = monthJobs.filter(j => normalizeBillingType(j) === 'retail').length;
       const warrantyCount = monthJobs.length - retailCount;
-      const tech = getActiveTechnician();
 
       $('printReportHeader').innerHTML = `
         <div class="print-sheet-title">Monthly Pie Chart Report — ${escapeHTML(monthName + ' ' + year)}</div>
-        <div class="print-sheet-meta">Technician: <strong>${escapeHTML(tech.name)}</strong> &bull; Printed: ${escapeHTML(getLocalDateISO())}</div>
+        <div class="print-sheet-meta">Technician: <strong>${escapeHTML(getActiveTechnician().name)}</strong> &bull; Printed: ${escapeHTML(getLocalDateISO())}</div>
         <div class="print-sheet-totals">
           <span><strong>Distinct WIPs:</strong> ${monthJobs.length}</span>
           <span><strong>Retail:</strong> ${retailCount}</span>
@@ -1421,9 +1191,7 @@
       const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
       const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
       const m = Math.floor((a + 11 * h + 22 * l) / 451);
-      const month = Math.floor((h + l - 7 * m + 114) / 31);
-      const day = ((h + l - 7 * m + 114) % 31) + 1;
-      return new Date(year, month - 1, day);
+      return new Date(year, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
     }
 
     function getUKBankHolidays(year) {
@@ -1433,32 +1201,19 @@
         else if (d.getDay() === 6) d.setDate(day + 2);
         return d;
       };
-      const mondayOnOrAfter = (m, day) => {
+      const shiftToMonday = (m, day, step) => {
         const d = new Date(year, m, day);
-        while (d.getDay() !== 1) d.setDate(d.getDate() + 1);
+        while (d.getDay() !== 1) d.setDate(d.getDate() + step);
         return d;
       };
-      const mondayOnOrBefore = (m, day) => {
-        const d = new Date(year, m, day);
-        while (d.getDay() !== 1) d.setDate(d.getDate() - 1);
-        return d;
-      };
-
       const easter = easterSunday(year);
       const goodFriday = new Date(easter); goodFriday.setDate(easter.getDate() - 2);
       const easterMonday = new Date(easter); easterMonday.setDate(easter.getDate() + 1);
       const xmas = subWeekend(11, 25);
       let boxing = subWeekend(11, 26);
-      if (boxing.getTime() === xmas.getTime()) {
-        boxing = new Date(xmas);
-        boxing.setDate(xmas.getDate() + 1);
-      }
+      if (boxing.getTime() === xmas.getTime()) { boxing = new Date(xmas); boxing.setDate(xmas.getDate() + 1); }
 
-      return [
-        subWeekend(0, 1), goodFriday, easterMonday,
-        mondayOnOrAfter(4, 1), mondayOnOrBefore(4, 31), mondayOnOrBefore(7, 31),
-        xmas, boxing
-      ].map(d => getLocalDateISO(d));
+      return [subWeekend(0, 1), goodFriday, easterMonday, shiftToMonday(4, 1, 1), shiftToMonday(4, 31, -1), shiftToMonday(7, 31, -1), xmas, boxing].map(getLocalDateISO);
     }
 
     function countBankHolidaysInMonth(year, month) {
@@ -1476,12 +1231,9 @@
       msgSpan.className = 'toast-message';
       msgSpan.textContent = message;
       toast.appendChild(msgSpan);
-
       if (actionLabel && actionFn) {
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'toast-action';
-        btn.textContent = actionLabel;
+        btn.type = 'button'; btn.className = 'toast-action'; btn.textContent = actionLabel;
         btn.onclick = () => { actionFn(); toast.remove(); };
         toast.appendChild(btn);
       }
@@ -1494,16 +1246,10 @@
 
     function customConfirm(title, message) {
       return new Promise(resolve => {
-        const modal = $('confirmModal');
         $('confirmTitle').textContent = title;
         $('confirmMessage').textContent = message;
-        modal.classList.remove('hidden');
-
-        const cleanup = res => {
-          modal.classList.add('hidden');
-          $('confirmOkBtn').onclick = $('confirmCancelBtn').onclick = null;
-          resolve(res);
-        };
+        toggleModal('confirmModal', true);
+        const cleanup = res => { toggleModal('confirmModal', false); $('confirmOkBtn').onclick = $('confirmCancelBtn').onclick = null; resolve(res); };
         $('confirmOkBtn').onclick = () => cleanup(true);
         $('confirmCancelBtn').onclick = () => cleanup(false);
       });
@@ -1511,44 +1257,24 @@
 
     function customPrompt(title, message, defaultValue = '', multiline = false) {
       return new Promise(resolve => {
-        const modal = $('promptModal');
         $('promptTitle').textContent = title;
         $('promptMessage').textContent = message;
-        const activeField = multiline ? $('promptTextarea') : $('promptInput');
-        const inactiveField = multiline ? $('promptInput') : $('promptTextarea');
-
-        inactiveField.classList.add('hidden');
-        activeField.classList.remove('hidden');
-        activeField.value = defaultValue;
-        modal.classList.remove('hidden');
-        setTimeout(() => activeField.focus(), 50);
-
-        const cleanup = res => {
-          modal.classList.add('hidden');
-          $('promptOkBtn').onclick = $('promptCancelBtn').onclick = activeField.onkeydown = null;
-          resolve(res);
-        };
-        $('promptOkBtn').onclick = () => cleanup(activeField.value);
+        const active = multiline ? $('promptTextarea') : $('promptInput');
+        const inactive = multiline ? $('promptInput') : $('promptTextarea');
+        inactive.classList.add('hidden');
+        active.classList.remove('hidden');
+        active.value = defaultValue;
+        toggleModal('promptModal', true);
+        setTimeout(() => active.focus(), 50);
+        const cleanup = res => { toggleModal('promptModal', false); $('promptOkBtn').onclick = $('promptCancelBtn').onclick = active.onkeydown = null; resolve(res); };
+        $('promptOkBtn').onclick = () => cleanup(active.value);
         $('promptCancelBtn').onclick = () => cleanup(null);
-        activeField.onkeydown = e => {
-          if (!multiline && e.key === 'Enter') cleanup(activeField.value);
-          if (e.key === 'Escape') cleanup(null);
-        };
+        active.onkeydown = e => { if (!multiline && e.key === 'Enter') cleanup(active.value); if (e.key === 'Escape') cleanup(null); };
       });
     }
 
-    const toggleModal = (id, show) => $(id).classList.toggle('hidden', !show);
     window.openSettingsModal = () => { updateBackupStatusDisplay(); toggleModal('settingsModal', true); };
-    window.closeSettingsModal = () => toggleModal('settingsModal', false);
     window.openCsvInfoSplash = () => { updateTechnicianLabels(); toggleModal('csvInfoSplash', true); };
-    window.closeCsvInfoSplash = () => toggleModal('csvInfoSplash', false);
-    window.openWipChartInfoSplash = () => toggleModal('wipChartInfoSplash', true);
-    window.closeWipChartInfoSplash = () => toggleModal('wipChartInfoSplash', false);
-    window.openBillingChartInfoSplash = () => toggleModal('billingChartInfoSplash', true);
-    window.closeBillingChartInfoSplash = () => toggleModal('billingChartInfoSplash', false);
-    window.openJsonInfoSplash = () => toggleModal('jsonInfoSplash', true);
-    window.closeJsonInfoSplash = () => toggleModal('jsonInfoSplash', false);
-    window.closeHistoryModal = () => toggleModal('historyModal', false);
     window.closeAddYearSplash = () => { pendingNextYear = null; toggleModal('addYearSplash', false); };
 
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
@@ -1583,15 +1309,11 @@
     });
 
     function updateBackupStatusDisplay() {
-      $('lastBackupStatus').textContent = appData.lastBackupDate
-        ? 'Last JSON backup: ' + appData.lastBackupDate
-        : 'Last JSON backup: Not backed up yet';
+      $('lastBackupStatus').textContent = appData.lastBackupDate ? 'Last JSON backup: ' + appData.lastBackupDate : 'Last JSON backup: Not backed up yet';
     }
 
     function checkTuesdayFridayBackupReminder() {
-      const now = new Date();
-      const day = now.getDay();
-      const todayStr = getLocalDateISO(now);
+      const now = new Date(), day = now.getDay(), todayStr = getLocalDateISO(now);
       if ((day === 2 || day === 5) && appData.lastBackupDate !== todayStr && appData.dismissedBackupDate !== todayStr) {
         const dayName = day === 2 ? 'Tuesday' : 'Friday';
         $('backupReminderTitle').textContent = dayName + ' JSON Backup Reminder';
@@ -1602,14 +1324,13 @@
       }
     }
 
-    window.triggerBackupFromBanner = () => performJsonBackup();
     window.dismissBackupBannerToday = () => {
       appData.dismissedBackupDate = getLocalDateISO();
       saveData();
       $('backupReminderBanner').classList.add('hidden');
     };
 
-    function performJsonBackup() {
+    window.performJsonBackup = () => {
       const todayStr = getLocalDateISO();
       appData.lastBackupDate = todayStr;
       saveData();
@@ -1617,24 +1338,19 @@
       checkTuesdayFridayBackupReminder();
       downloadFile(JSON.stringify(appData, null, 2), `workshop_backup_${todayStr}.json`, 'application/json');
       showToast('JSON backup downloaded', 'success');
-    }
+    };
 
     // ========== PERIOD & YEAR NAVIGATION ==========
     function updateAddYearButtonState() {
-      const selectedYr = parseInt($('yearSelect').value, 10);
-      const highestYr = getHighestYear();
+      const selectedYr = parseInt($('yearSelect').value, 10), highestYr = getHighestYear();
       const canAdd = selectedYr === highestYr && !appData.years.includes(highestYr + 1);
       $('addYearBtn').classList.toggle('locked', !canAdd);
       $('addYearBtn').title = canAdd ? `Add year ${highestYr + 1}` : `Switch to ${highestYr} to add next year`;
     }
 
     window.requestAddNextYear = () => {
-      const selectedYr = parseInt($('yearSelect').value, 10);
-      const highestYr = getHighestYear();
-      if (selectedYr !== highestYr) {
-        showToast(`Switch to ${highestYr} first to add the next year`, 'warning');
-        return;
-      }
+      const selectedYr = parseInt($('yearSelect').value, 10), highestYr = getHighestYear();
+      if (selectedYr !== highestYr) return showToast(`Switch to ${highestYr} first to add the next year`, 'warning');
       const nextYr = highestYr + 1;
       if (appData.years.includes(nextYr)) return;
       pendingNextYear = nextYr;
@@ -1660,11 +1376,9 @@
       let m = parseInt($('monthSelect').value, 10) + delta;
       if (m < 0) { m = 11; y--; }
       if (m > 11) { m = 0; y++; }
-
       const minYear = Math.min(...appData.years), maxYear = Math.max(...appData.years);
       if (y < minYear) return showToast(`Earliest configured year is ${minYear}`, 'warning');
       if (y > maxYear) return showToast(`Use + on ${maxYear} to add ${y}`, 'warning');
-
       $('monthSelect').value = String(m);
       $('yearSelect').value = String(y);
       selectedJobIds.clear();
@@ -1688,9 +1402,7 @@
 
     function renderYearOptions(selectedYear) {
       const sel = $('yearSelect');
-      sel.innerHTML = appData.years.map(yr =>
-        `<option value="${yr}" ${Number(yr) === Number(selectedYear) ? 'selected' : ''}>${yr}</option>`
-      ).join('');
+      sel.innerHTML = appData.years.map(yr => `<option value="${yr}" ${Number(yr) === Number(selectedYear) ? 'selected' : ''}>${yr}</option>`).join('');
       if (!sel.value && sel.options.length) sel.selectedIndex = sel.options.length - 1;
       updateAddYearButtonState();
     }
@@ -1710,27 +1422,23 @@
         if (isCatSelected) {
           const subBox = document.createElement('div');
           subBox.className = 'sub-options-box';
-          subBox.id = 'checklist_' + catKey;
           const savedItems = savedSelections[catKey] || {};
           const checkboxesHTML = catData.items.map(item =>
             `<label class="checkbox-label"><input type="checkbox" name="sub_${catKey}" value="${escapeHTML(item)}" ${savedItems[item] ? 'checked' : ''} /><span>${escapeHTML(item)}</span></label>`
           ).join('');
-
           const extraContent = catKey === 'brakes' ? `
             <div class="nested-section">
-              <label class="checkbox-label" style="font-weight:600; color:var(--cyan); margin-bottom:6px;">
-                <input type="checkbox" name="gwagon_toggle" id="gwagonToggle" ${savedItems['isGWagon'] ? 'checked' : ''} onchange="handleGWagonToggle()" />
-                <span>G Wagon Model</span>
+              <label class="checkbox-label" style="font-weight:600;color:var(--cyan);margin-bottom:6px;">
+                <input type="checkbox" id="gwagonToggle" ${savedItems['isGWagon'] ? 'checked' : ''} onchange="handleGWagonToggle()" /><span>G Wagon Model</span>
               </label>
-              <div id="gwagonDiffContainer" class="${savedItems['isGWagon'] ? '' : 'hidden'}" style="padding-left:12px; border-left:2px solid var(--cyan);">
-                <span class="sub-options-title" style="font-size:0.72rem; margin-top:4px;">G Wagon Differential Locks</span>
+              <div id="gwagonDiffContainer" class="${savedItems['isGWagon'] ? '' : 'hidden'}" style="padding-left:12px;border-left:2px solid var(--cyan);">
+                <span class="sub-options-title" style="font-size:0.72rem;margin-top:4px;">G Wagon Differential Locks</span>
                 <div class="checkbox-grid">
                   <label class="checkbox-label"><input type="checkbox" name="sub_${catKey}" value="Diff Lock Front" ${savedItems['Diff Lock Front'] ? 'checked' : ''} /><span>Diff Lock Front</span></label>
                   <label class="checkbox-label"><input type="checkbox" name="sub_${catKey}" value="Diff Lock Rear" ${savedItems['Diff Lock Rear'] ? 'checked' : ''} /><span>Diff Lock Rear</span></label>
                 </div>
               </div>
             </div>` : '';
-
           subBox.innerHTML = `<span class="sub-options-title">${escapeHTML(catData.label)} Items</span><div class="checkbox-grid">${checkboxesHTML}</div>${extraContent}`;
           $('dynamicChecklistsContainer').appendChild(subBox);
         }
@@ -1774,12 +1482,7 @@
         const prevM = month === 0 ? 11 : month - 1;
         const prevY = month === 0 ? year - 1 : year;
         const prev = appData.monthSettings[`${prevY}-${prevM}`];
-        appData.monthSettings[key] = {
-          dailyTarget: prev ? prev.dailyTarget : (appData.defaultDailyTarget || 8.0),
-          extraDays: 0,
-          holidayDays: 0,
-          sickDays: 0
-        };
+        appData.monthSettings[key] = { dailyTarget: prev ? prev.dailyTarget : (appData.defaultDailyTarget || 8.0), extraDays: 0, holidayDays: 0, sickDays: 0 };
       }
       return appData.monthSettings[key];
     }
@@ -1790,7 +1493,6 @@
       const bankHolidays = countBankHolidaysInMonth(year, month);
       const effectiveDays = Math.max(0, baseWeekdays + (parseFloat(config.extraDays) || 0) - (parseFloat(config.holidayDays) || 0) - bankHolidays);
       const targetHours = effectiveDays * (parseFloat(config.dailyTarget) || 8.0);
-
       const monthJobs = (appData.jobs || []).filter(job => {
         if (!job.date) return false;
         const d = new Date(job.date + 'T00:00:00');
@@ -1868,7 +1570,40 @@
       if (activeView === 'report') renderMonthlyReport();
     }
 
-    // ========== JOB LIST & ACTIONS ==========
+    // ========== VEHICLE HISTORY & JOB LIST ==========
+    function getPriorVehicleVisits(job) {
+      const reg = (job?.reg || '').trim().toUpperCase();
+      if (!reg || reg === 'UNKNOWN') return [];
+      return (appData.jobs || [])
+        .filter(j => String(j.id) !== String(job.id) && (j.reg || '').trim().toUpperCase() === reg)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+
+    function buildPrintVehicleHistoryHTML(job) {
+      const reg = (job?.reg || '').trim().toUpperCase();
+      if (!reg || reg === 'UNKNOWN') return `<div class="print-vehicle-history"><div class="print-vh-empty">No registration recorded for vehicle history lookup.</div></div>`;
+      const prior = getPriorVehicleVisits(job);
+      if (!prior.length) {
+        return `<div class="print-vehicle-history"><div class="print-vh-title">Previous Visits for ${escapeHTML(reg)}</div><div class="print-vh-empty">No earlier logged visits found for this vehicle.</div></div>`;
+      }
+      const rows = prior.map(v => {
+        const req = (parseFloat(v.reqHrs) || 0).toFixed(1) + 'h';
+        const given = (v.givenHrs === null || v.givenHrs === '') ? 'Pending' : (parseFloat(v.givenHrs) || 0).toFixed(1) + 'h';
+        const typeLabel = normalizeBillingType(v) === 'warranty' ? 'Warranty (W)' : 'Retail';
+        const noteSuffix = v.comment?.trim() ? ` — Note: ${v.comment.trim()}` : '';
+        return `<tr><td>${escapeHTML(v.date || '')}</td><td>#${escapeHTML(v.wip || '')}</td><td>${escapeHTML(typeLabel)}</td><td>${escapeHTML((v.desc || '') + noteSuffix)}</td><td>${escapeHTML(req)}</td><td>${escapeHTML(given)}</td></tr>`;
+      }).join('');
+
+      return `
+        <div class="print-vehicle-history">
+          <div class="print-vh-title">Previous Visits for ${escapeHTML(reg)} (${prior.length} earlier job${prior.length === 1 ? '' : 's'})</div>
+          <table class="print-vh-table tabular">
+            <thead><tr><th>Date</th><th>WIP #</th><th>Type</th><th>Description</th><th>Req</th><th>Given</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+
     function renderJobList(monthJobs, selectedYear, selectedMonth) {
       const filter = $('filterSelect').value;
       const sort = $('sortSelect').value;
@@ -1883,7 +1618,6 @@
       const filtered = candidateJobs.filter(job => {
         const isPending = job.givenHrs === null || job.givenHrs === '';
         const diff = Math.abs((parseFloat(job.reqHrs) || 0) - (parseFloat(job.givenHrs) || 0));
-
         if (!isSearching) {
           if (filter === 'today' && job.date !== todayStr) return false;
           if (filter === 'pending' && !isPending) return false;
@@ -1916,37 +1650,27 @@
       Array.from(selectedJobIds).forEach(id => { if (!visibleIds.has(String(id))) selectedJobIds.delete(id); });
 
       const listEl = $('jobList');
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         listEl.innerHTML = '<div class="empty-state"><strong>No jobs found</strong>Try changing the filter or search.</div>';
         updateBatchBar();
         return;
       }
 
       listEl.innerHTML = filtered.map(job => {
-        const idStr = String(job.id);
-        const safeId = escapeHTML(idStr);
+        const idStr = String(job.id), safeId = escapeHTML(idStr);
         const isPending = job.givenHrs === null || job.givenHrs === '';
         const req = parseFloat(job.reqHrs) || 0;
         const given = isPending ? 0 : parseFloat(job.givenHrs) || 0;
-        const signed = given - req;
-        const abs = Math.abs(signed);
+        const signed = given - req, abs = Math.abs(signed);
 
         let flagClass = 'flag-green', flagBadge = '<span class="flag-badge badge-green">Close ≤0.2h</span>';
-        if (isPending) {
-          flagClass = 'pending'; flagBadge = '<span class="flag-badge badge-amber">Pending</span>';
-        } else if (abs === 0) {
-          flagBadge = '<span class="flag-badge badge-green">Exact Match</span>';
-        } else if (signed > 0) {
-          flagClass = abs > 0.50 ? 'flag-blue' : 'flag-blue-soft';
-          flagBadge = `<span class="flag-badge badge-${abs > 0.50 ? 'blue' : 'blue-soft'}">Over +${abs.toFixed(2)}h</span>`;
-        } else if (abs > 0.50) {
-          flagClass = 'flag-red'; flagBadge = `<span class="flag-badge badge-red">Under -${abs.toFixed(2)}h</span>`;
-        } else if (abs > 0.20) {
-          flagClass = 'flag-amber'; flagBadge = `<span class="flag-badge badge-amber">Under -${abs.toFixed(2)}h</span>`;
-        }
+        if (isPending) { flagClass = 'pending'; flagBadge = '<span class="flag-badge badge-amber">Pending</span>'; }
+        else if (abs === 0) flagBadge = '<span class="flag-badge badge-green">Exact Match</span>';
+        else if (signed > 0) { flagClass = abs > 0.50 ? 'flag-blue' : 'flag-blue-soft'; flagBadge = `<span class="flag-badge badge-${abs > 0.50 ? 'blue' : 'blue-soft'}">Over +${abs.toFixed(2)}h</span>`; }
+        else if (abs > 0.50) { flagClass = 'flag-red'; flagBadge = `<span class="flag-badge badge-red">Under -${abs.toFixed(2)}h</span>`; }
+        else if (abs > 0.20) { flagClass = 'flag-amber'; flagBadge = `<span class="flag-badge badge-amber">Under -${abs.toFixed(2)}h</span>`; }
 
         const isWarranty = normalizeBillingType(job) === 'warranty';
-        const warrantySuffix = isWarranty ? ' <span class="wip-warranty-tag">(W)</span>' : '';
         const billingToggleBtn = isWarranty
           ? `<button type="button" class="billing-card-btn warranty" onclick="toggleJobBillingType('${safeId}')" title="Click to switch to Retail">🛡️ Warranty / Ext / Used</button>`
           : `<button type="button" class="billing-card-btn retail" onclick="toggleJobBillingType('${safeId}')" title="Click to switch to Warranty / Ext / Used">💷 Retail</button>`;
@@ -1955,8 +1679,7 @@
           const catName = AVAILABLE_CATEGORIES[catKey]?.label || catKey;
           const checkedItems = Object.entries(itemsObj).filter(([name, checked]) => checked && name !== 'isGWagon').map(([name]) => name);
           const extra = (catKey === 'brakes' && itemsObj['isGWagon']) ? ' [G Wagon]' : '';
-          const suffix = checkedItems.length ? `: ${checkedItems.join(', ')}` : '';
-          return `<span class="tag">✓ ${escapeHTML(catName + extra + suffix)}</span>`;
+          return `<span class="tag">✓ ${escapeHTML(catName + extra + (checkedItems.length ? `: ${checkedItems.join(', ')}` : ''))}</span>`;
         }).join('') : '';
 
         const jd = new Date((job.date || '') + 'T00:00:00');
@@ -1968,7 +1691,7 @@
             <div class="job-top">
               <div class="job-title-group">
                 <input type="checkbox" class="job-checkbox" value="${safeId}" ${isSelected ? 'checked' : ''} onchange="toggleJobSelection('${safeId}', this)" />
-                <span class="wip-pill tabular" onclick="editJobComment('${safeId}')" title="Add/edit comment">WIP #${escapeHTML(job.wip)}${warrantySuffix}</span>
+                <span class="wip-pill tabular" onclick="editJobComment('${safeId}')" title="Add/edit comment">WIP #${escapeHTML(job.wip)}${isWarranty ? ' <span class="wip-warranty-tag">(W)</span>' : ''}</span>
                 <a class="reg-link" onclick="showVehicleHistory('${escapeHTML((job.reg || '').replace(/'/g, "\\'"))}')" title="View vehicle history">${escapeHTML(job.reg || '')}</a>
                 ${billingToggleBtn}
                 ${flagBadge}${outsidePeriod ? ' <span class="flag-badge badge-blue-soft" style="font-size:0.64rem;">Other Month</span>' : ''}
@@ -1987,6 +1710,7 @@
                 <button type="button" onclick="deleteJob('${safeId}')" class="btn-del">Del</button>
               </div>
             </div>
+            ${buildPrintVehicleHistoryHTML(job)}
           </div>`;
       }).join('');
 
@@ -1998,10 +1722,9 @@
     let _searchTimer;
     $('searchInput').addEventListener('input', () => { clearTimeout(_searchTimer); _searchTimer = setTimeout(refreshUI, 100); });
     $('clearSearchBtn').addEventListener('click', clearSearchAndReset);
-    $('sortSelect').addEventListener('change', refreshUI);
-    $('yearSelect').addEventListener('change', () => { selectedJobIds.clear(); refreshUI(); });
-    $('monthSelect').addEventListener('change', () => { selectedJobIds.clear(); refreshUI(); });
-    $('filterSelect').addEventListener('change', () => { selectedJobIds.clear(); refreshUI(); });
+    ['sortSelect', 'yearSelect', 'monthSelect', 'filterSelect'].forEach(id => {
+      $(id).addEventListener('change', () => { selectedJobIds.clear(); refreshUI(); });
+    });
 
     window.toggleJobSelection = (id, checkbox) => {
       const idStr = String(id);
@@ -2014,6 +1737,7 @@
       const count = selectedJobIds.size;
       $('batchActionsBar').classList.toggle('hidden', count === 0);
       if (count > 0) $('selectedCountText').textContent = `${count} job(s) selected`;
+      else $('printHistoryCheckbox').checked = false;
       $('headerPrintBtn').textContent = count > 0 ? `🖨️ Print Selected (${count})` : '🖨️ Print List';
     }
 
@@ -2032,6 +1756,7 @@
     window.clearSelectedJobs = () => {
       if (!selectedJobIds.size) return;
       selectedJobIds.clear();
+      $('printHistoryCheckbox').checked = false;
       document.querySelectorAll('.job-checkbox').forEach(cb => cb.checked = false);
       document.querySelectorAll('.job-item.is-selected-for-print').forEach(card => card.classList.remove('is-selected-for-print'));
       updateBatchBar();
@@ -2050,15 +1775,15 @@
       });
 
       const netDiff = totalPaid - totalShouted;
-      const tech = getActiveTechnician();
-      const monthName = $('monthSelect').options[$('monthSelect').selectedIndex]?.textContent || '';
+      const monthName = MONTHS[$('monthSelect').selectedIndex] || '';
+      const includeHistory = hasSelection && $('printHistoryCheckbox').checked;
       const filterLabel = hasSelection
-        ? `Selected Jobs (${jobsToPrint.length})`
+        ? `Selected Jobs (${jobsToPrint.length})${includeHistory ? ' + Vehicle History' : ''}`
         : `${$('filterSelect').options[$('filterSelect').selectedIndex]?.textContent || 'Job List'} (${jobsToPrint.length} jobs)`;
 
       $('printSheetHeader').innerHTML = `
         <div class="print-sheet-title">Workshop Job Sheet — ${escapeHTML(filterLabel)}</div>
-        <div class="print-sheet-meta">Technician: <strong>${escapeHTML(tech.name)}</strong> &bull; Period: <strong>${escapeHTML(monthName + ' ' + $('yearSelect').value)}</strong> &bull; Printed: ${escapeHTML(getLocalDateISO())}</div>
+        <div class="print-sheet-meta">Technician: <strong>${escapeHTML(getActiveTechnician().name)}</strong> &bull; Period: <strong>${escapeHTML(monthName + ' ' + $('yearSelect').value)}</strong> &bull; Printed: ${escapeHTML(getLocalDateISO())}</div>
         <div class="print-sheet-totals">
           <span><strong>Total Shouted:</strong> ${totalShouted.toFixed(1)}h</span>
           <span><strong>Total Paid:</strong> ${totalPaid.toFixed(1)}h</span>
@@ -2068,12 +1793,12 @@
 
       document.body.classList.remove('print-report-mode');
       document.body.classList.toggle('print-selected-only', hasSelection);
+      document.body.classList.toggle('print-include-history', includeHistory);
       window.print();
     };
 
     window.addEventListener('afterprint', () => {
-      document.body.classList.remove('print-selected-only');
-      document.body.classList.remove('print-report-mode');
+      document.body.classList.remove('print-selected-only', 'print-report-mode', 'print-include-history');
     });
 
     window.deleteSelectedJobs = async () => {
@@ -2129,10 +1854,10 @@
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       $('historyTitle').textContent = 'History — ' + reg.toUpperCase();
-      $('historyContent').innerHTML = jobs.length === 0
+      $('historyContent').innerHTML = !jobs.length
         ? '<p class="hint">No previous jobs found for this registration.</p>'
         : jobs.map(j => {
-            const given = j.givenHrs === null || j.givenHrs === '' ? 'Pending' : parseFloat(j.givenHrs).toFixed(1) + 'h';
+            const given = (j.givenHrs === null || j.givenHrs === '') ? 'Pending' : parseFloat(j.givenHrs).toFixed(1) + 'h';
             const bLabel = normalizeBillingType(j) === 'warranty' ? 'Warranty / Ext / Used (W)' : 'Retail';
             return `<div class="history-item"><strong>${escapeHTML(j.date)}</strong> · WIP #${escapeHTML(j.wip)} · ${escapeHTML(bLabel)}<br>${escapeHTML(j.desc || '')}<br>Shouted: ${parseFloat(j.reqHrs).toFixed(1)}h · Paid: ${given}</div>`;
           }).join('');
@@ -2312,16 +2037,9 @@
             }
           } else {
             appData.jobs.push({
-              id: generateId(),
-              date: normalizeCsvDate(fileDate) || getLocalDateISO(),
-              wip: wipKey,
-              reg: 'UNKNOWN',
-              billingType: 'retail',
-              categories: {},
-              desc: 'Imported from CSV',
-              reqHrs: fileReq ?? 0.0,
-              givenHrs: fileGiven,
-              comment: ''
+              id: generateId(), date: normalizeCsvDate(fileDate) || getLocalDateISO(), wip: wipKey,
+              reg: 'UNKNOWN', billingType: 'retail', categories: {}, desc: 'Imported from CSV',
+              reqHrs: fileReq ?? 0.0, givenHrs: fileGiven, comment: ''
             });
             seenCsvWips.add(wipKey);
           }
@@ -2418,8 +2136,8 @@
     $('regInput').addEventListener('blur', () => { $('regInput').value = $('regInput').value.trim().toUpperCase(); });
 
     (function init() {
-      const today = new Date();
-      const currentYear = today.getFullYear();
+      const today = new Date(), currentYear = today.getFullYear();
+      $('monthSelect').innerHTML = MONTHS.map((name, idx) => `<option value="${idx}">${name}</option>`).join('');
       appData.years = Array.from(new Set([...(appData.years || []).map(Number), currentYear])).sort((a, b) => a - b);
       renderTechnicianOptions();
       renderYearOptions(currentYear);
