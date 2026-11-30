@@ -143,9 +143,12 @@
       border-radius: 10px; padding: 6px 8px; font-size: 0.85rem; font-weight: 600; height: 34px;
     }
     .year-box-wrapper { position: relative; display: flex; align-items: center; flex: 0 0 104px; }
-    .year-box-wrapper select { padding-right: 30px; font-weight: 700;
-                             appearance: none;
-                             -webkit-appearance: none; }
+    .year-box-wrapper select {
+      padding-right: 30px;
+      font-weight: 700;
+      appearance: none;
+      -webkit-appearance: none;
+    }
     .year-add-inside-btn {
       position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
       width: 22px; height: 22px; padding: 0; border-radius: 7px;
@@ -519,7 +522,7 @@
           <button type="button" id="openSettingsBtn" onclick="openSettingsModal()" class="cog-btn" title="Settings, Import & Export" aria-label="Open Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;">
               <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
           </button>
         </div>
@@ -955,8 +958,16 @@
     ];
 
     const AVAILABLE_CATEGORIES = {
-      serviceA: { label: 'Service A', items: ['Oil', 'Filter', 'Sump Plug'] },
-      serviceB: { label: 'Service B', items: ['Oil', 'Filter', 'Sump Plug'] },
+      serviceA: {
+        label: 'Service A',
+        items: ['Oil', 'Filter', 'Sump Plug'],
+        evItems: ['Cabin / Pollen Filter', 'Brake Fluid Check', 'HV Battery & Coolant Check']
+      },
+      serviceB: {
+        label: 'Service B',
+        items: ['Oil', 'Filter', 'Sump Plug'],
+        evItems: ['Cabin / Pollen Filter', 'Brake Fluid Check', 'HV Battery & Coolant Check']
+      },
       brakes: { label: 'Brake Fluid Change', items: ['N/S/F', 'O/S/F', 'N/S/R', 'O/S/R'] },
       plugs: { label: 'Spark Plugs', items: ['Plug', 'Coil'] },
       transmission: { label: 'Transmission Service', items: ['Oil', 'Filter', 'Plug & Transmission Bolts'] },
@@ -1425,9 +1436,22 @@
           const subBox = document.createElement('div');
           subBox.className = 'sub-options-box';
           const savedItems = savedSelections[catKey] || {};
-          const checkboxesHTML = catData.items.map(item =>
+          const hasEvSupport = Array.isArray(catData.evItems);
+          const isEv = hasEvSupport && Boolean(savedItems['isEV']);
+          const activeItems = isEv ? catData.evItems : catData.items;
+
+          const evToggleHTML = hasEvSupport ? `
+            <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(148, 163, 184, 0.14);">
+              <label class="checkbox-label" style="font-weight:700;color:var(--cyan);">
+                <input type="checkbox" id="evToggle_${catKey}" ${isEv ? 'checked' : ''} onchange="handleServiceEvToggle('${catKey}')" />
+                <span>Electric Vehicle</span>
+              </label>
+            </div>` : '';
+
+          const checkboxesHTML = activeItems.map(item =>
             `<label class="checkbox-label"><input type="checkbox" name="sub_${catKey}" value="${escapeHTML(item)}" ${savedItems[item] ? 'checked' : ''} /><span>${escapeHTML(item)}</span></label>`
           ).join('');
+
           const extraContent = catKey === 'brakes' ? `
             <div class="nested-section">
               <label class="checkbox-label" style="font-weight:600;color:var(--cyan);margin-bottom:6px;">
@@ -1441,13 +1465,23 @@
                 </div>
               </div>
             </div>` : '';
-          subBox.innerHTML = `<span class="sub-options-title">${escapeHTML(catData.label)} Items</span><div class="checkbox-grid">${checkboxesHTML}</div>${extraContent}`;
+
+          subBox.innerHTML = `<span class="sub-options-title">${escapeHTML(catData.label)} Items</span>${evToggleHTML}<div class="checkbox-grid">${checkboxesHTML}</div>${extraContent}`;
           $('dynamicChecklistsContainer').appendChild(subBox);
         }
       });
     }
 
     window.handleCategoryToggle = () => renderCategorySelectorForm(collectCurrentFormSelections());
+    window.handleServiceEvToggle = catKey => {
+      const selections = collectCurrentFormSelections();
+      const evCb = $(`evToggle_${catKey}`);
+      if (selections[catKey] && evCb) {
+        if (evCb.checked) selections[catKey]['isEV'] = true;
+        else delete selections[catKey]['isEV'];
+      }
+      renderCategorySelectorForm(selections);
+    };
     window.handleGWagonToggle = () => {
       const diff = $('gwagonDiffContainer'), toggle = $('gwagonToggle');
       if (diff && toggle) {
@@ -1462,6 +1496,7 @@
         const catKey = cb.value;
         selections[catKey] = {};
         $('dynamicChecklistsContainer').querySelectorAll(`input[name="sub_${catKey}"]:checked`).forEach(sub => selections[catKey][sub.value] = true);
+        if (AVAILABLE_CATEGORIES[catKey]?.evItems && $(`evToggle_${catKey}`)?.checked) selections[catKey]['isEV'] = true;
         if (catKey === 'brakes' && $('gwagonToggle')?.checked) selections[catKey]['isGWagon'] = true;
       });
       return selections;
@@ -1679,9 +1714,10 @@
 
         const tags = job.categories ? Object.entries(job.categories).map(([catKey, itemsObj]) => {
           const catName = AVAILABLE_CATEGORIES[catKey]?.label || catKey;
-          const checkedItems = Object.entries(itemsObj).filter(([name, checked]) => checked && name !== 'isGWagon').map(([name]) => name);
-          const extra = (catKey === 'brakes' && itemsObj['isGWagon']) ? ' [G Wagon]' : '';
-          return `<span class="tag">✓ ${escapeHTML(catName + extra + (checkedItems.length ? `: ${checkedItems.join(', ')}` : ''))}</span>`;
+          const checkedItems = Object.entries(itemsObj).filter(([name, checked]) => checked && name !== 'isGWagon' && name !== 'isEV').map(([name]) => name);
+          const evTag = itemsObj['isEV'] ? ' [EV]' : '';
+          const gwagonTag = (catKey === 'brakes' && itemsObj['isGWagon']) ? ' [G Wagon]' : '';
+          return `<span class="tag">✓ ${escapeHTML(catName + evTag + gwagonTag + (checkedItems.length ? `: ${checkedItems.join(', ')}` : ''))}</span>`;
         }).join('') : '';
 
         const jd = new Date((job.date || '') + 'T00:00:00');
