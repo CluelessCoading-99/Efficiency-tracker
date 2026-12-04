@@ -59,10 +59,12 @@
       --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(241, 245, 249, 0.14);
       --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(241, 245, 249, 0.16);
       --btn-primary-grad: linear-gradient(135deg, #334155, #0284c7 65%, #0ea5e9);
+      --btn-primary-border: rgba(255, 255, 255, 0.16);
       --btn-primary-shadow: 0 6px 18px rgba(2, 132, 199, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       --tab-active-grad: linear-gradient(135deg, rgba(148, 163, 184, 0.24), rgba(56, 189, 248, 0.16));
       --req-bar-grad: linear-gradient(90deg, #64748b, #e2e8f0 65%, #38bdf8);
       --given-bar-grad: linear-gradient(90deg, #059669, #34d399);
+      --marker-color: #f8fafc;
     }
 
     /* 0. Original Theme */
@@ -111,46 +113,48 @@
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04);
       --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       --btn-primary-grad: linear-gradient(135deg, #0891b2, #10b981);
+      --btn-primary-border: rgba(255, 255, 255, 0.14);
       --btn-primary-shadow: 0 5px 16px rgba(16, 185, 129, 0.2);
       --tab-active-grad: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(16, 185, 129, 0.16));
       --req-bar-grad: linear-gradient(90deg, #0284c7, #22d3ee);
       --given-bar-grad: linear-gradient(90deg, #059669, #34d399);
+      --marker-color: #f8fafc;
     }
 
-    /* 2. Ish Theme (Gothic stone, ember glow & antique gold/violet accents) */
+    /* 2. Ish Theme (Gothic stone, antique gold framing, crimson-to-gold bars & royal plum Save Job button) */
     body[data-theme="ish"] {
-      --bg: #0d0a10;
-      --bg-grad: radial-gradient(ellipse 88% 36% at 50% 100%, rgba(234, 88, 12, 0.28), rgba(153, 27, 27, 0.12) 48%, transparent 72%),
-                 radial-gradient(ellipse 76% 42% at 50% 0%, rgba(126, 34, 206, 0.16), transparent 62%),
-                 linear-gradient(180deg, #1d1822 0%, #110e15 48%, #0a080c 100%);
-      --bg-pattern: repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.032) 0px, rgba(212, 175, 55, 0.032) 1px, transparent 1px, transparent 14px),
-                    repeating-linear-gradient(45deg, rgba(168, 85, 247, 0.028) 0px, rgba(168, 85, 247, 0.028) 1px, transparent 1px, transparent 14px),
-                    radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.05), transparent 55%);
+      --bg: #0c0910;
+      --bg-grad: radial-gradient(ellipse 92% 34% at 50% 100%, rgba(234, 88, 12, 0.36), rgba(153, 27, 27, 0.18) 46%, transparent 72%),
+                 radial-gradient(ellipse 80% 42% at 50% 0%, rgba(88, 28, 135, 0.22), transparent 62%),
+                 linear-gradient(180deg, #1b1620 0%, #100d14 52%, #09070b 100%);
+      --bg-pattern: repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.036) 0px, rgba(212, 175, 55, 0.036) 1px, transparent 1px, transparent 14px),
+                    repeating-linear-gradient(45deg, rgba(147, 51, 234, 0.03) 0px, rgba(147, 51, 234, 0.03) 1px, transparent 1px, transparent 14px),
+                    radial-gradient(circle at 50% 22%, rgba(251, 191, 36, 0.05), transparent 58%);
       --bg-pattern-size: auto;
       --bg-pattern-opacity: 0.95;
-      --card: linear-gradient(168deg, rgba(34, 29, 40, 0.97), rgba(18, 15, 22, 0.99));
-      --surface-inset: linear-gradient(180deg, rgba(12, 10, 15, 0.96), rgba(20, 17, 25, 0.94));
-      --top-bar-bg: rgba(16, 13, 20, 0.96);
-      --input-bg: #100d14;
-      --option-bg: #191520;
-      --secondary-btn-bg: rgba(45, 38, 53, 0.92);
-      --close-btn-bg: rgba(52, 43, 62, 0.94);
-      --row-alt-bg: rgba(29, 24, 35, 0.85);
-      --row-foot-bg: rgba(37, 31, 45, 0.94);
-      --checkbox-bg: rgba(24, 20, 29, 0.72);
-      --checkbox-hover-bg: rgba(42, 35, 51, 0.88);
-      --job-item-bg: linear-gradient(165deg, rgba(22, 18, 27, 0.98), rgba(13, 11, 16, 0.99));
-      --bubble-bg: rgba(46, 36, 58, 0.97);
-      --bar-track-bg: rgba(41, 35, 49, 0.88);
-      --preview-bg: #0e0b11;
-      --th-bg: rgba(68, 34, 96, 0.88);
-      --border: rgba(212, 175, 55, 0.28);
-      --border-strong: rgba(234, 179, 8, 0.46);
-      --border-cyan: rgba(251, 191, 36, 0.58);
-      --metallic-sheen: linear-gradient(90deg, rgba(147, 51, 234, 0.25), rgba(250, 204, 21, 0.82), rgba(234, 88, 12, 0.35));
-      --text: #faf6ee;
-      --text-secondary: #e2d9c8;
-      --muted: #b0a392;
+      --card: linear-gradient(170deg, rgba(32, 27, 37, 0.98), rgba(17, 14, 21, 0.99));
+      --surface-inset: linear-gradient(180deg, rgba(11, 9, 14, 0.97), rgba(19, 16, 23, 0.95));
+      --top-bar-bg: rgba(15, 12, 19, 0.97);
+      --input-bg: #110e15;
+      --option-bg: #1a1521;
+      --secondary-btn-bg: rgba(43, 36, 51, 0.94);
+      --close-btn-bg: rgba(51, 42, 60, 0.95);
+      --row-alt-bg: rgba(27, 22, 33, 0.88);
+      --row-foot-bg: rgba(35, 29, 43, 0.95);
+      --checkbox-bg: rgba(22, 18, 27, 0.78);
+      --checkbox-hover-bg: rgba(40, 33, 49, 0.9);
+      --job-item-bg: linear-gradient(168deg, rgba(21, 17, 26, 0.98), rgba(12, 10, 15, 0.99));
+      --bubble-bg: rgba(44, 34, 55, 0.98);
+      --bar-track-bg: rgba(18, 15, 22, 0.95);
+      --preview-bg: #0d0a10;
+      --th-bg: rgba(68, 33, 97, 0.92);
+      --border: rgba(202, 163, 74, 0.34);
+      --border-strong: rgba(234, 192, 92, 0.56);
+      --border-cyan: rgba(251, 191, 36, 0.72);
+      --metallic-sheen: linear-gradient(90deg, rgba(168, 85, 247, 0.32), rgba(253, 224, 71, 0.92), rgba(234, 88, 12, 0.45));
+      --text: #fbf6ec;
+      --text-secondary: #e5dac5;
+      --muted: #b6a690;
       --cyan: #fbbf24;
       --accent-secondary: #c084fc;
       --emerald: #10b981;
@@ -161,13 +165,17 @@
       --rose: #fb7185;
       --danger: #ef4444;
       --blue: #60a5fa;
-      --shadow-card: 0 14px 32px rgba(4, 2, 7, 0.65), inset 0 1px 0 rgba(250, 204, 21, 0.22);
-      --shadow-modal: 0 26px 64px rgba(3, 1, 5, 0.88), inset 0 1px 0 rgba(250, 204, 21, 0.26);
-      --btn-primary-grad: linear-gradient(135deg, #581c87, #7e22ce 55%, #b45309);
-      --btn-primary-shadow: 0 6px 20px rgba(126, 34, 206, 0.36), inset 0 1px 0 rgba(253, 224, 71, 0.28);
-      --tab-active-grad: linear-gradient(135deg, rgba(126, 34, 206, 0.34), rgba(245, 158, 11, 0.22));
-      --req-bar-grad: linear-gradient(90deg, #9333ea, #f97316 58%, #facc15);
-      --given-bar-grad: linear-gradient(90deg, #dc2626, #f59e0b 55%, #fde047);
+      --shadow-card: 0 14px 34px rgba(3, 1, 6, 0.72), 0 0 0 1px rgba(10, 8, 12, 0.9), inset 0 1px 0 rgba(253, 224, 71, 0.28);
+      --shadow-modal: 0 28px 68px rgba(2, 1, 4, 0.92), inset 0 1px 0 rgba(253, 224, 71, 0.32);
+      /* Matches the circled plum/violet Save Job button with warm gold rim & glow */
+      --btn-primary-grad: linear-gradient(180deg, #7e22ce 0%, #581c87 52%, #3b0764 100%);
+      --btn-primary-border: rgba(250, 204, 21, 0.72);
+      --btn-primary-shadow: 0 0 18px rgba(168, 85, 247, 0.38), 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+      --tab-active-grad: linear-gradient(180deg, rgba(126, 34, 206, 0.42), rgba(88, 28, 135, 0.28));
+      /* Matches the circled purple-to-gold and crimson-ember-to-gold bars */
+      --req-bar-grad: linear-gradient(90deg, #6b21a8 0%, #a855f7 42%, #f59e0b 78%, #fde047 100%);
+      --given-bar-grad: linear-gradient(90deg, #991b1b 0%, #dc2626 36%, #f97316 68%, #facc15 100%);
+      --marker-color: #fde047;
     }
 
     /* 3. Arctic Light with crisp platinum & brushed chrome accents */
@@ -216,10 +224,12 @@
       --shadow-card: 0 8px 22px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       --shadow-modal: 0 24px 56px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       --btn-primary-grad: linear-gradient(135deg, #0284c7, #059669);
+      --btn-primary-border: rgba(255, 255, 255, 0.25);
       --btn-primary-shadow: 0 5px 14px rgba(2, 132, 199, 0.22);
       --tab-active-grad: linear-gradient(135deg, rgba(2, 132, 199, 0.14), rgba(5, 150, 105, 0.12));
       --req-bar-grad: linear-gradient(90deg, #0369a1, #0284c7, #38bdf8);
       --given-bar-grad: linear-gradient(90deg, #047857, #10b981);
+      --marker-color: #0f172a;
     }
 
     /* 4. Racing Green with brushed brass/gold metallic accents */
@@ -268,10 +278,12 @@
       --shadow-card: 0 12px 30px rgba(2, 12, 8, 0.48), inset 0 1px 0 rgba(253, 224, 71, 0.16);
       --shadow-modal: 0 24px 60px rgba(1, 8, 5, 0.8), inset 0 1px 0 rgba(253, 224, 71, 0.18);
       --btn-primary-grad: linear-gradient(135deg, #047857, #059669 65%, #ca8a04);
+      --btn-primary-border: rgba(255, 255, 255, 0.16);
       --btn-primary-shadow: 0 6px 18px rgba(5, 150, 105, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       --tab-active-grad: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(234, 179, 8, 0.14));
       --req-bar-grad: linear-gradient(90deg, #059669, #34d399, #fde047);
       --given-bar-grad: linear-gradient(90deg, #10b981, #4ade80);
+      --marker-color: #fde047;
     }
 
     /* 5. Industrial Slate with brushed titanium & pewter metallic accents */
@@ -320,10 +332,12 @@
       --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(228, 228, 231, 0.16);
       --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(228, 228, 231, 0.18);
       --btn-primary-grad: linear-gradient(135deg, #475569, #d97706 75%, #f59e0b);
+      --btn-primary-border: rgba(255, 255, 255, 0.16);
       --btn-primary-shadow: 0 6px 18px rgba(217, 119, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       --tab-active-grad: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(148, 163, 184, 0.18));
       --req-bar-grad: linear-gradient(90deg, #94a3b8, #e4e4e7, #fbbf24);
       --given-bar-grad: linear-gradient(90deg, #059669, #34d399);
+      --marker-color: #fafafa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -424,11 +438,11 @@
       content: '';
       position: absolute;
       top: 0;
-      left: 10%;
-      right: 10%;
+      left: 6%;
+      right: 6%;
       height: 1px;
       background: var(--metallic-sheen);
-      opacity: 0.65;
+      opacity: 0.72;
       pointer-events: none;
     }
     .card h2 { font-size: 1.02rem; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.01em; }
@@ -447,7 +461,7 @@
       background: var(--tab-active-grad);
       border: 1px solid var(--border-cyan);
       color: var(--text);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2), inset 0 1px 0 var(--metallic-sheen);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25), inset 0 1px 0 var(--metallic-sheen);
     }
 
     /* Period Strip */
@@ -505,15 +519,15 @@
     body[data-theme="arctic-light"] input,
     body[data-theme="arctic-light"] textarea { color-scheme: light; }
     select option { background-color: var(--option-bg); color: var(--text); }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--border-cyan); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.22); }
     input[type="file"] { padding: 7px 9px; font-size: 0.82rem; color: var(--text-secondary); }
 
     button {
       border: none; border-radius: 11px; padding: 11px 14px; font-weight: 700; font-size: 0.9rem;
       cursor: pointer; touch-action: manipulation;
-      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-    button:hover { filter: brightness(1.05); }
+    button:hover { filter: brightness(1.06); }
     button:active { transform: scale(0.97); }
 
     .btn-primary {
@@ -521,7 +535,8 @@
       color: #ffffff;
       width: 100%;
       box-shadow: var(--btn-primary-shadow);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--btn-primary-border);
+      letter-spacing: 0.01em;
     }
     .btn-secondary {
       background: var(--secondary-btn-bg);
@@ -576,12 +591,12 @@
 
     /* Telemetry KPI & Charts */
     .telemetry-top-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px; margin-bottom: 14px; }
-    .kpi-box { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; position: relative; overflow: hidden; min-width: 0; }
+    .kpi-box { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; position: relative; overflow: hidden; min-width: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
     .kpi-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-    .kpi-box.amber-border { border-color: rgba(245, 158, 11, 0.34); }
-    .kpi-box.amber-border::before { background: linear-gradient(90deg, #d97706, #fbbf24, var(--accent-secondary)); }
-    .kpi-box.emerald-border { border-color: rgba(16, 185, 129, 0.38); }
-    .kpi-box.emerald-border::before { background: linear-gradient(90deg, #059669, #34d399, var(--accent-secondary)); }
+    .kpi-box.amber-border { border-color: var(--border-strong); }
+    .kpi-box.amber-border::before { background: linear-gradient(90deg, #7e22ce, #f97316, #facc15); }
+    .kpi-box.emerald-border { border-color: var(--border-strong); }
+    .kpi-box.emerald-border::before { background: linear-gradient(90deg, #991b1b, #f97316, #facc15); }
     .kpi-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 6px; }
     .kpi-value { font-size: 1.75rem; font-weight: 800; line-height: 1.1; margin-bottom: 8px; letter-spacing: -0.02em; }
     .amber-text { color: var(--amber-bright); }
@@ -591,18 +606,18 @@
     .kpi-delta.down { color: var(--danger); background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.25); }
     .kpi-delta.flat { color: var(--muted); background: rgba(148, 163, 184, 0.12); border: 1px solid var(--border); }
 
-    .chart-panel { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+    .chart-panel { background: var(--surface-inset); border: 1px solid var(--border-strong); border-radius: 14px; padding: 15px; margin-bottom: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35); }
     .chart-panel-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
     .chart-panel-header strong { color: var(--text); font-size: 0.9rem; }
     .bar-chart-row { margin-bottom: 16px; }
     .bar-chart-row:last-child { margin-bottom: 2px; }
     .bar-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 14px; }
     .bar-meta strong { color: var(--text); }
-    .bar-track { position: relative; height: 12px; background: var(--bar-track-bg); border-radius: 999px; overflow: visible; border: 1px solid var(--border); }
-    .bar-fill-req, .bar-fill-given { height: 100%; border-radius: 999px; max-width: 100%; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-track { position: relative; height: 13px; background: var(--bar-track-bg); border-radius: 999px; overflow: visible; border: 1px solid var(--border-strong); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65); }
+    .bar-fill-req, .bar-fill-given { height: 100%; border-radius: 999px; max-width: 100%; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
     .bar-fill-req { background: var(--req-bar-grad); }
     .bar-fill-given { background: var(--given-bar-grad); }
-    .bar-target-marker { position: absolute; top: -3px; bottom: -3px; width: 2px; left: 100%; transform: translateX(-50%); background: var(--text); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); pointer-events: none; }
+    .bar-target-marker { position: absolute; top: -4px; bottom: -4px; width: 2.5px; left: 100%; transform: translateX(-50%); background: var(--marker-color); border-radius: 2px; box-shadow: 0 0 6px rgba(250, 204, 21, 0.55); pointer-events: none; }
     .bar-target-marker::after { content: '100%'; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 0.62rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
 
     .summary-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; align-items: center; background: var(--surface-inset); border: 1px solid var(--border); padding: 12px 10px; border-radius: 14px; text-align: center; }
@@ -672,7 +687,7 @@
     .checkbox-label:hover { border-color: var(--border-cyan); background: var(--checkbox-hover-bg); }
     .checkbox-label input[type="checkbox"], .job-checkbox { width: 17px; height: 17px; accent-color: var(--cyan); cursor: pointer; flex-shrink: 0; }
     .nested-section { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); }
-    .form-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .form-actions { display: flex; gap: 8px; margin-top: 14px; }
 
     /* Job Log & Search */
     .list-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; flex-wrap: wrap; }
@@ -754,11 +769,11 @@
     .theme-card:hover { border-color: var(--border-strong); }
     .theme-card.active {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.24), inset 0 1px 0 var(--metallic-sheen);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.24), inset 0 1px 0 var(--metallic-sheen);
     }
     .theme-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .theme-card-name { font-size: 0.84rem; font-weight: 800; color: var(--text); }
-    .theme-card-badge { font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--cyan); white-space: nowrap; }
+    .theme-card-badge { font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(251, 191, 36, 0.16); color: var(--cyan); white-space: nowrap; }
     .theme-card-sub { font-size: 0.71rem; color: var(--muted); line-height: 1.3; }
     .theme-swatches { display: flex; align-items: center; gap: 6px; }
     .theme-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, 0.45); flex-shrink: 0; }
@@ -1361,8 +1376,8 @@
       {
         id: 'ish',
         name: 'Ish',
-        note: 'Gothic stone, ember glow & antique gold',
-        swatches: ['#1d1822', '#c084fc', '#fbbf24'],
+        note: 'Gothic stone, ember-gold bars & plum trim',
+        swatches: ['#1b1620', '#7e22ce', '#facc15'],
         metal: 'linear-gradient(90deg, #7e22ce, #facc15, #ea580c)',
         metaColor: '#0d0a10'
       },
