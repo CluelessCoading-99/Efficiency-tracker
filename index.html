@@ -16,12 +16,16 @@
     :root,
     body[data-theme="graphite-pro"] {
       --bg: #090e14;
-      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(148, 163, 184, 0.14), transparent 56%),
+      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(148, 163, 184, 0.16), transparent 56%),
                  radial-gradient(ellipse 72% 42% at 15% 5%, rgba(56, 189, 248, 0.11), transparent 56%),
                  linear-gradient(180deg, #10161f 0%, #070b10 100%);
+      --bg-pattern: repeating-linear-gradient(135deg, rgba(226, 232, 240, 0.035) 0px, rgba(226, 232, 240, 0.035) 1px, transparent 1px, transparent 7px),
+                    repeating-linear-gradient(45deg, rgba(148, 163, 184, 0.022) 0px, rgba(148, 163, 184, 0.022) 1px, transparent 1px, transparent 7px);
+      --bg-pattern-size: auto;
+      --bg-pattern-opacity: 0.9;
       --card: linear-gradient(165deg, rgba(24, 30, 40, 0.97), rgba(14, 18, 25, 0.98));
       --surface-inset: linear-gradient(180deg, rgba(9, 13, 19, 0.95), rgba(13, 17, 24, 0.92));
-      --top-bar-bg: rgba(11, 15, 22, 0.97);
+      --top-bar-bg: rgba(11, 15, 22, 0.96);
       --input-bg: #0a0f16;
       --option-bg: #111722;
       --secondary-btn-bg: rgba(36, 44, 58, 0.9);
@@ -64,12 +68,16 @@
     /* 0. Original Theme */
     body[data-theme="original"] {
       --bg: #070c13;
-      --bg-grad: radial-gradient(ellipse 75% 45% at 85% 5%, rgba(16, 185, 129, 0.15), transparent 55%),
-                 radial-gradient(ellipse 70% 42% at 15% 4%, rgba(34, 211, 238, 0.13), transparent 55%),
+      --bg-grad: radial-gradient(ellipse 75% 45% at 85% 5%, rgba(16, 185, 129, 0.16), transparent 55%),
+                 radial-gradient(ellipse 70% 42% at 15% 4%, rgba(34, 211, 238, 0.14), transparent 55%),
                  linear-gradient(180deg, #0b121c 0%, #060a10 100%);
+      --bg-pattern: linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+      --bg-pattern-size: 28px 28px;
+      --bg-pattern-opacity: 0.75;
       --card: rgba(15, 23, 36, 0.96);
       --surface-inset: rgba(7, 12, 20, 0.9);
-      --top-bar-bg: rgba(9, 15, 25, 0.97);
+      --top-bar-bg: rgba(9, 15, 25, 0.96);
       --input-bg: #090f18;
       --option-bg: #0d1522;
       --secondary-btn-bg: rgba(30, 41, 59, 0.86);
@@ -112,12 +120,17 @@
     /* 2. Executive Navy with brushed steel-blue metallic accents */
     body[data-theme="executive-navy"] {
       --bg: #050c1a;
-      --bg-grad: radial-gradient(ellipse 80% 48% at 82% 4%, rgba(14, 165, 233, 0.2), transparent 56%),
-                 radial-gradient(ellipse 75% 45% at 18% 5%, rgba(37, 99, 235, 0.22), transparent 58%),
+      --bg-grad: radial-gradient(ellipse 80% 48% at 82% 4%, rgba(14, 165, 233, 0.22), transparent 56%),
+                 radial-gradient(ellipse 75% 45% at 18% 5%, rgba(37, 99, 235, 0.24), transparent 58%),
                  linear-gradient(180deg, #09162e 0%, #040914 100%);
+      --bg-pattern: linear-gradient(to right, rgba(125, 211, 252, 0.045) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(59, 130, 246, 0.045) 1px, transparent 1px),
+                    radial-gradient(circle at 50% 0%, rgba(186, 230, 253, 0.06), transparent 65%);
+      --bg-pattern-size: 36px 36px, 36px 36px, auto;
+      --bg-pattern-opacity: 0.85;
       --card: linear-gradient(165deg, rgba(13, 26, 51, 0.97), rgba(7, 15, 31, 0.98));
       --surface-inset: linear-gradient(180deg, rgba(5, 12, 26, 0.95), rgba(9, 20, 41, 0.92));
-      --top-bar-bg: rgba(6, 14, 30, 0.97);
+      --top-bar-bg: rgba(6, 14, 30, 0.96);
       --input-bg: #061022;
       --option-bg: #0b1830;
       --secondary-btn-bg: rgba(21, 40, 74, 0.88);
@@ -160,9 +173,13 @@
     /* 3. Arctic Light with crisp platinum & brushed chrome accents */
     body[data-theme="arctic-light"] {
       --bg: #eef3f8;
-      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(2, 132, 199, 0.1), transparent 56%),
+      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(2, 132, 199, 0.11), transparent 56%),
                  radial-gradient(ellipse 75% 42% at 15% 5%, rgba(15, 23, 42, 0.06), transparent 56%),
                  linear-gradient(180deg, #f5f8fb 0%, #e7eef6 100%);
+      --bg-pattern: linear-gradient(to right, rgba(71, 85, 105, 0.055) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(71, 85, 105, 0.055) 1px, transparent 1px);
+      --bg-pattern-size: 24px 24px;
+      --bg-pattern-opacity: 0.7;
       --card: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(246, 249, 252, 0.98));
       --surface-inset: linear-gradient(180deg, rgba(238, 243, 249, 0.96), rgba(244, 248, 252, 0.96));
       --top-bar-bg: rgba(255, 255, 255, 0.96);
@@ -208,12 +225,16 @@
     /* 4. Racing Green with brushed brass/gold metallic accents */
     body[data-theme="racing-green"] {
       --bg: #05110d;
-      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(16, 185, 129, 0.18), transparent 56%),
-                 radial-gradient(ellipse 75% 42% at 15% 5%, rgba(212, 175, 55, 0.12), transparent 56%),
+      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(16, 185, 129, 0.19), transparent 56%),
+                 radial-gradient(ellipse 75% 42% at 15% 5%, rgba(212, 175, 55, 0.14), transparent 56%),
                  linear-gradient(180deg, #081c15 0%, #040d0a 100%);
+      --bg-pattern: repeating-linear-gradient(120deg, rgba(253, 224, 71, 0.03) 0px, rgba(253, 224, 71, 0.03) 1px, transparent 1px, transparent 12px),
+                    repeating-linear-gradient(60deg, rgba(52, 211, 153, 0.035) 0px, rgba(52, 211, 153, 0.035) 1px, transparent 1px, transparent 12px);
+      --bg-pattern-size: auto;
+      --bg-pattern-opacity: 0.85;
       --card: linear-gradient(165deg, rgba(11, 31, 24, 0.97), rgba(7, 19, 15, 0.98));
       --surface-inset: linear-gradient(180deg, rgba(5, 15, 11, 0.95), rgba(8, 23, 18, 0.92));
-      --top-bar-bg: rgba(6, 18, 14, 0.97);
+      --top-bar-bg: rgba(6, 18, 14, 0.96);
       --input-bg: #06130e;
       --option-bg: #0a1d16;
       --secondary-btn-bg: rgba(18, 46, 36, 0.88);
@@ -256,12 +277,16 @@
     /* 5. Industrial Slate with brushed titanium & pewter metallic accents */
     body[data-theme="industrial-slate"] {
       --bg: #0c0f14;
-      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(245, 158, 11, 0.13), transparent 56%),
-                 radial-gradient(ellipse 75% 42% at 15% 5%, rgba(148, 163, 184, 0.14), transparent 56%),
+      --bg-grad: radial-gradient(ellipse 80% 45% at 85% 4%, rgba(245, 158, 11, 0.14), transparent 56%),
+                 radial-gradient(ellipse 75% 42% at 15% 5%, rgba(148, 163, 184, 0.15), transparent 56%),
                  linear-gradient(180deg, #141922 0%, #090c10 100%);
+      --bg-pattern: repeating-linear-gradient(0deg, rgba(228, 228, 231, 0.025) 0px, rgba(228, 228, 231, 0.025) 1px, transparent 1px, transparent 6px),
+                    repeating-linear-gradient(90deg, rgba(245, 158, 11, 0.025) 0px, rgba(245, 158, 11, 0.025) 1px, transparent 1px, transparent 24px);
+      --bg-pattern-size: auto;
+      --bg-pattern-opacity: 0.9;
       --card: linear-gradient(165deg, rgba(28, 34, 44, 0.97), rgba(18, 22, 29, 0.98));
       --surface-inset: linear-gradient(180deg, rgba(12, 15, 20, 0.95), rgba(17, 21, 28, 0.92));
-      --top-bar-bg: rgba(13, 17, 23, 0.97);
+      --top-bar-bg: rgba(13, 17, 23, 0.96);
       --input-bg: #0d1016;
       --option-bg: #161b24;
       --secondary-btn-bg: rgba(42, 49, 62, 0.9);
@@ -312,7 +337,29 @@
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: rgba(34, 211, 238, 0.15);
       overflow-x: hidden;
+      position: relative;
       transition: background 0.22s ease, color 0.18s ease;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-pattern);
+      background-size: var(--bg-pattern-size);
+      opacity: var(--bg-pattern-opacity);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.2s ease, background-image 0.2s ease;
+    }
+
+    body.no-bg-texture::before {
+      opacity: 0;
+    }
+
+    .top-bar, .container {
+      position: relative;
+      z-index: 1;
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
@@ -716,6 +763,7 @@
     .theme-swatches { display: flex; align-items: center; gap: 6px; }
     .theme-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, 0.45); flex-shrink: 0; }
     .theme-metal-strip { flex: 1; height: 6px; border-radius: 999px; }
+    .texture-toggle-row { margin-top: 10px; }
 
     /* Modals & Splashes */
     .modal-backdrop {
@@ -789,6 +837,7 @@
     @media print {
       @page { margin: 12mm; }
       body { background: #fff !important; color: #111 !important; padding: 0 !important; font-size: 10.5pt; }
+      body::before { display: none !important; }
       .top-bar, .view-tabs, .backup-banner, #telemetryCard, #reportView, #jobFormCard, .search-box, .search-scope-note,
       .batch-bar, .job-actions, .job-checkbox, .cog-btn, .period-nav-btn, .today-btn,
       #toastContainer, .modal-backdrop, .list-controls, .list-header, .year-add-inside-btn, .form-actions, .report-toolbar, .info-btn { display: none !important; }
@@ -1193,6 +1242,12 @@
         <strong style="font-size:0.92rem;">Theme &amp; Metallic Accents</strong>
         <p class="hint">Saved on this device only. Changes apply immediately without touching your jobs.</p>
         <div id="themePickerGrid" class="theme-picker-grid"></div>
+        <div class="texture-toggle-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="bgTextureToggle" checked onchange="toggleBgTexture(this.checked)" />
+            <span>Show theme background grain &amp; grid texture</span>
+          </label>
+        </div>
       </div>
 
       <div class="settings-section">
@@ -1290,7 +1345,7 @@
       {
         id: 'graphite-pro',
         name: 'Graphite Pro',
-        note: 'Default gunmetal & silver metallic',
+        note: 'Brushed gunmetal & silver weave',
         swatches: ['#10161f', '#38bdf8', '#e2e8f0'],
         metal: 'linear-gradient(90deg, #475569, #f1f5f9, #94a3b8)',
         metaColor: '#090e14'
@@ -1298,7 +1353,7 @@
       {
         id: 'original',
         name: 'Original',
-        note: 'Classic dark slate, cyan & emerald',
+        note: 'Classic slate, cyan & emerald grid',
         swatches: ['#0b121c', '#22d3ee', '#34d399'],
         metal: 'linear-gradient(90deg, #0891b2, #67e8f9, #10b981)',
         metaColor: '#070c13'
@@ -1306,7 +1361,7 @@
       {
         id: 'executive-navy',
         name: 'Executive Navy',
-        note: 'Deep naval blue & chrome sheen',
+        note: 'Naval blue drafting grid & chrome',
         swatches: ['#09162e', '#38bdf8', '#bae6fd'],
         metal: 'linear-gradient(90deg, #1d4ed8, #bae6fd, #38bdf8)',
         metaColor: '#050c1a'
@@ -1314,7 +1369,7 @@
       {
         id: 'arctic-light',
         name: 'Arctic Light',
-        note: 'Crisp light surface & platinum trim',
+        note: 'Daylight sheet with crisp grid lines',
         swatches: ['#f8fafc', '#0284c7', '#64748b'],
         metal: 'linear-gradient(90deg, #94a3b8, #ffffff, #64748b)',
         metaColor: '#eef3f8'
@@ -1322,7 +1377,7 @@
       {
         id: 'racing-green',
         name: 'Racing Green',
-        note: 'Motorsport green & brushed brass',
+        note: 'Motorsport green weave & brass',
         swatches: ['#081c15', '#34d399', '#fde047'],
         metal: 'linear-gradient(90deg, #059669, #fde047, #ca8a04)',
         metaColor: '#05110d'
@@ -1330,7 +1385,7 @@
       {
         id: 'industrial-slate',
         name: 'Industrial Slate',
-        note: 'Workshop pewter & amber steel',
+        note: 'Machined pewter lines & amber',
         swatches: ['#141922', '#fbbf24', '#d4d4d8'],
         metal: 'linear-gradient(90deg, #71717a, #e4e4e7, #f59e0b)',
         metaColor: '#0c0f14'
@@ -1338,6 +1393,7 @@
     ];
 
     const THEME_STORAGE_KEY = 'workshop_tracker_theme_v1';
+    const BG_TEXTURE_STORAGE_KEY = 'workshop_tracker_bg_texture_v1';
 
     const TECHNICIANS = [
       { id: 'richard_harrison', name: 'Richard Harrison', match: 'richard harrison' },
@@ -1413,7 +1469,28 @@
       return 'graphite-pro';
     }
 
+    function getSavedBgTextureEnabled() {
+      try {
+        const stored = localStorage.getItem(BG_TEXTURE_STORAGE_KEY);
+        if (stored === 'false') return false;
+      } catch (e) {}
+      return true;
+    }
+
     let currentThemeId = getSavedThemeId();
+    let bgTextureEnabled = getSavedBgTextureEnabled();
+
+    function applyBgTexture(enabled) {
+      bgTextureEnabled = Boolean(enabled);
+      document.body.classList.toggle('no-bg-texture', !bgTextureEnabled);
+      if ($('bgTextureToggle')) $('bgTextureToggle').checked = bgTextureEnabled;
+      try { localStorage.setItem(BG_TEXTURE_STORAGE_KEY, String(bgTextureEnabled)); } catch (e) {}
+    }
+
+    window.toggleBgTexture = enabled => {
+      applyBgTexture(enabled);
+      showToast(bgTextureEnabled ? 'Background texture enabled' : 'Background texture hidden', 'info', 1800);
+    };
 
     function applyTheme(themeId, notify = false) {
       const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
@@ -1716,7 +1793,7 @@
       });
     }
 
-    window.openSettingsModal = () => { renderThemePicker(); updateBackupStatusDisplay(); toggleModal('settingsModal', true); };
+    window.openSettingsModal = () => { renderThemePicker(); applyBgTexture(bgTextureEnabled); updateBackupStatusDisplay(); toggleModal('settingsModal', true); };
     window.openCsvInfoSplash = () => { updateTechnicianLabels(); toggleModal('csvInfoSplash', true); };
     window.closeAddYearSplash = () => { pendingNextYear = null; toggleModal('addYearSplash', false); };
 
@@ -2605,6 +2682,7 @@
 
     (function init() {
       applyTheme(currentThemeId, false);
+      applyBgTexture(bgTextureEnabled);
       const today = new Date(), currentYear = today.getFullYear();
       $('monthSelect').innerHTML = MONTHS.map((name, idx) => `<option value="${idx}">${name}</option>`).join('');
       appData.years = Array.from(new Set([...(appData.years || []).map(Number), currentYear])).sort((a, b) => a - b);
