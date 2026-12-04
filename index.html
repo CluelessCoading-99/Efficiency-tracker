@@ -121,16 +121,15 @@
       --marker-color: #f8fafc;
     }
 
-    /* 2. Ish Theme (Gothic stone, antique gold framing, crimson-to-gold bars & royal plum Save Job button) */
+    /* 2. Ish Theme (Gothic stone arches, angled chamfered corners, crimson-to-gold bars & royal plum Save Job button) */
     body[data-theme="ish"] {
       --bg: #0c0910;
-      --bg-grad: radial-gradient(ellipse 92% 34% at 50% 100%, rgba(234, 88, 12, 0.36), rgba(153, 27, 27, 0.18) 46%, transparent 72%),
-                 radial-gradient(ellipse 80% 42% at 50% 0%, rgba(88, 28, 135, 0.22), transparent 62%),
+      --bg-grad: radial-gradient(ellipse 96% 36% at 50% 100%, rgba(234, 88, 12, 0.42), rgba(153, 27, 27, 0.22) 48%, transparent 74%),
+                 radial-gradient(ellipse 84% 44% at 50% 0%, rgba(88, 28, 135, 0.24), transparent 64%),
                  linear-gradient(180deg, #1b1620 0%, #100d14 52%, #09070b 100%);
-      --bg-pattern: repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.036) 0px, rgba(212, 175, 55, 0.036) 1px, transparent 1px, transparent 14px),
-                    repeating-linear-gradient(45deg, rgba(147, 51, 234, 0.03) 0px, rgba(147, 51, 234, 0.03) 1px, transparent 1px, transparent 14px),
-                    radial-gradient(circle at 50% 22%, rgba(251, 191, 36, 0.05), transparent 58%);
-      --bg-pattern-size: auto;
+      --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220' viewBox='0 0 160 220'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cpath d='M0 220 V110 Q0 32 80 8 Q160 32 160 110 V220'/%3E%3Cpath d='M18 220 V116 Q18 52 80 28 Q142 52 142 116 V220'/%3E%3Cpath d='M80 8 V28 M46 68 H114 M80 48 V92'/%3E%3Cpath d='M0 156 H160 M0 188 H160 M52 156 V188 M108 156 V188 M26 188 V220 M80 188 V220 M134 188 V220' stroke='%23a855f7' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
+                    repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.025) 0px, rgba(212, 175, 55, 0.025) 1px, transparent 1px, transparent 12px);
+      --bg-pattern-size: 160px 220px, auto;
       --bg-pattern-opacity: 0.95;
       --card: linear-gradient(170deg, rgba(32, 27, 37, 0.98), rgba(17, 14, 21, 0.99));
       --surface-inset: linear-gradient(180deg, rgba(11, 9, 14, 0.97), rgba(19, 16, 23, 0.95));
@@ -148,9 +147,9 @@
       --bar-track-bg: rgba(18, 15, 22, 0.95);
       --preview-bg: #0d0a10;
       --th-bg: rgba(68, 33, 97, 0.92);
-      --border: rgba(202, 163, 74, 0.34);
-      --border-strong: rgba(234, 192, 92, 0.56);
-      --border-cyan: rgba(251, 191, 36, 0.72);
+      --border: rgba(202, 163, 74, 0.36);
+      --border-strong: rgba(234, 192, 92, 0.58);
+      --border-cyan: rgba(251, 191, 36, 0.74);
       --metallic-sheen: linear-gradient(90deg, rgba(168, 85, 247, 0.32), rgba(253, 224, 71, 0.92), rgba(234, 88, 12, 0.45));
       --text: #fbf6ec;
       --text-secondary: #e5dac5;
@@ -167,12 +166,10 @@
       --blue: #60a5fa;
       --shadow-card: 0 14px 34px rgba(3, 1, 6, 0.72), 0 0 0 1px rgba(10, 8, 12, 0.9), inset 0 1px 0 rgba(253, 224, 71, 0.28);
       --shadow-modal: 0 28px 68px rgba(2, 1, 4, 0.92), inset 0 1px 0 rgba(253, 224, 71, 0.32);
-      /* Matches the circled plum/violet Save Job button with warm gold rim & glow */
       --btn-primary-grad: linear-gradient(180deg, #7e22ce 0%, #581c87 52%, #3b0764 100%);
-      --btn-primary-border: rgba(250, 204, 21, 0.72);
+      --btn-primary-border: rgba(250, 204, 21, 0.78);
       --btn-primary-shadow: 0 0 18px rgba(168, 85, 247, 0.38), 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.45);
       --tab-active-grad: linear-gradient(180deg, rgba(126, 34, 206, 0.42), rgba(88, 28, 135, 0.28));
-      /* Matches the circled purple-to-gold and crimson-ember-to-gold bars */
       --req-bar-grad: linear-gradient(90deg, #6b21a8 0%, #a855f7 42%, #f59e0b 78%, #fde047 100%);
       --given-bar-grad: linear-gradient(90deg, #991b1b 0%, #dc2626 36%, #f97316 68%, #facc15 100%);
       --marker-color: #fde047;
@@ -446,6 +443,25 @@
       pointer-events: none;
     }
     .card h2 { font-size: 1.02rem; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.01em; }
+
+    /* Ish Theme Angled / Chamfered Corners */
+    body[data-theme="ish"] .card {
+      border-radius: 6px;
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+    }
+    body[data-theme="ish"] .btn-primary {
+      border-radius: 4px;
+      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+    }
+    body[data-theme="ish"] .bar-track {
+      border-radius: 2px;
+      clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+    }
+    body[data-theme="ish"] .bar-fill-req,
+    body[data-theme="ish"] .bar-fill-given {
+      border-radius: 2px;
+      clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+    }
 
     /* View Tabs */
     .view-tabs {
@@ -1376,7 +1392,7 @@
       {
         id: 'ish',
         name: 'Ish',
-        note: 'Gothic stone, ember-gold bars & plum trim',
+        note: 'Gothic arches, chamfered trim & ember bars',
         swatches: ['#1b1620', '#7e22ce', '#facc15'],
         metal: 'linear-gradient(90deg, #7e22ce, #facc15, #ea580c)',
         metaColor: '#0d0a10'
