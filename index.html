@@ -121,30 +121,30 @@
       --marker-color: #f8fafc;
     }
 
-    /* 2. Ish Theme (Gothic stone arches, angled corner detailing, crimson-to-gold bars & royal plum Save Job button) */
+    /* 2. Ish Theme (Gothic stone arches, translucent stone boxes, beveled plum-gold button & ember bars) */
     body[data-theme="ish"] {
       --bg: #0c0910;
-      --bg-grad: radial-gradient(ellipse 96% 36% at 50% 100%, rgba(234, 88, 12, 0.42), rgba(153, 27, 27, 0.22) 48%, transparent 74%),
-                 radial-gradient(ellipse 84% 44% at 50% 0%, rgba(88, 28, 135, 0.24), transparent 64%),
+      --bg-grad: radial-gradient(ellipse 96% 36% at 50% 100%, rgba(234, 88, 12, 0.44), rgba(153, 27, 27, 0.24) 48%, transparent 74%),
+                 radial-gradient(ellipse 84% 44% at 50% 0%, rgba(88, 28, 135, 0.25), transparent 64%),
                  linear-gradient(180deg, #1b1620 0%, #100d14 52%, #09070b 100%);
-      --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220' viewBox='0 0 160 220'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cpath d='M0 220 V110 Q0 32 80 8 Q160 32 160 110 V220'/%3E%3Cpath d='M18 220 V116 Q18 52 80 28 Q142 52 142 116 V220'/%3E%3Cpath d='M80 8 V28 M46 68 H114 M80 48 V92'/%3E%3Cpath d='M0 156 H160 M0 188 H160 M52 156 V188 M108 156 V188 M26 188 V220 M80 188 V220 M134 188 V220' stroke='%23a855f7' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
+      --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220' viewBox='0 0 160 220'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpath d='M0 220 V110 Q0 32 80 8 Q160 32 160 110 V220'/%3E%3Cpath d='M18 220 V116 Q18 52 80 28 Q142 52 142 116 V220'/%3E%3Cpath d='M80 8 V28 M46 68 H114 M80 48 V92'/%3E%3Cpath d='M0 156 H160 M0 188 H160 M52 156 V188 M108 156 V188 M26 188 V220 M80 188 V220 M134 188 V220' stroke='%23a855f7' stroke-opacity='0.11'/%3E%3C/g%3E%3C/svg%3E"),
                     repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.025) 0px, rgba(212, 175, 55, 0.025) 1px, transparent 1px, transparent 12px);
       --bg-pattern-size: 160px 220px, auto;
-      --bg-pattern-opacity: 0.95;
-      --card: linear-gradient(170deg, rgba(32, 27, 37, 0.98), rgba(17, 14, 21, 0.99));
-      --surface-inset: linear-gradient(180deg, rgba(11, 9, 14, 0.97), rgba(19, 16, 23, 0.95));
-      --top-bar-bg: rgba(15, 12, 19, 0.97);
-      --input-bg: #110e15;
+      --bg-pattern-opacity: 0.98;
+      --card: linear-gradient(170deg, rgba(30, 24, 36, 0.82), rgba(16, 12, 20, 0.88));
+      --surface-inset: linear-gradient(180deg, rgba(12, 9, 16, 0.78), rgba(20, 15, 25, 0.76));
+      --top-bar-bg: rgba(15, 12, 19, 0.95);
+      --input-bg: rgba(14, 11, 18, 0.88);
       --option-bg: #1a1521;
-      --secondary-btn-bg: rgba(43, 36, 51, 0.94);
-      --close-btn-bg: rgba(51, 42, 60, 0.95);
-      --row-alt-bg: rgba(27, 22, 33, 0.88);
-      --row-foot-bg: rgba(35, 29, 43, 0.95);
-      --checkbox-bg: rgba(22, 18, 27, 0.78);
-      --checkbox-hover-bg: rgba(40, 33, 49, 0.9);
-      --job-item-bg: linear-gradient(168deg, rgba(21, 17, 26, 0.98), rgba(12, 10, 15, 0.99));
-      --bubble-bg: rgba(44, 34, 55, 0.98);
-      --bar-track-bg: rgba(18, 15, 22, 0.95);
+      --secondary-btn-bg: rgba(43, 36, 51, 0.9);
+      --close-btn-bg: rgba(51, 42, 60, 0.94);
+      --row-alt-bg: rgba(27, 22, 33, 0.86);
+      --row-foot-bg: rgba(35, 29, 43, 0.94);
+      --checkbox-bg: rgba(18, 14, 23, 0.74);
+      --checkbox-hover-bg: rgba(40, 33, 49, 0.88);
+      --job-item-bg: linear-gradient(168deg, rgba(21, 17, 26, 0.88), rgba(12, 10, 15, 0.92));
+      --bubble-bg: rgba(44, 34, 55, 0.96);
+      --bar-track-bg: rgba(18, 15, 22, 0.92);
       --preview-bg: #0d0a10;
       --th-bg: rgba(68, 33, 97, 0.92);
       --border: rgba(202, 163, 74, 0.36);
@@ -164,11 +164,11 @@
       --rose: #fb7185;
       --danger: #ef4444;
       --blue: #60a5fa;
-      --shadow-card: 0 14px 34px rgba(3, 1, 6, 0.72), 0 0 0 1px rgba(10, 8, 12, 0.9), inset 0 1px 0 rgba(253, 224, 71, 0.28);
+      --shadow-card: 0 14px 34px rgba(3, 1, 6, 0.72), 0 0 0 1px rgba(10, 8, 12, 0.85), inset 0 1px 0 rgba(253, 224, 71, 0.28);
       --shadow-modal: 0 28px 68px rgba(2, 1, 4, 0.92), inset 0 1px 0 rgba(253, 224, 71, 0.32);
       --btn-primary-grad: linear-gradient(180deg, #7e22ce 0%, #581c87 52%, #3b0764 100%);
-      --btn-primary-border: rgba(250, 204, 21, 0.78);
-      --btn-primary-shadow: 0 0 18px rgba(168, 85, 247, 0.38), 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+      --btn-primary-border: rgba(250, 204, 21, 0.82);
+      --btn-primary-shadow: 0 0 20px rgba(168, 85, 247, 0.42), 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.52), inset 0 -2px 6px rgba(24, 4, 45, 0.7);
       --tab-active-grad: linear-gradient(180deg, rgba(126, 34, 206, 0.42), rgba(88, 28, 135, 0.28));
       --req-bar-grad: linear-gradient(90deg, #6b21a8 0%, #a855f7 42%, #f59e0b 78%, #fde047 100%);
       --given-bar-grad: linear-gradient(90deg, #991b1b 0%, #dc2626 36%, #f97316 68%, #facc15 100%);
@@ -424,6 +424,7 @@
     .container { padding: 14px 12px; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .card {
       background: var(--card);
+      backdrop-filter: blur(5px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
@@ -444,48 +445,40 @@
     }
     .card h2 { font-size: 1.02rem; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.01em; }
 
-    /* Ish Theme Angled Corner Accents (without cropping shapes) */
+    /* Subtle gothic stone texture inside Ish boxes/cards without cropping */
+    body[data-theme="ish"] .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: var(--bg-pattern);
+      background-size: var(--bg-pattern-size);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body[data-theme="ish"] .card > * {
+      position: relative;
+      z-index: 1;
+    }
+    body[data-theme="ish"].no-bg-texture .card::before {
+      opacity: 0;
+    }
+
+    /* Ish Theme Save Job Button matching rendering */
     body[data-theme="ish"] .btn-primary {
       position: relative;
-      border-radius: 11px;
-    }
-    body[data-theme="ish"] .btn-primary::before,
-    body[data-theme="ish"] .btn-primary::after {
-      content: '';
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      pointer-events: none;
-      border-color: #fde047;
-      opacity: 0.92;
-    }
-    body[data-theme="ish"] .btn-primary::before {
-      top: 3px;
-      left: 3px;
-      border-top: 2px solid #fde047;
-      border-left: 2px solid #fde047;
-    }
-    body[data-theme="ish"] .btn-primary::after {
-      bottom: 3px;
-      right: 3px;
-      border-bottom: 2px solid #fde047;
-      border-right: 2px solid #fde047;
-    }
-    body[data-theme="ish"] .bar-track {
-      position: relative;
-      border-radius: 999px;
-    }
-    body[data-theme="ish"] .bar-track::before {
-      content: '';
-      position: absolute;
-      left: -4px;
-      top: 50%;
-      width: 6px;
-      height: 6px;
-      transform: translateY(-50%) rotate(45deg);
-      background: #c084fc;
-      box-shadow: 0 0 6px rgba(192, 132, 252, 0.7);
-      pointer-events: none;
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, rgba(254, 240, 138, 0.28) 0%, transparent 22%),
+        linear-gradient(225deg, rgba(254, 240, 138, 0.22) 0%, transparent 22%),
+        linear-gradient(180deg, #8b2fc9 0%, #5b1b8c 48%, #3a0963 100%);
+      border: 1px solid rgba(250, 204, 21, 0.85);
+      box-shadow:
+        0 0 22px rgba(168, 85, 247, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(254, 249, 195, 0.65),
+        inset 0 -2px 5px rgba(20, 3, 38, 0.75);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
     }
 
     /* View Tabs */
@@ -1417,7 +1410,7 @@
       {
         id: 'ish',
         name: 'Ish',
-        note: 'Gothic arches, corner brackets & ember bars',
+        note: 'Gothic arches, stone boxes & ember bars',
         swatches: ['#1b1620', '#7e22ce', '#facc15'],
         metal: 'linear-gradient(90deg, #7e22ce, #facc15, #ea580c)',
         metaColor: '#0d0a10'
