@@ -121,7 +121,7 @@
       --marker-color: #f8fafc;
     }
 
-    /* 2. Ish Theme (Gothic stone arches, angled chamfered corners, crimson-to-gold bars & royal plum Save Job button) */
+    /* 2. Ish Theme (Gothic stone arches, angled corner detailing, crimson-to-gold bars & royal plum Save Job button) */
     body[data-theme="ish"] {
       --bg: #0c0910;
       --bg-grad: radial-gradient(ellipse 96% 36% at 50% 100%, rgba(234, 88, 12, 0.42), rgba(153, 27, 27, 0.22) 48%, transparent 74%),
@@ -444,23 +444,48 @@
     }
     .card h2 { font-size: 1.02rem; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.01em; }
 
-    /* Ish Theme Angled / Chamfered Corners */
-    body[data-theme="ish"] .card {
-      border-radius: 6px;
-      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
-    }
+    /* Ish Theme Angled Corner Accents (without cropping shapes) */
     body[data-theme="ish"] .btn-primary {
-      border-radius: 4px;
-      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+      position: relative;
+      border-radius: 11px;
+    }
+    body[data-theme="ish"] .btn-primary::before,
+    body[data-theme="ish"] .btn-primary::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      border-color: #fde047;
+      opacity: 0.92;
+    }
+    body[data-theme="ish"] .btn-primary::before {
+      top: 3px;
+      left: 3px;
+      border-top: 2px solid #fde047;
+      border-left: 2px solid #fde047;
+    }
+    body[data-theme="ish"] .btn-primary::after {
+      bottom: 3px;
+      right: 3px;
+      border-bottom: 2px solid #fde047;
+      border-right: 2px solid #fde047;
     }
     body[data-theme="ish"] .bar-track {
-      border-radius: 2px;
-      clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+      position: relative;
+      border-radius: 999px;
     }
-    body[data-theme="ish"] .bar-fill-req,
-    body[data-theme="ish"] .bar-fill-given {
-      border-radius: 2px;
-      clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+    body[data-theme="ish"] .bar-track::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      transform: translateY(-50%) rotate(45deg);
+      background: #c084fc;
+      box-shadow: 0 0 6px rgba(192, 132, 252, 0.7);
+      pointer-events: none;
     }
 
     /* View Tabs */
@@ -1392,7 +1417,7 @@
       {
         id: 'ish',
         name: 'Ish',
-        note: 'Gothic arches, chamfered trim & ember bars',
+        note: 'Gothic arches, corner brackets & ember bars',
         swatches: ['#1b1620', '#7e22ce', '#facc15'],
         metal: 'linear-gradient(90deg, #7e22ce, #facc15, #ea580c)',
         metaColor: '#0d0a10'
