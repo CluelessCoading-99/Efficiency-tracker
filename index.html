@@ -69,7 +69,8 @@
     <!-- TRACKER VIEW -->
     <div id="trackerView" class="stack">
       <section id="telemetryCard" class="card">
-        <h2>Hours vs Target</h2>
+        <h2 class="telemetry-heading">Hours vs Target</h2>
+
         <div class="telemetry-top-grid">
           <div class="kpi-box amber-border">
             <div class="kpi-label">Requested %</div>
@@ -84,21 +85,27 @@
         </div>
 
         <div class="chart-panel">
-          <svg class="ish-arch-filigree" viewBox="0 0 560 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M188 172 V96 Q188 40 280 8 Q372 40 372 96 V172" stroke="#6d5d43" stroke-width="2.4" fill="rgba(16,15,19,0.42)"/>
-            <path d="M202 172 V100 Q202 52 280 24 Q358 52 358 100 V172" stroke="#8e7856" stroke-width="1.4"/>
-            <path d="M280 32 V132 M244 68 H316" stroke="#7d6b4c" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M18 14 L182 14 L152 48 Q116 68 78 50 Q44 34 18 14 Z" fill="rgba(34,31,39,0.72)" stroke="#b39b72" stroke-width="1.8"/>
-            <path d="M542 14 L378 14 L408 48 Q444 68 482 50 Q516 34 542 14 Z" fill="rgba(34,31,39,0.72)" stroke="#b39b72" stroke-width="1.8"/>
-            <path d="M36 22 C66 20, 96 40, 128 34 C148 30, 162 22, 170 22" stroke="#dfc89d" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-            <path d="M524 22 C494 20, 464 40, 432 34 C412 30, 398 22, 390 22" stroke="#dfc89d" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-            <circle cx="518" cy="36" r="13" stroke="#cbb284" stroke-width="1.8" opacity="0.65"/>
-            <path d="M509 36 H527 M518 27 V45" stroke="#cbb284" stroke-width="1.5" opacity="0.65"/>
+          <svg class="ish-arch-filigree" viewBox="0 0 600 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Subtle pointed arch & cross in center -->
+            <path d="M225 182 V112 Q225 58 300 24 Q375 58 375 112 V182" stroke="#7d6b4b" stroke-width="1.4" opacity="0.34"/>
+            <path d="M236 182 V115 Q236 68 300 38 Q364 68 364 115 V182" stroke="#9e8964" stroke-width="1" opacity="0.24"/>
+            <path d="M300 48 V142 M274 78 H326" stroke="#8c7856" stroke-width="1.4" stroke-linecap="round" opacity="0.28"/>
+
+            <!-- Left upper corner filigree spandrel -->
+            <path d="M12 10 H218 L188 42 Q150 62 108 42 Q64 24 12 10 Z" fill="rgba(26,24,30,0.42)" stroke="#b59d72" stroke-width="1.25" opacity="0.72"/>
+            <path d="M34 18 C62 16, 92 34, 124 28 C144 24, 160 18, 172 18" stroke="#e4cfa8" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+            <path d="M58 26 C78 36, 102 38, 120 30" stroke="#cbb284" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+
+            <!-- Right upper corner filigree spandrel + crest -->
+            <path d="M588 10 H382 L412 42 Q450 62 492 42 Q536 24 588 10 Z" fill="rgba(26,24,30,0.42)" stroke="#b59d72" stroke-width="1.25" opacity="0.72"/>
+            <path d="M566 18 C538 16, 508 34, 476 28 C456 24, 440 18, 428 18" stroke="#e4cfa8" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+            <circle cx="566" cy="34" r="10" stroke="#cbb284" stroke-width="1.1" opacity="0.5"/>
+            <path d="M559 34 H573 M566 27 V41" stroke="#cbb284" stroke-width="1" opacity="0.5"/>
           </svg>
 
           <div class="chart-panel-header hours-target-subbar">
             <strong>Hours vs Target</strong>
-            <span id="chartTargetLabel">Target: 0.0h</span>
+            <span id="chartTargetLabel" class="hidden">Target: 0.0h</span>
           </div>
 
           <div class="bar-chart-row">
@@ -112,9 +119,9 @@
         </div>
 
         <div class="summary-grid tabular" role="group" aria-label="Working Days and Target Summary">
-          <div><span class="label">Working Days</span><strong id="baseDaysDisplay">0</strong><span id="netDaysSub" class="summary-sub"></span></div>
+          <div><span class="label">Working Days</span><strong id="baseDaysDisplay">0</strong><span id="netDaysSub" class="summary-sub hidden"></span></div>
           <div><span class="label">Adj. Target</span><strong id="adjTargetDisplay">0.0h</strong></div>
-          <div id="remainingCell" class="remaining-cell"><span class="label">Remaining to 100%</span><strong id="remainingHrsDisplay">0.0h</strong></div>
+          <div id="remainingCell" class="remaining-cell"><span class="label">Remaining</span><strong id="remainingHrsDisplay">0.0h</strong></div>
         </div>
         <div id="bankHolidayNote" class="bank-holiday-note hidden"></div>
       </section>
