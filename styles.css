@@ -59,24 +59,25 @@ body[data-theme="original"] {
   --given-bar-grad: linear-gradient(90deg, #0d9488 0%, #00d2be 65%, #1de9b6 100%); --marker-color: #99f6e4;
 }
 
-/* 2. Ish Theme (Cracked basalt, antique brass frames, gothic filigree & sculpted buttons) */
+/* 2. Ish Theme (Cracked basalt/slate rock, filigree buttons, angled progress bars & brass frames) */
 body[data-theme="ish"] {
-  --ish-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23ffffff' fill-opacity='0.032'%3E%3Ccircle cx='14' cy='22' r='1'/%3E%3Ccircle cx='58' cy='11' r='0.8'/%3E%3Ccircle cx='94' cy='39' r='1.2'/%3E%3Ccircle cx='142' cy='19' r='0.9'/%3E%3Ccircle cx='168' cy='64' r='1.1'/%3E%3Ccircle cx='33' cy='78' r='1.1'/%3E%3Ccircle cx='81' cy='92' r='0.8'/%3E%3Ccircle cx='127' cy='84' r='1.2'/%3E%3Ccircle cx='19' cy='134' r='0.9'/%3E%3Ccircle cx='66' cy='148' r='1.2'/%3E%3Ccircle cx='115' cy='137' r='0.9'/%3E%3Ccircle cx='159' cy='152' r='1.1'/%3E%3C/g%3E%3Cg fill='%23050507' fill-opacity='0.28'%3E%3Ccircle cx='27' cy='46' r='1.2'/%3E%3Ccircle cx='73' cy='29' r='0.9'/%3E%3Ccircle cx='118' cy='53' r='1.3'/%3E%3Ccircle cx='154' cy='37' r='1'/%3E%3Ccircle cx='49' cy='106' r='1.3'/%3E%3Ccircle cx='98' cy='114' r='1'/%3E%3Ccircle cx='146' cy='108' r='1.2'/%3E%3Ccircle cx='41' cy='162' r='1.1'/%3E%3Ccircle cx='89' cy='169' r='1.3'/%3E%3Ccircle cx='134' cy='164' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
-  --ish-fissures: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='210' viewBox='0 0 360 210'%3E%3Cg fill='none' stroke='%2308090c' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 0 L38 42 L24 76 L61 118 L45 162 L79 210' stroke-width='2.1' opacity='0.88'/%3E%3Cpath d='M38 42 L84 57 L122 45 L146 65' stroke-width='1.35' opacity='0.64'/%3E%3Cpath d='M24 76 L68 93 L92 132' stroke-width='1.2' opacity='0.56'/%3E%3Cpath d='M186 0 L167 54 L203 99 L178 148 L210 210' stroke-width='1.95' opacity='0.82'/%3E%3Cpath d='M184 74 L228 63 L258 86' stroke-width='1.2' opacity='0.58'/%3E%3Cpath d='M284 14 L317 62 L296 110 L340 156 L318 210' stroke-width='1.85' opacity='0.78'/%3E%3Cpath d='M116 136 L158 122 L178 148' stroke-width='1.25' opacity='0.6'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e8dec8' stroke-linecap='round' stroke-linejoin='round' opacity='0.085'%3E%3Cpath d='M17.5 0 L39.5 42 L25.5 76 L62.5 118 L46.5 162 L80.5 210' stroke-width='1.1'/%3E%3Cpath d='M187.5 0 L168.5 54 L204.5 99 L179.5 148 L211.5 210' stroke-width='1.1'/%3E%3Cpath d='M285.5 14 L318.5 62 L297.5 110 L341.5 156 L319.5 210' stroke-width='1.05'/%3E%3C/g%3E%3C/svg%3E");
+  --ish-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  --ish-fissures: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Cg fill='none' stroke='%2307080b' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 44 L52 62 L96 34 L148 68 L208 42 L268 74 L334 48 L420 76' stroke-width='2.6' opacity='0.92'/%3E%3Cpath d='M52 62 L68 118 L34 166 L82 206 L64 240' stroke-width='2.3' opacity='0.88'/%3E%3Cpath d='M148 68 L134 128 L178 164 L156 240' stroke-width='2.2' opacity='0.85'/%3E%3Cpath d='M268 74 L252 134 L298 172 L276 240' stroke-width='2.3' opacity='0.88'/%3E%3Cpath d='M334 48 L368 104 L344 156 L392 198 L374 240' stroke-width='2.1' opacity='0.82'/%3E%3Cpath d='M96 34 L118 88 L88 124' stroke-width='1.4' opacity='0.68'/%3E%3Cpath d='M208 42 L226 98 L194 142' stroke-width='1.45' opacity='0.7'/%3E%3C/g%3E%3Cg fill='none' stroke='%23cfc4ae' stroke-linecap='round' stroke-linejoin='round' opacity='0.16'%3E%3Cpath d='M0 42.2 L52 60.2 L96 32.2 L148 66.2 L208 40.2 L268 72.2 L334 46.2 L420 74.2' stroke-width='1.1'/%3E%3Cpath d='M50.2 62 L66.2 118 L32.2 166 L80.2 206 L62.2 240' stroke-width='1.05'/%3E%3Cpath d='M146.2 68 L132.2 128 L176.2 164 L154.2 240' stroke-width='1.05'/%3E%3Cpath d='M266.2 74 L250.2 134 L296.2 172 L274.2 240' stroke-width='1.05'/%3E%3C/g%3E%3C/svg%3E");
+  --ish-btn-filigree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='48' viewBox='0 0 320 48'%3E%3Cg fill='none' stroke='%23efe2c4' stroke-opacity='0.24' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M8 24 C14 10, 26 8, 36 16 C28 20, 22 18, 18 24 C22 30, 28 28, 36 32 C26 40, 14 38, 8 24 Z'/%3E%3Cpath d='M312 24 C306 10, 294 8, 284 16 C292 20, 298 18, 302 24 C298 30, 292 28, 284 32 C294 40, 306 38, 312 24 Z'/%3E%3Cpath d='M42 9 H278' stroke-dasharray='8 4 2 4' stroke-opacity='0.14'/%3E%3Cpath d='M42 39 H278' stroke-dasharray='8 4 2 4' stroke-opacity='0.14'/%3E%3Ccircle cx='40' cy='24' r='2' fill='%23efe2c4' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='280' cy='24' r='2' fill='%23efe2c4' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
   --bg: #111014;
-  --bg-grad: radial-gradient(ellipse 110% 34% at 50% 100%, rgba(168, 85, 247, 0.24), rgba(146, 64, 14, 0.16) 52%, transparent 78%), radial-gradient(ellipse 92% 42% at 50% 10%, rgba(88, 82, 98, 0.34), transparent 68%), linear-gradient(180deg, #1b191f 0%, #121115 55%, #0a090c 100%);
-  --bg-pattern: var(--ish-grain), var(--ish-fissures), radial-gradient(ellipse at 18% 22%, rgba(112, 116, 132, 0.18) 0%, transparent 55%), radial-gradient(ellipse at 78% 68%, rgba(9, 10, 14, 0.54) 0%, transparent 60%);
-  --bg-pattern-size: 180px 180px, 360px 210px, 100% 100%, 100% 100%; --bg-pattern-opacity: 1;
-  --stone-surface: var(--ish-grain), var(--ish-fissures), radial-gradient(ellipse 68% 45% at 22% 18%, rgba(124, 127, 142, 0.22) 0%, transparent 62%), radial-gradient(ellipse 75% 55% at 78% 76%, rgba(8, 9, 12, 0.58) 0%, transparent 66%), linear-gradient(180deg, #3a3c46 0%, #25262e 46%, #18191f 100%);
-  --stone-button-face: var(--ish-grain), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 255, 255, 0.15), transparent 65%), linear-gradient(180deg, #3f3b2e 0%, #28251d 54%, #191712 100%);
+  --bg-grad: radial-gradient(ellipse 110% 34% at 50% 100%, rgba(168, 85, 247, 0.22), rgba(146, 64, 14, 0.14) 52%, transparent 78%), radial-gradient(ellipse 92% 42% at 50% 10%, rgba(72, 68, 80, 0.28), transparent 68%), linear-gradient(180deg, #19181d 0%, #111014 55%, #09080b 100%);
+  --bg-pattern: var(--ish-grain), var(--ish-fissures), radial-gradient(ellipse 70% 45% at 24% 20%, rgba(132, 136, 152, 0.2) 0%, transparent 62%), radial-gradient(ellipse 75% 55% at 78% 76%, rgba(6, 7, 10, 0.62) 0%, transparent 68%);
+  --bg-pattern-size: 200px 200px, 420px 240px, 100% 100%, 100% 100%; --bg-pattern-opacity: 1;
+  --stone-surface: var(--ish-grain), var(--ish-fissures), radial-gradient(ellipse 68% 48% at 22% 18%, rgba(138, 142, 158, 0.26) 0%, transparent 60%), radial-gradient(ellipse 62% 52% at 80% 72%, rgba(95, 99, 114, 0.16) 0%, transparent 64%), radial-gradient(ellipse 80% 60% at 50% 85%, rgba(7, 8, 11, 0.65) 0%, transparent 72%), linear-gradient(180deg, #3c3e48 0%, #272830 46%, #17181e 100%);
+  --stone-button-face: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 255, 255, 0.14), transparent 65%), linear-gradient(180deg, #423e27 0%, #2a2717 54%, #1a180e 100%);
   --card: var(--stone-surface);
-  --surface-inset: var(--ish-grain), linear-gradient(180deg, rgba(12, 11, 14, 0.96), rgba(23, 21, 25, 0.94));
+  --surface-inset: var(--ish-grain), var(--ish-fissures), linear-gradient(180deg, rgba(13, 12, 16, 0.96), rgba(24, 22, 27, 0.94));
   --top-bar-bg: var(--ish-grain), linear-gradient(180deg, rgba(38, 36, 41, 0.98), rgba(18, 17, 20, 0.97));
-  --input-bg: var(--ish-grain), linear-gradient(180deg, #131419 0%, #1f2027 100%); --option-bg: #1c1a1f;
+  --input-bg: var(--ish-grain), linear-gradient(180deg, #121318 0%, #1e1f26 100%); --option-bg: #1c1a1f;
   --secondary-btn-bg: var(--stone-button-face); --close-btn-bg: var(--stone-button-face);
   --row-alt-bg: rgba(26, 24, 28, 0.9); --row-foot-bg: rgba(36, 33, 39, 0.95);
   --checkbox-bg: rgba(15, 14, 17, 0.85); --checkbox-hover-bg: rgba(38, 35, 42, 0.94);
-  --job-item-bg: var(--ish-grain), linear-gradient(180deg, rgba(39, 37, 43, 0.96), rgba(20, 19, 23, 0.98));
+  --job-item-bg: var(--ish-grain), var(--ish-fissures), linear-gradient(180deg, rgba(42, 43, 50, 0.96), rgba(21, 22, 27, 0.98));
   --bubble-bg: rgba(45, 38, 52, 0.97); --bar-track-bg: #0e0d10; --preview-bg: #0e0d10; --th-bg: rgba(74, 34, 96, 0.95);
   --border: #7d6b4b; --border-strong: #b49d74; --border-cyan: #d2bc8f;
   --metallic-sheen: linear-gradient(90deg, rgba(125, 107, 75, 0.35), rgba(232, 222, 200, 0.9), rgba(125, 107, 75, 0.35));
@@ -85,7 +86,7 @@ body[data-theme="ish"] {
   --amber: #d9823b; --amber-bright: #eab308; --violet: #c47ef5; --rose: #fb7185; --danger: #f87171; --blue: #60a5fa;
   --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 7px rgba(0, 0, 0, 0.75), 0 6px 16px rgba(0, 0, 0, 0.65);
   --shadow-modal: inset 0 1px 0 rgba(212, 188, 140, 0.42), inset 0 -2px 8px rgba(0, 0, 0, 0.82), 0 24px 60px rgba(0, 0, 0, 0.92);
-  --btn-primary-grad: radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 215, 255, 0.2), transparent 65%), linear-gradient(90deg, #4b1d78 0%, #8e288c 52%, #591c6e 100%);
+  --btn-primary-grad: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 220, 255, 0.22), transparent 65%), linear-gradient(90deg, #4b1d78 0%, #982894 52%, #5e1d74 100%);
   --btn-primary-border: #c8b082;
   --btn-primary-shadow: inset 0 1px 0 rgba(248, 208, 255, 0.42), inset 0 -2px 5px rgba(0, 0, 0, 0.78), 0 4px 12px rgba(0, 0, 0, 0.82);
   --tab-active-grad: var(--btn-primary-grad);
@@ -243,7 +244,7 @@ body[data-theme="ish"] .splash-panel,
 body[data-theme="ish"] .confirm-panel,
 body[data-theme="ish"] .prompt-panel {
   border: 2px solid #7d6b4b; border-radius: 6px; background-color: #25262e;
-  background-image: var(--stone-surface); background-size: 180px 180px, 360px 210px, 100% 100%, 100% 100%, 100% 100%;
+  background-image: var(--stone-surface); background-size: 200px 200px, 420px 240px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -2px 7px rgba(0, 0, 0, 0.74), 0 5px 14px rgba(0, 0, 0, 0.65);
 }
 body[data-theme="ish"] .card { padding: 15px; }
@@ -274,7 +275,7 @@ body[data-theme="ish"].no-bg-texture .prompt-panel {
 }
 
 .ish-arch-filigree { display: none; }
-body[data-theme="ish"] #telemetryCard .ish-arch-filigree { display: block; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: min(360px, 86%); height: 158px; pointer-events: none; z-index: 0; opacity: 0.82; }
+body[data-theme="ish"] #telemetryCard .ish-arch-filigree { display: block; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: min(360px, 86%); height: 158px; pointer-events: none; z-index: 0; opacity: 0.85; }
 body[data-theme="ish"].no-bg-texture #telemetryCard .ish-arch-filigree { display: none; }
 
 body[data-theme="original"] .kpi-box::after { content: ''; position: absolute; right: -14px; bottom: -18px; width: 104px; height: 104px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2314b8a6' stroke-opacity='0.14' stroke-width='2.2'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Cpath d='M60 16 L60 60 L98 82 M60 60 L22 82'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; pointer-events: none; }
@@ -290,13 +291,17 @@ body[data-theme="ish"] .view-tabs::after { display: none; }
 body[data-theme="ish"] .view-tab-btn {
   font-family: "Cinzel", Georgia, serif; font-size: 0.95rem; font-weight: 700; color: #efe5cf; text-shadow: 0 2px 2px #000;
   background-color: #3a3622;
-  background-image: var(--ish-grain), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 245, 210, 0.16), transparent 65%), linear-gradient(180deg, #433f28 0%, #2b2818 56%, #1b190f 100%);
-  background-size: 180px 180px, 100% 100%, 100% 100%;
+  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 245, 210, 0.16), transparent 65%), linear-gradient(180deg, #433f28 0%, #2b2818 56%, #1b190f 100%);
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   border: 2px solid #96815b; border-radius: 6px; padding: 11px 10px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 5px rgba(0, 0, 0, 0.75), 0 4px 9px rgba(0, 0, 0, 0.72);
 }
 body[data-theme="ish"] .view-tab-btn.active {
-  background: radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 220, 255, 0.22), transparent 65%), linear-gradient(90deg, #4d1e7c 0%, #982894 52%, #5e1d74 100%);
+  background-color: #5e1d74;
+  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 220, 255, 0.22), transparent 65%), linear-gradient(90deg, #4d1e7c 0%, #982894 52%, #5e1d74 100%);
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   border-color: #d4be90; color: #fff8eb;
   box-shadow: inset 0 1px 0 rgba(255, 224, 255, 0.45), inset 0 -2px 5px rgba(0, 0, 0, 0.78), 0 0 16px rgba(168, 60, 184, 0.42), 0 4px 10px rgba(0, 0, 0, 0.75);
 }
@@ -326,7 +331,7 @@ select, input, textarea { background-color: var(--input-bg); color: var(--text);
 body[data-theme="ish"] select, body[data-theme="ish"] input, body[data-theme="ish"] textarea,
 body[data-theme="ish"] .period-month-wrap select, body[data-theme="ish"] .year-box-wrapper select {
   background: var(--ish-grain), linear-gradient(180deg, #121318 0%, #1d1e25 100%);
-  background-size: 180px 180px, 100% 100%;
+  background-size: 200px 200px, 100% 100%;
   border: 1.5px solid #594b34; border-radius: 4px; color: #efe5cf;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.86), inset 0 -1px 0 rgba(232, 222, 200, 0.08);
 }
@@ -360,31 +365,47 @@ body:not([data-theme="arctic-light"]) .btn-del { color: #fca5a5; }
 .btn-quick-given { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.36); color: var(--emerald-bright); }
 body[data-theme="ish"] .btn-quick-given { background: radial-gradient(ellipse 80% 55% at 50% 10%, rgba(200, 255, 242, 0.16), transparent 65%), linear-gradient(180deg, #1b7268 0%, #0f443e 58%, #092b27 100%); border: 2px solid #c4ad80; color: #67f5da; text-shadow: 0 1px 2px #000; box-shadow: inset 0 1px 0 rgba(200, 255, 242, 0.25), inset 0 -2px 4px rgba(0, 0, 0, 0.75), 0 3px 7px rgba(0, 0, 0, 0.7); }
 
-/* Billing Type Toggle Buttons */
+/* Billing Type Toggle Buttons (with filigree scrollwork in Ish theme) */
 .billing-section { margin: 10px 0 8px; }
 .billing-toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
 .billing-pill-btn { padding: 10px 12px; border-radius: 11px; background: var(--surface-inset); border: 1px solid var(--border); color: var(--muted); font-size: 0.83rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 body[data-theme="ish"] .billing-pill-btn {
-  border-radius: 6px; border: 2px solid #c4ad80; color: #f6efe0; font-size: 0.94rem; padding: 11px 10px;
-  text-shadow: 0 2px 2px #000; opacity: 0.92;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 5px rgba(0, 0, 0, 0.74), 0 4px 8px rgba(0, 0, 0, 0.72);
+  position: relative; border-radius: 6px; border: 2px solid #c4ad80; color: #f6efe0; font-size: 0.92rem; padding: 11px 10px;
+  text-shadow: 0 2px 2px #000; opacity: 0.95;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 5px rgba(0, 0, 0, 0.76), 0 4px 8px rgba(0, 0, 0, 0.74);
 }
 body[data-theme="ish"] #btnBillingRetail {
-  background: var(--ish-grain), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.16), transparent 65%), linear-gradient(180deg, #1b7268 0%, #0f443e 58%, #092b27 100%);
-  background-size: 180px 180px, 100% 100%, 100% 100%;
+  background-color: #14544c;
+  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.18), transparent 65%), linear-gradient(180deg, #1b7268 0%, #0f443e 58%, #092b27 100%);
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
 }
 body[data-theme="ish"] #btnBillingWarranty {
-  background: var(--ish-grain), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.16), transparent 65%), linear-gradient(180deg, #7c203c 0%, #4a1022 58%, #2e0814 100%);
-  background-size: 180px 180px, 100% 100%, 100% 100%;
+  background-color: #5a162b;
+  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.18), transparent 65%), linear-gradient(180deg, #7c203c 0%, #4a1022 58%, #2e0814 100%);
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
 }
 body[data-theme="ish"] .billing-pill-btn.active-retail, body[data-theme="ish"] .billing-pill-btn.active-warranty {
   opacity: 1; border-color: #e6d7b8;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -2px 5px rgba(0, 0, 0, 0.74), 0 0 14px rgba(196, 173, 128, 0.35), 0 4px 10px rgba(0, 0, 0, 0.78);
 }
 .billing-pill-btn.active-retail { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.55); color: var(--emerald-bright); box-shadow: 0 2px 10px rgba(16, 185, 129, 0.14); }
-body[data-theme="ish"] .billing-pill-btn.active-retail { background: var(--ish-grain), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.22), transparent 65%), linear-gradient(180deg, #1e7f74 0%, #104a44 58%, #092d29 100%); background-size: 180px 180px, 100% 100%, 100% 100%; color: #fffaf0; }
+body[data-theme="ish"] .billing-pill-btn.active-retail {
+  background-color: #165e55;
+  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.24), transparent 65%), linear-gradient(180deg, #1e7f74 0%, #104a44 58%, #092d29 100%);
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  color: #fffaf0;
+}
 .billing-pill-btn.active-warranty { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.5); color: var(--rose); box-shadow: 0 2px 10px rgba(244, 63, 94, 0.14); }
-body[data-theme="ish"] .billing-pill-btn.active-warranty { background: var(--ish-grain), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.22), transparent 65%), linear-gradient(180deg, #8b2443 0%, #521226 58%, #330916 100%); background-size: 180px 180px, 100% 100%, 100% 100%; color: #fff5f7; }
+body[data-theme="ish"] .billing-pill-btn.active-warranty {
+  background-color: #661931;
+  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.24), transparent 65%), linear-gradient(180deg, #8b2443 0%, #521226 58%, #330916 100%);
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  color: #fff5f7;
+}
 
 .billing-card-btn { padding: 2px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.45; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 body[data-theme="ish"] .billing-card-btn { border-radius: 4px; border-width: 1.5px; text-shadow: 0 1px 1px #000; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 4px rgba(0, 0, 0, 0.65); }
@@ -435,19 +456,33 @@ body[data-theme="ish"] .chart-panel { background: transparent; border: none; box
 .chart-panel-header strong { color: var(--text); font-size: 0.9rem; }
 .bar-chart-row { margin-bottom: 18px; }
 .bar-chart-row:last-child { margin-bottom: 2px; }
-.bar-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px; }
-body[data-theme="ish"] .bar-meta { color: #efe5cf; text-shadow: 0 1px 2px #000; margin-bottom: 10px; }
-.bar-meta strong { color: var(--text); }
+.bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px; }
+body[data-theme="ish"] .bar-meta { color: #efe5cf; text-shadow: 0 1px 2px #000; margin-bottom: 10px; font-size: 0.8rem; }
+.bar-meta strong { color: var(--text); white-space: nowrap; }
 .bar-track { position: relative; height: 14px; background: var(--bar-track-bg); border-radius: 999px; overflow: visible; border: 1px solid var(--border-strong); box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75); }
-body[data-theme="ish"] .bar-track { height: 16px; background: linear-gradient(180deg, #111217 0%, #1f2027 100%); border: 2px solid #8c7855; border-radius: 999px; padding: 2px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.84), inset 0 -1px 0 rgba(255, 255, 255, 0.08); }
+
+/* Ish Angled Bar Ends & Recessed Track */
+body[data-theme="ish"] .bar-track {
+  height: 17px;
+  background: linear-gradient(180deg, #111217 0%, #202129 100%);
+  border: 1.5px solid #96815b;
+  border-radius: 3px;
+  padding: 2px;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.86), inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
 .bar-fill-req, .bar-fill-given { height: 100%; border-radius: 999px; max-width: 100%; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38); }
-body[data-theme="ish"] .bar-fill-req, body[data-theme="ish"] .bar-fill-given { box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.38), inset 0 -2px 3px rgba(0, 0, 0, 0.65); }
+body[data-theme="ish"] .bar-fill-req, body[data-theme="ish"] .bar-fill-given {
+  border-radius: 2px;
+  clip-path: polygon(7px 0%, calc(100% - 7px) 0%, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0% 50%);
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.38), inset 0 -2px 3px rgba(0, 0, 0, 0.65);
+}
 .bar-fill-req { background: var(--req-bar-grad); }
 .bar-fill-given { background: var(--given-bar-grad); }
 .bar-target-marker { position: absolute; top: -5px; bottom: -5px; width: 3px; left: 100%; transform: translateX(-50%); background: var(--marker-color); border-radius: 2px; box-shadow: 0 0 8px rgba(250, 204, 21, 0.75); pointer-events: none; }
-body[data-theme="ish"] .bar-target-marker { top: -6px; bottom: -6px; width: 4px; border-radius: 1px; background: linear-gradient(180deg, #f3e0b5, #8c734b); border: 1px solid #1a150e; box-shadow: 0 0 4px #000; }
-body[data-theme="ish"] .bar-target-marker::before { top: -2px; left: 50%; transform: translateX(-50%); width: 10px; height: 3px; border-radius: 0; background: #e8d8b5; border: 1px solid #1a150e; }
-body[data-theme="ish"] .bar-target-marker::after { content: 'Target'; top: -19px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; font-weight: 600; color: #efe5cf; text-shadow: 0 1px 2px #000; }
+body[data-theme="ish"] .bar-target-marker { top: -2px; bottom: -2px; width: 4px; border-radius: 1px; background: linear-gradient(180deg, #f3e0b5, #8c734b); border: 1px solid #1a150e; box-shadow: 0 0 4px #000; }
+body[data-theme="ish"] .bar-target-marker::before { top: -1px; left: 50%; transform: translateX(-50%); width: 10px; height: 3px; border-radius: 0; background: #e8d8b5; border: 1px solid #1a150e; }
+body[data-theme="ish"] .bar-target-marker::after { display: none; }
 body[data-theme="original"] .bar-target-marker { box-shadow: 0 0 8px rgba(0, 224, 198, 0.75); }
 .bar-target-marker::before { content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 7px; height: 7px; background: var(--marker-color); border: 1px solid rgba(0, 0, 0, 0.5); }
 .bar-target-marker::after { content: 'Target'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 0.64rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
@@ -460,7 +495,7 @@ body[data-theme="ish"] .summary-grid .label { color: #bfb4a0; font-weight: 700; 
 .summary-grid strong { font-size: 0.92rem; font-weight: 700; color: var(--text); }
 body[data-theme="ish"] .summary-grid strong { font-size: 1.22rem; text-shadow: 0 2px 3px #000; }
 .remaining-cell { background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 10px; padding: 6px; }
-body[data-theme="ish"] .remaining-cell { background: var(--ish-grain), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.16), transparent 65%), linear-gradient(180deg, rgba(28, 118, 108, 0.9) 0%, rgba(11, 51, 46, 0.96) 100%); background-size: 180px 180px, 100% 100%, 100% 100%; border: 2px solid #c4ad80; border-radius: 6px; padding: 10px 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 10px rgba(0, 0, 0, 0.75); }
+body[data-theme="ish"] .remaining-cell { background: var(--ish-grain), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.16), transparent 65%), linear-gradient(180deg, rgba(28, 118, 108, 0.9) 0%, rgba(11, 51, 46, 0.96) 100%); background-size: 200px 200px, 100% 100%, 100% 100%; border: 2px solid #c4ad80; border-radius: 6px; padding: 10px 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 10px rgba(0, 0, 0, 0.75); }
 body[data-theme="ish"] .remaining-cell .label { color: #efe5cf; }
 .remaining-cell strong { color: var(--emerald-bright); }
 body[data-theme="ish"] .remaining-cell strong { color: #4bf2ce; }
@@ -543,7 +578,7 @@ body[data-theme="ish"] .batch-bar { border-radius: 5px; border: 1.5px solid #8c7
 
 .job-list { display: flex; flex-direction: column; gap: 10px; }
 .job-item { background: var(--job-item-bg); border: 1px solid var(--border); border-left-width: 4px; border-radius: 15px; padding: 13px 14px; transition: border-color 0.15s ease; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
-body[data-theme="ish"] .job-item { border-radius: 6px; border: 1.5px solid #7d6b4b; border-left-width: 4px; background-size: 180px 180px, 100% 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 5px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.55); }
+body[data-theme="ish"] .job-item { border-radius: 6px; border: 1.5px solid #7d6b4b; border-left-width: 4px; background-size: 200px 200px, 420px 240px, 100% 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 5px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.55); }
 .job-item:hover { border-color: var(--border-strong); }
 .job-item.pending, .job-item.flag-amber { border-left-color: var(--amber-bright); }
 .job-item.flag-green { border-left-color: var(--emerald-bright); }
