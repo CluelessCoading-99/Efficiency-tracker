@@ -539,7 +539,7 @@ function refreshUI() {
   $('givenBar').style.width = givenWidth + '%'; $('givenSubtext').textContent = `${totalGiven.toFixed(1)} / ${targetHours.toFixed(1)} hrs`;
   if ($('givenMarker')) $('givenMarker').style.left = givenWidth + '%';
 
-  $('chartTargetLabel').textContent = `Target: ${targetHours.toFixed(1)}h`;
+  if ($('chartTargetLabel')) $('chartTargetLabel').textContent = `Target: ${targetHours.toFixed(1)}h`;
   $('conversionBadge').textContent = `Conv: ${convPct.toFixed(0)}%`;
   $('baseDaysDisplay').textContent = baseWeekdays + 'd';
   $('netDaysSub').textContent = effectiveDays !== baseWeekdays ? `${effectiveDays}d net` : 'All working';
