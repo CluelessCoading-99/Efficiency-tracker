@@ -482,24 +482,6 @@ function getWeekdaysInMonth(year, month) {
   return count;
 }
 
-function getExpectedPacePercent(year, month, effectiveDays) {
-  if (!effectiveDays || effectiveDays <= 0) return 0;
-  const now = new Date();
-  const isCurrentMonth = now.getFullYear() === year && now.getMonth() === month;
-  const isPastMonth = year < now.getFullYear() || (year === now.getFullYear() && month < now.getMonth());
-  if (isPastMonth) return 100;
-  if (!isCurrentMonth) return 0;
-
-  let elapsedWeekdays = 0;
-  const todayDay = now.getDate();
-  for (let d = 1; d <= todayDay; d++) {
-    const dow = new Date(year, month, d).getDay();
-    if (dow !== 0 && dow !== 6) elapsedWeekdays++;
-  }
-  const paceDays = Math.max(0, Math.min(effectiveDays, elapsedWeekdays));
-  return (paceDays / effectiveDays) * 100;
-}
-
 function getMonthConfig(year, month) {
   const key = `${year}-${month}`;
   if (!appData.monthSettings[key]) {
@@ -546,16 +528,16 @@ function refreshUI() {
   const reqDelta = formatDelta(reqPct, prev.targetHours > 0 ? (prev.totalReq / prev.targetHours) * 100 : 0);
   const givenDelta = formatDelta(givenPct, prev.targetHours > 0 ? (prev.totalGiven / prev.targetHours) * 100 : 0);
 
+  const reqWidth = Math.min(100, Math.max(0, reqPct));
+  const givenWidth = Math.min(100, Math.max(0, givenPct));
+
   $('reqPercent').textContent = reqPct.toFixed(1) + '%'; $('reqDelta').textContent = reqDelta.text; $('reqDelta').className = 'kpi-delta tabular ' + reqDelta.cls;
-  $('reqBar').style.width = Math.min(100, reqPct) + '%'; $('reqSubtext').textContent = `${totalReq.toFixed(1)} / ${targetHours.toFixed(1)} hrs`;
+  $('reqBar').style.width = reqWidth + '%'; $('reqSubtext').textContent = `${totalReq.toFixed(1)} / ${targetHours.toFixed(1)} hrs`;
+  if ($('reqMarker')) $('reqMarker').style.left = reqWidth + '%';
 
   $('givenPercent').textContent = givenPct.toFixed(1) + '%'; $('givenDelta').textContent = givenDelta.text; $('givenDelta').className = 'kpi-delta tabular ' + givenDelta.cls;
-  $('givenBar').style.width = Math.min(100, givenPct) + '%'; $('givenSubtext').textContent = `${totalGiven.toFixed(1)} / ${targetHours.toFixed(1)} hrs`;
-
-  const pacePct = targetHours > 0 ? getExpectedPacePercent(year, m, effectiveDays) : 0;
-  document.querySelectorAll('.chart-panel .bar-target-marker').forEach(marker => {
-    marker.style.left = pacePct.toFixed(1) + '%';
-  });
+  $('givenBar').style.width = givenWidth + '%'; $('givenSubtext').textContent = `${totalGiven.toFixed(1)} / ${targetHours.toFixed(1)} hrs`;
+  if ($('givenMarker')) $('givenMarker').style.left = givenWidth + '%';
 
   $('chartTargetLabel').textContent = `Target: ${targetHours.toFixed(1)}h`;
   $('conversionBadge').textContent = `Conv: ${convPct.toFixed(0)}%`;
