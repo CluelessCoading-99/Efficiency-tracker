@@ -482,6 +482,24 @@ function getWeekdaysInMonth(year, month) {
   return count;
 }
 
+function getExpectedPacePercent(year, month, effectiveDays) {
+  if (!effectiveDays || effectiveDays <= 0) return 0;
+  const now = new Date();
+  const isCurrentMonth = now.getFullYear() === year && now.getMonth() === month;
+  const isPastMonth = year < now.getFullYear() || (year === now.getFullYear() && month < now.getMonth());
+  if (isPastMonth) return 100;
+  if (!isCurrentMonth) return 0;
+
+  let elapsedWeekdays = 0;
+  const todayDay = now.getDate();
+  for (let d = 1; d <= todayDay; d++) {
+    const dow = new Date(year, month, d).getDay();
+    if (dow !== 0 && dow !== 6) elapsedWeekdays++;
+  }
+  const paceDays = Math.max(0, Math.min(effectiveDays, elapsedWeekdays));
+  return (paceDays / effectiveDays) * 100;
+}
+
 function getMonthConfig(year, month) {
   const key = `${year}-${month}`;
   if (!appData.monthSettings[key]) {
@@ -533,6 +551,11 @@ function refreshUI() {
 
   $('givenPercent').textContent = givenPct.toFixed(1) + '%'; $('givenDelta').textContent = givenDelta.text; $('givenDelta').className = 'kpi-delta tabular ' + givenDelta.cls;
   $('givenBar').style.width = Math.min(100, givenPct) + '%'; $('givenSubtext').textContent = `${totalGiven.toFixed(1)} / ${targetHours.toFixed(1)} hrs`;
+
+  const pacePct = targetHours > 0 ? getExpectedPacePercent(year, m, effectiveDays) : 0;
+  document.querySelectorAll('.chart-panel .bar-target-marker').forEach(marker => {
+    marker.style.left = pacePct.toFixed(1) + '%';
+  });
 
   $('chartTargetLabel').textContent = `Target: ${targetHours.toFixed(1)}h`;
   $('conversionBadge').textContent = `Conv: ${convPct.toFixed(0)}%`;
