@@ -1,10 +1,10 @@
-﻿const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const THEMES = [
   { id: 'graphite-pro', name: 'Graphite Pro', note: 'Brushed gunmetal & silver weave', swatches: ['#10161f', '#38bdf8', '#e2e8f0'], metal: 'linear-gradient(90deg, #475569, #f1f5f9, #94a3b8)', metaColor: '#090e14' },
   { id: 'original', name: 'Petronas', note: 'Mercedes-Benz star, teal & obsidian', swatches: ['#0b1416', '#00d2be', '#1de9b6'], metal: 'linear-gradient(90deg, #0d9488, #00e0c6, #1de9b6)', metaColor: '#060d0e' },
-  { id: 'ish', name: 'Ish', note: 'Carved stone, brass rivets & arch filigree', swatches: ['#25262d', '#b77de0', '#38d6b9'], metal: 'linear-gradient(90deg, #6e5f44, #e8dec8, #a8936d)', metaColor: '#0d0a10' },
+  { id: 'ish', name: 'Basalt & Brass', note: 'Carved stone, brass rivets & arch filigree', swatches: ['#25262d', '#b77de0', '#38d6b9'], metal: 'linear-gradient(90deg, #6e5f44, #e8dec8, #a8936d)', metaColor: '#0d0a10' },
   { id: 'arctic-light', name: 'Arctic Light', note: 'Daylight sheet with crisp grid lines', swatches: ['#f8fafc', '#0284c7', '#64748b'], metal: 'linear-gradient(90deg, #94a3b8, #ffffff, #64748b)', metaColor: '#eef3f8' },
   { id: 'racing-green', name: 'Racing Green', note: 'Motorsport green weave & brass', swatches: ['#081c15', '#34d399', '#fde047'], metal: 'linear-gradient(90deg, #059669, #fde047, #ca8a04)', metaColor: '#05110d' },
   { id: 'industrial-slate', name: 'Industrial Slate', note: 'Machined pewter lines & amber', swatches: ['#141922', '#fbbf24', '#d4d4d8'], metal: 'linear-gradient(90deg, #71717a, #e4e4e7, #f59e0b)', metaColor: '#0c0f14' }
@@ -339,8 +339,7 @@ function renderTechnicianOptions() {
 
 function updateTechnicianLabels() {
   const tech = getActiveTechnician();
-  const activeTheme = THEMES.find(t => t.id === currentThemeId);
-  $('activeTechBanner').textContent = `Technician: ${tech.name}${activeTheme ? ` (${activeTheme.name} Theme)` : ''}`;
+  $('activeTechBanner').textContent = `Technician: ${tech.name}`;
   $('csvTechHint').textContent = `Only imports rows matching ${tech.name} (5 columns: Technician, WIP, Date, Requested_Hrs, Given_Hrs).`;
   ['csvPreviewTech1', 'csvPreviewTech2', 'csvPreviewTech3'].forEach(id => { if ($(id)) $(id).textContent = tech.name; });
 }
