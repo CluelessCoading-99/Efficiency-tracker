@@ -360,7 +360,7 @@ body[data-theme="ish"] .kpi-delta { background: rgba(14, 13, 18, 0.72); border-c
 /* Hours vs Target Section: Stone Texture + Matching Frame + Gothic Arch Filigree */
 .ish-arch-filigree { display: none; }
 body[data-theme="ish"] .chart-panel {
-  position: relative; overflow: hidden; padding: 13px 14px 15px; margin-bottom: 0;
+  position: relative; overflow: visible; padding: 13px 14px 15px; margin-bottom: 0;
   border: 2px solid #8a7552; border-radius: 6px; background-color: #1c1b21;
   background-image: linear-gradient(180deg, rgba(28, 26, 33, 0.62) 0%, rgba(14, 13, 17, 0.78) 100%), var(--ish-stone-img);
   background-size: 100% 100%, 320px 320px; background-repeat: no-repeat, repeat;
@@ -607,15 +607,15 @@ body[data-theme="ish"] .bar-track::after {
 
 .bar-fill-req, .bar-fill-given { height: 100%; border-radius: 999px; max-width: 100%; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38); }
 body[data-theme="ish"] .bar-fill-req, body[data-theme="ish"] .bar-fill-given {
-  border-radius: 1px;
-  clip-path: none;
+  border-radius: 0;
+  clip-path: polygon(0% 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 0% 100%);
   box-shadow: inset 0 1.5px 2px rgba(255, 240, 250, 0.35), inset 0 -1.5px 2px rgba(0, 0, 0, 0.65);
 }
 .bar-fill-req { background: var(--req-bar-grad); }
 .bar-fill-given { background: var(--given-bar-grad); }
 
-/* Target tracking line across all themes — no "Target" text */
-.bar-target-marker { position: absolute; top: -5px; bottom: -5px; width: 3px; left: 100%; transform: translateX(-50%); background: var(--marker-color); border-radius: 2px; box-shadow: 0 0 8px rgba(250, 204, 21, 0.75); pointer-events: none; z-index: 3; }
+/* Target tracking line across all themes — updated dynamically by app.js */
+.bar-target-marker { position: absolute; top: -5px; bottom: -5px; width: 3px; left: 0%; transform: translateX(-50%); transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1); background: var(--marker-color); border-radius: 2px; box-shadow: 0 0 8px rgba(250, 204, 21, 0.75); pointer-events: none; z-index: 3; }
 body[data-theme="ish"] .bar-target-marker {
   top: -4px; bottom: -4px; width: 4px; border-radius: 1px;
   background: linear-gradient(180deg, #f5e5c2 0%, #c4ad80 55%, #7c6640 100%);
