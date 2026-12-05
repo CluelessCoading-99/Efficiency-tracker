@@ -467,7 +467,7 @@ body[data-theme="ish"] .period-label { color: #dfd4be; text-shadow: 0 1px 2px #0
 body[data-theme="ish"] .period-nav-btn { border-radius: 5px; border: 1.5px solid #96815b; color: #efe5cf; text-shadow: 0 1px 2px #000; background: var(--stone-button-face-plain); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 3px rgba(0, 0, 0, 0.7), 0 2px 5px rgba(0, 0, 0, 0.65); }
 .period-nav-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 .today-btn { height: 34px; padding: 0 9px; border-radius: 10px; background: rgba(56, 189, 248, 0.14); border: 1px solid var(--border-cyan); color: var(--cyan); font-size: 0.76rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
-body[data-theme="ish"] .today-btn { border-radius: 5px; background: var(--btn-primary-grad); background-position: var(--ish-btn-filigree-pos), center, center; background-size: var(--ish-btn-filigree-size), 100% 100%, 100% 100%; background-repeat: var(--ish-btn-filigree-repeat), no-repeat, no-repeat; padding: 0 24px; border: 1.5px solid #c4ad80; color: #efe5cf; text-shadow: 0 1px 2px #000; box-shadow: inset 0 1px 0 rgba(242, 194, 255, 0.34), 0 2px 6px rgba(0, 0, 0, 0.72); }
+body[data-theme="ish"] .today-btn { border-radius: 5px; background: var(--stone-button-face-plain); padding: 0 9px; border: 1.5px solid #96815b; color: #efe5cf; text-shadow: 0 1px 2px #000; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 3px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.72); }
 .today-btn:hover { border-color: var(--cyan); filter: brightness(1.08); }
 .period-month-wrap { flex: 1 1 auto; min-width: 86px; }
 .period-month-wrap select, .year-box-wrapper select { background-color: var(--input-bg); border: 1px solid var(--border-strong); border-radius: 10px; padding: 6px 6px; font-size: 0.82rem; font-weight: 600; height: 34px; }
@@ -947,9 +947,10 @@ body[data-theme="ish"] .hint { color: #bfb4a0; }
 .empty-state { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 0.9rem; }
 .empty-state strong { display: block; color: var(--text-secondary); margin-bottom: 4px; font-size: 0.95rem; }
 
-/* Filigree restricted to large/padded buttons; compact action, nav & WIP controls stay clean */
+/* Filigree restricted to large/padded buttons; compact action, nav, today & WIP controls stay clean */
 body[data-theme="ish"] .cog-btn,
 body[data-theme="ish"] .period-nav-btn,
+body[data-theme="ish"] .today-btn,
 body[data-theme="ish"] .close-btn,
 body[data-theme="ish"] .info-btn,
 body[data-theme="ish"] .wip-pill,
@@ -964,6 +965,7 @@ body[data-theme="ish"] .backup-banner-actions button {
 
 body[data-theme="ish"] .cog-btn { padding: 0; background: var(--stone-button-face-plain); }
 body[data-theme="ish"] .period-nav-btn { padding: 0; background: var(--stone-button-face-plain); }
+body[data-theme="ish"] .today-btn { padding: 0 9px; background: var(--stone-button-face-plain); }
 body[data-theme="ish"] .close-btn { padding: 6px 12px; background: var(--stone-button-face-plain); }
 body[data-theme="ish"] .info-btn { padding: 5px 11px; background: var(--stone-button-face-plain); }
 body[data-theme="ish"] .wip-pill { padding: 4px 9px; background: var(--stone-button-face-plain); }
