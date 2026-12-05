@@ -59,39 +59,63 @@ body[data-theme="original"] {
   --given-bar-grad: linear-gradient(90deg, #0d9488 0%, #00d2be 65%, #1de9b6 100%); --marker-color: #99f6e4;
 }
 
-/* 2. Ish Theme (Cracked basalt/slate rock, filigree buttons, angled progress bars & brass frames) */
+/* 2. Ish Theme (Uploaded stone image + filigree buttons, angled progress bars & brass frames) */
 body[data-theme="ish"] {
-  --ish-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
-  --ish-fissures: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='260' viewBox='0 0 440 260'%3E%3Cg fill='none' stroke='%23050608' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 38 L58 64 L104 28 L162 72 L226 36 L286 78 L352 44 L440 82' stroke-width='3' opacity='0.95'/%3E%3Cpath d='M58 64 L78 128 L32 178 L92 224 L68 260' stroke-width='2.6' opacity='0.92'/%3E%3Cpath d='M162 72 L142 138 L194 176 L168 260' stroke-width='2.5' opacity='0.9'/%3E%3Cpath d='M286 78 L264 146 L318 186 L290 260' stroke-width='2.6' opacity='0.92'/%3E%3Cpath d='M352 44 L388 112 L356 168 L412 214 L388 260' stroke-width='2.4' opacity='0.88'/%3E%3Cpath d='M104 28 L128 92 L92 136' stroke-width='1.6' opacity='0.75'/%3E%3Cpath d='M226 36 L246 104 L208 152' stroke-width='1.65' opacity='0.78'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d8ccb2' stroke-linecap='round' stroke-linejoin='round' opacity='0.22'%3E%3Cpath d='M0 36 L58 62 L104 26 L162 70 L226 34 L286 76 L352 42 L440 80' stroke-width='1.2'/%3E%3Cpath d='M56 64 L76 128 L30 178 L90 224 L66 260' stroke-width='1.15'/%3E%3Cpath d='M160 72 L140 138 L192 176 L166 260' stroke-width='1.15'/%3E%3Cpath d='M284 78 L262 146 L316 186 L288 260' stroke-width='1.15'/%3E%3C/g%3E%3C/svg%3E");
+  /* Update this path to match the stone image file you upload to your repo */
+  --ish-stone-img: url("./stone-texture.jpg");
+
   --ish-btn-filigree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='48' viewBox='0 0 320 48'%3E%3Cg fill='none' stroke='%23f5ead2' stroke-opacity='0.34' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M8 24 C14 9, 28 7, 40 16 C30 20, 22 18, 17 24 C22 30, 30 28, 40 32 C28 41, 14 39, 8 24 Z'/%3E%3Cpath d='M312 24 C306 9, 292 7, 280 16 C290 20, 298 18, 303 24 C298 30, 290 28, 280 32 C292 41, 306 39, 312 24 Z'/%3E%3Cpath d='M24 14 C32 7, 44 10, 48 17'/%3E%3Cpath d='M24 34 C32 41, 44 38, 48 31'/%3E%3Cpath d='M296 14 C288 7, 276 10, 272 17'/%3E%3Cpath d='M296 34 C288 41, 276 38, 272 31'/%3E%3Cpath d='M52 8 H268' stroke-dasharray='9 4 2 4' stroke-opacity='0.2'/%3E%3Cpath d='M52 40 H268' stroke-dasharray='9 4 2 4' stroke-opacity='0.2'/%3E%3Ccircle cx='46' cy='24' r='2.2' fill='%23f5ead2' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='274' cy='24' r='2.2' fill='%23f5ead2' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+
   --bg: #111014;
   --bg-grad: radial-gradient(ellipse 110% 34% at 50% 100%, rgba(168, 85, 247, 0.22), rgba(146, 64, 14, 0.14) 52%, transparent 78%), radial-gradient(ellipse 92% 42% at 50% 10%, rgba(72, 68, 80, 0.28), transparent 68%), linear-gradient(180deg, #19181d 0%, #111014 55%, #09080b 100%);
-  --bg-pattern: var(--ish-grain), var(--ish-fissures), radial-gradient(ellipse 70% 45% at 24% 20%, rgba(132, 136, 152, 0.2) 0%, transparent 62%), radial-gradient(ellipse 75% 55% at 78% 76%, rgba(6, 7, 10, 0.62) 0%, transparent 68%);
-  --bg-pattern-size: 220px 220px, 440px 260px, 100% 100%, 100% 100%; --bg-pattern-opacity: 1;
-  --stone-surface: var(--ish-grain), var(--ish-fissures), radial-gradient(ellipse 68% 48% at 22% 18%, rgba(146, 150, 168, 0.28) 0%, transparent 60%), radial-gradient(ellipse 62% 52% at 80% 72%, rgba(95, 99, 114, 0.18) 0%, transparent 64%), radial-gradient(ellipse 80% 60% at 50% 85%, rgba(6, 7, 10, 0.68) 0%, transparent 72%), linear-gradient(180deg, #3e404a 0%, #272830 46%, #16171d 100%);
-  --stone-button-face: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 255, 255, 0.15), transparent 65%), linear-gradient(180deg, #423e27 0%, #2a2717 54%, #1a180e 100%);
+  --bg-pattern: var(--ish-stone-img);
+  --bg-pattern-size: 320px 320px;
+  --bg-pattern-opacity: 0.45;
+
+  --stone-surface: linear-gradient(180deg, rgba(22, 23, 28, 0.48), rgba(12, 13, 17, 0.68)), var(--ish-stone-img);
+  --stone-button-face: var(--ish-btn-filigree), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 255, 255, 0.15), transparent 65%), linear-gradient(180deg, #423e27 0%, #2a2717 54%, #1a180e 100%);
   --card: var(--stone-surface);
-  --surface-inset: var(--ish-grain), var(--ish-fissures), linear-gradient(180deg, rgba(13, 12, 16, 0.96), rgba(24, 22, 27, 0.94));
-  --top-bar-bg: var(--ish-grain), linear-gradient(180deg, rgba(38, 36, 41, 0.98), rgba(18, 17, 20, 0.97));
-  --input-bg: var(--ish-grain), linear-gradient(180deg, #121318 0%, #1e1f26 100%); --option-bg: #1c1a1f;
-  --secondary-btn-bg: var(--stone-button-face); --close-btn-bg: var(--stone-button-face);
-  --row-alt-bg: rgba(26, 24, 28, 0.9); --row-foot-bg: rgba(36, 33, 39, 0.95);
-  --checkbox-bg: rgba(15, 14, 17, 0.85); --checkbox-hover-bg: rgba(38, 35, 42, 0.94);
-  --job-item-bg: var(--ish-grain), var(--ish-fissures), linear-gradient(180deg, rgba(42, 43, 50, 0.96), rgba(21, 22, 27, 0.98));
-  --bubble-bg: rgba(45, 38, 52, 0.97); --bar-track-bg: #0e0d10; --preview-bg: #0e0d10; --th-bg: rgba(74, 34, 96, 0.95);
-  --border: #7d6b4b; --border-strong: #b49d74; --border-cyan: #d2bc8f;
+  --surface-inset: linear-gradient(180deg, rgba(13, 12, 16, 0.65), rgba(22, 20, 26, 0.72)), var(--ish-stone-img);
+  --top-bar-bg: linear-gradient(180deg, rgba(38, 36, 41, 0.88), rgba(18, 17, 20, 0.92)), var(--ish-stone-img);
+  --input-bg: linear-gradient(180deg, rgba(18, 19, 24, 0.88), rgba(30, 31, 38, 0.9)), var(--ish-stone-img);
+  --option-bg: #1c1a1f;
+  --secondary-btn-bg: var(--stone-button-face);
+  --close-btn-bg: var(--stone-button-face);
+  --row-alt-bg: rgba(26, 24, 28, 0.9);
+  --row-foot-bg: rgba(36, 33, 39, 0.95);
+  --checkbox-bg: rgba(15, 14, 17, 0.85);
+  --checkbox-hover-bg: rgba(38, 35, 42, 0.94);
+  --job-item-bg: linear-gradient(180deg, rgba(34, 35, 42, 0.62), rgba(16, 17, 21, 0.78)), var(--ish-stone-img);
+  --bubble-bg: rgba(45, 38, 52, 0.97);
+  --bar-track-bg: #0e0d10;
+  --preview-bg: #0e0d10;
+  --th-bg: rgba(74, 34, 96, 0.95);
+  --border: #7d6b4b;
+  --border-strong: #b49d74;
+  --border-cyan: #d2bc8f;
   --metallic-sheen: linear-gradient(90deg, rgba(125, 107, 75, 0.35), rgba(232, 222, 200, 0.9), rgba(125, 107, 75, 0.35));
-  --text: #efe6d3; --text-secondary: #d8ccb4; --muted: #b3a895;
-  --cyan: #c47ef5; --accent-secondary: #38d6b9; --emerald: #155c54; --emerald-bright: #34e39e;
-  --amber: #d9823b; --amber-bright: #eab308; --violet: #c47ef5; --rose: #fb7185; --danger: #f87171; --blue: #60a5fa;
+  --text: #efe6d3;
+  --text-secondary: #d8ccb4;
+  --muted: #b3a895;
+  --cyan: #c47ef5;
+  --accent-secondary: #38d6b9;
+  --emerald: #155c54;
+  --emerald-bright: #34e39e;
+  --amber: #d9823b;
+  --amber-bright: #eab308;
+  --violet: #c47ef5;
+  --rose: #fb7185;
+  --danger: #f87171;
+  --blue: #60a5fa;
   --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 7px rgba(0, 0, 0, 0.75), 0 6px 16px rgba(0, 0, 0, 0.65);
   --shadow-modal: inset 0 1px 0 rgba(212, 188, 140, 0.42), inset 0 -2px 8px rgba(0, 0, 0, 0.82), 0 24px 60px rgba(0, 0, 0, 0.92);
-  --btn-primary-grad: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 220, 255, 0.22), transparent 65%), linear-gradient(90deg, #4b1d78 0%, #982894 52%, #5e1d74 100%);
+  --btn-primary-grad: var(--ish-btn-filigree), radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 220, 255, 0.22), transparent 65%), linear-gradient(90deg, #4b1d78 0%, #982894 52%, #5e1d74 100%);
   --btn-primary-border: #c8b082;
   --btn-primary-shadow: inset 0 1px 0 rgba(248, 208, 255, 0.42), inset 0 -2px 5px rgba(0, 0, 0, 0.78), 0 4px 12px rgba(0, 0, 0, 0.82);
   --tab-active-grad: var(--btn-primary-grad);
   --req-bar-grad: linear-gradient(90deg, #63239c 0%, #b5459d 56%, #e4a34c 100%);
-  --given-bar-grad: linear-gradient(90deg, #821739 0%, #cf2854 58%, #eb823d 100%); --marker-color: #dec697;
+  --given-bar-grad: linear-gradient(90deg, #821739 0%, #cf2854 58%, #eb823d 100%);
+  --marker-color: #dec697;
 }
 
 /* 3. Arctic Light */
@@ -234,7 +258,7 @@ body[data-theme="ish"] .container { gap: 18px; }
 .card h2 { font-size: 1.04rem; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.01em; }
 body[data-theme="ish"] .card h2 { font-family: "Cinzel", Georgia, serif; font-size: 1.24rem; font-weight: 700; letter-spacing: 0.03em; color: #f3ead6; text-shadow: 0 2px 3px #000, 0 0 12px rgba(0, 0, 0, 0.88); }
 
-/* In Ish theme, #telemetryCard is an unboxed layout stack so KPIs, Hours vs Target, and Summary Tiles stay separate */
+/* Unboxed layout stack for #telemetryCard in Ish theme so KPIs, Hours vs Target & Summary Tiles stay separated */
 body[data-theme="ish"] #telemetryCard {
   background: transparent;
   backdrop-filter: none;
@@ -250,25 +274,30 @@ body[data-theme="ish"] #telemetryCard {
 body[data-theme="ish"] #telemetryCard::after { display: none; }
 body[data-theme="ish"] .telemetry-heading { display: none; }
 
-/* Ish Carved Stone Surface, Micro-Fissures, Corner Brackets & Brass Rivets */
+/* Ish Stone Panels, Corner Brackets & Brass Rivets */
 body[data-theme="ish"] #jobFormCard,
 body[data-theme="ish"] #jobLogCard,
 body[data-theme="ish"] #reportView .card,
 body[data-theme="ish"] .period-strip,
 body[data-theme="ish"] .report-toolbar,
-body[data-theme="ish"] .chart-panel,
 body[data-theme="ish"] .summary-grid > div,
 body[data-theme="ish"] .modal-panel,
 body[data-theme="ish"] .splash-panel,
 body[data-theme="ish"] .confirm-panel,
 body[data-theme="ish"] .prompt-panel {
-  border: 2px solid #7d6b4b; border-radius: 6px; background-color: #25262e;
-  background-image: var(--stone-surface); background-size: 220px 220px, 440px 260px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  border: 2px solid #7d6b4b;
+  border-radius: 6px;
+  background-color: #25262e;
+  background-image: var(--stone-surface);
+  background-size: 100% 100%, 320px 320px;
+  background-repeat: no-repeat, repeat;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 7px rgba(0, 0, 0, 0.78), 0 6px 16px rgba(0, 0, 0, 0.72);
 }
+
 body[data-theme="ish"] #jobFormCard,
 body[data-theme="ish"] #jobLogCard,
 body[data-theme="ish"] #reportView .card { padding: 15px; }
+
 body[data-theme="ish"] #jobFormCard::after,
 body[data-theme="ish"] #jobLogCard::after,
 body[data-theme="ish"] #reportView .card::after {
@@ -303,7 +332,7 @@ body[data-theme="ish"].no-bg-texture .prompt-panel {
   background-size: 100% 100%, 100% 100%;
 }
 
-/* Highlighted KPI Cards: Cracked Basalt Stone, Brass/Stone Edging & Glowing Readout */
+/* KPI Cards: Stone Texture, Brass/Stone Edging & Glowing Readout */
 body[data-theme="ish"] .telemetry-top-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
@@ -319,13 +348,11 @@ body[data-theme="ish"] .kpi-box {
   border: 1.5px solid #8a7552;
   background-color: #26272e;
   background-image:
-    var(--ish-grain),
-    var(--ish-fissures),
-    radial-gradient(ellipse 75% 55% at 25% 18%, rgba(168, 172, 188, 0.24) 0%, transparent 62%),
-    radial-gradient(ellipse 80% 65% at 78% 82%, rgba(8, 9, 12, 0.72) 0%, transparent 72%),
-    linear-gradient(175deg, #3c3e48 0%, #24252c 52%, #15161b 100%);
-  background-size: 220px 220px, 440px 260px, 100% 100%, 100% 100%, 100% 100%;
-  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+    radial-gradient(ellipse 75% 55% at 25% 18%, rgba(168, 172, 188, 0.18) 0%, transparent 62%),
+    linear-gradient(175deg, rgba(44, 46, 54, 0.56) 0%, rgba(18, 19, 24, 0.74) 100%),
+    var(--ish-stone-img);
+  background-size: 100% 100%, 100% 100%, 320px 320px;
+  background-repeat: no-repeat, no-repeat, repeat;
   box-shadow:
     inset 0 0 0 1px rgba(10, 9, 12, 0.9),
     inset 0 1.5px 0 rgba(226, 205, 164, 0.36),
@@ -406,7 +433,7 @@ body[data-theme="ish"] .kpi-delta {
   text-shadow: 0 1px 2px #000;
 }
 
-/* Hours vs Target Gothic Arch & Filigree Frame in Ish Theme */
+/* Hours vs Target Section: Stone Texture + Gothic Arch & Filigree Frame in Ish Theme */
 .ish-arch-filigree { display: none; }
 body[data-theme="ish"] .chart-panel {
   position: relative;
@@ -417,11 +444,10 @@ body[data-theme="ish"] .chart-panel {
   border-radius: 6px;
   background-color: #1c1b21;
   background-image:
-    var(--ish-grain),
-    var(--ish-fissures),
-    linear-gradient(180deg, rgba(31, 29, 36, 0.95) 0%, rgba(16, 15, 19, 0.98) 100%);
-  background-size: 220px 220px, 440px 260px, 100% 100%;
-  background-repeat: repeat, repeat, no-repeat;
+    linear-gradient(180deg, rgba(28, 26, 33, 0.62) 0%, rgba(14, 13, 17, 0.78) 100%),
+    var(--ish-stone-img);
+  background-size: 100% 100%, 320px 320px;
+  background-repeat: no-repeat, repeat;
   box-shadow: inset 0 1px 0 rgba(226, 204, 162, 0.3), inset 0 -2px 7px rgba(0, 0, 0, 0.86), 0 6px 14px rgba(0, 0, 0, 0.75);
 }
 body[data-theme="ish"] .chart-panel .ish-arch-filigree {
@@ -462,17 +488,17 @@ body[data-theme="ish"] .view-tabs::after { display: none; }
 body[data-theme="ish"] .view-tab-btn {
   font-family: "Cinzel", Georgia, serif; font-size: 0.95rem; font-weight: 700; color: #efe5cf; text-shadow: 0 2px 2px #000;
   background-color: #3a3622;
-  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 245, 210, 0.16), transparent 65%), linear-gradient(180deg, #433f28 0%, #2b2818 56%, #1b190f 100%);
-  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-image: var(--ish-btn-filigree), radial-gradient(ellipse 80% 60% at 50% 12%, rgba(255, 245, 210, 0.16), transparent 65%), linear-gradient(180deg, #433f28 0%, #2b2818 56%, #1b190f 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
   border: 2px solid #96815b; border-radius: 6px; padding: 11px 10px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 5px rgba(0, 0, 0, 0.75), 0 4px 9px rgba(0, 0, 0, 0.72);
 }
 body[data-theme="ish"] .view-tab-btn.active {
   background-color: #5e1d74;
-  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 220, 255, 0.22), transparent 65%), linear-gradient(90deg, #4d1e7c 0%, #982894 52%, #5e1d74 100%);
-  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-image: var(--ish-btn-filigree), radial-gradient(ellipse 80% 55% at 50% 10%, rgba(255, 220, 255, 0.22), transparent 65%), linear-gradient(90deg, #4d1e7c 0%, #982894 52%, #5e1d74 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
   border-color: #d4be90; color: #fff8eb;
   box-shadow: inset 0 1px 0 rgba(255, 224, 255, 0.45), inset 0 -2px 5px rgba(0, 0, 0, 0.78), 0 0 16px rgba(168, 60, 184, 0.42), 0 4px 10px rgba(0, 0, 0, 0.75);
 }
@@ -502,8 +528,10 @@ body[data-theme="ish"] .year-add-inside-btn { border-radius: 4px; background: va
 select, input, textarea { background-color: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 0.93rem; width: 100%; transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
 body[data-theme="ish"] select, body[data-theme="ish"] input, body[data-theme="ish"] textarea,
 body[data-theme="ish"] .period-month-wrap select, body[data-theme="ish"] .year-box-wrapper select {
-  background: var(--ish-grain), linear-gradient(180deg, #121318 0%, #1d1e25 100%);
-  background-size: 220px 220px, 100% 100%;
+  background-color: #16171d;
+  background-image: linear-gradient(180deg, rgba(18, 19, 24, 0.88), rgba(30, 31, 38, 0.92)), var(--ish-stone-img);
+  background-size: 100% 100%, 320px 320px;
+  background-repeat: no-repeat, repeat;
   border: 1.5px solid #594b34; border-radius: 4px; color: #efe5cf;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.86), inset 0 -1px 0 rgba(232, 222, 200, 0.08);
 }
@@ -548,15 +576,15 @@ body[data-theme="ish"] .billing-pill-btn {
 }
 body[data-theme="ish"] #btnBillingRetail {
   background-color: #14544c;
-  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.18), transparent 65%), linear-gradient(180deg, #1b7268 0%, #0f443e 58%, #092b27 100%);
-  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-image: var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.18), transparent 65%), linear-gradient(180deg, #1b7268 0%, #0f443e 58%, #092b27 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
 }
 body[data-theme="ish"] #btnBillingWarranty {
   background-color: #5a162b;
-  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.18), transparent 65%), linear-gradient(180deg, #7c203c 0%, #4a1022 58%, #2e0814 100%);
-  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-image: var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.18), transparent 65%), linear-gradient(180deg, #7c203c 0%, #4a1022 58%, #2e0814 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
 }
 body[data-theme="ish"] .billing-pill-btn.active-retail, body[data-theme="ish"] .billing-pill-btn.active-warranty {
   opacity: 1; border-color: #e6d7b8;
@@ -565,17 +593,17 @@ body[data-theme="ish"] .billing-pill-btn.active-retail, body[data-theme="ish"] .
 .billing-pill-btn.active-retail { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.55); color: var(--emerald-bright); box-shadow: 0 2px 10px rgba(16, 185, 129, 0.14); }
 body[data-theme="ish"] .billing-pill-btn.active-retail {
   background-color: #165e55;
-  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.24), transparent 65%), linear-gradient(180deg, #1e7f74 0%, #104a44 58%, #092d29 100%);
-  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-image: var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.24), transparent 65%), linear-gradient(180deg, #1e7f74 0%, #104a44 58%, #092d29 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
   color: #fffaf0;
 }
 .billing-pill-btn.active-warranty { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.5); color: var(--rose); box-shadow: 0 2px 10px rgba(244, 63, 94, 0.14); }
 body[data-theme="ish"] .billing-pill-btn.active-warranty {
   background-color: #661931;
-  background-image: var(--ish-grain), var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.24), transparent 65%), linear-gradient(180deg, #8b2443 0%, #521226 58%, #330916 100%);
-  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-image: var(--ish-btn-filigree), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(255, 210, 220, 0.24), transparent 65%), linear-gradient(180deg, #8b2443 0%, #521226 58%, #330916 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
   color: #fff5f7;
 }
 
@@ -703,8 +731,9 @@ body[data-theme="ish"] .summary-grid strong { font-size: 1.32rem; font-weight: 7
 .remaining-cell { background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 10px; padding: 6px; }
 body[data-theme="ish"] .remaining-cell {
   background-color: #103c37;
-  background-image: var(--ish-grain), radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.16), transparent 65%), linear-gradient(180deg, rgba(24, 96, 88, 0.92) 0%, rgba(10, 44, 40, 0.97) 100%);
-  background-size: 220px 220px, 100% 100%, 100% 100%;
+  background-image: radial-gradient(ellipse 85% 55% at 50% 10%, rgba(200, 255, 242, 0.16), transparent 65%), linear-gradient(180deg, rgba(24, 96, 88, 0.84) 0%, rgba(10, 44, 40, 0.9) 100%), var(--ish-stone-img);
+  background-size: 100% 100%, 100% 100%, 320px 320px;
+  background-repeat: no-repeat, no-repeat, repeat;
   border: 2px solid #96815b;
   border-radius: 6px;
 }
@@ -715,6 +744,7 @@ body[data-theme="ish"] .remaining-cell strong { color: #36e4a0; }
 .remaining-cell.complete strong { color: var(--cyan); }
 .summary-sub { display: block; font-size: 0.7rem; color: var(--cyan); margin-top: 2px; font-weight: 600; }
 body[data-theme="ish"] .summary-sub { color: #e2d3b2; }
+body[data-theme="ish"] #netDaysSub { display: none !important; }
 .bank-holiday-note { font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 body[data-theme="ish"] .bank-holiday-note { border-top: none; padding-top: 0; color: #cfc3ad; text-shadow: 0 1px 2px #000; margin-top: 0; font-size: 0.82rem; }
 
@@ -792,7 +822,7 @@ body[data-theme="ish"] .batch-bar { border-radius: 5px; border: 1.5px solid #8c7
 
 .job-list { display: flex; flex-direction: column; gap: 10px; }
 .job-item { background: var(--job-item-bg); border: 1px solid var(--border); border-left-width: 4px; border-radius: 15px; padding: 13px 14px; transition: border-color 0.15s ease; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
-body[data-theme="ish"] .job-item { border-radius: 6px; border: 1.5px solid #7d6b4b; border-left-width: 4px; background-size: 220px 220px, 440px 260px, 100% 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 5px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.55); }
+body[data-theme="ish"] .job-item { border-radius: 6px; border: 1.5px solid #7d6b4b; border-left-width: 4px; background-size: 100% 100%, 320px 320px; background-repeat: no-repeat, repeat; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 5px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.55); }
 .job-item:hover { border-color: var(--border-strong); }
 .job-item.pending, .job-item.flag-amber { border-left-color: var(--amber-bright); }
 .job-item.flag-green { border-left-color: var(--emerald-bright); }
