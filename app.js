@@ -833,7 +833,7 @@ $('jobForm').addEventListener('submit', async e => {
   const isEdit = Boolean($('editJobId').value), id = String($('editJobId').value || generateId()), wip = $('wipInput').value.trim();
   if (!isEdit) {
     const dup = appData.jobs.find(j => String(j.wip).trim() === wip);
-    if (dup && !await customConfirm('Duplicate WIP?', `WIP #${wip} is already logged (dated ${dup.date}). Log this as another entry anyway?`)) return;
+    if (dup && !await customConfirm('Duplicate WIP?', `WIP #${wip} is already logged (dated ${dup.date}). Log additional hours under this WIP anyway? Both entries' hours will count toward totals.`)) return;
   }
   const existingIdx = appData.jobs.findIndex(j => String(j.id) === id), givenVal = $('givenHrsInput').value.trim();
   const jobRecord = {
