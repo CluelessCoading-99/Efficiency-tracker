@@ -833,7 +833,7 @@ $('jobForm').addEventListener('submit', async e => {
   const isEdit = Boolean($('editJobId').value), id = String($('editJobId').value || generateId()), wip = $('wipInput').value.trim();
   if (!isEdit) {
     const dup = appData.jobs.find(j => String(j.wip).trim() === wip);
-    if (dup && !await customConfirm('Duplicate WIP?', `WIP #${wip} already exists (dated ${dup.date}). Save anyway?`)) return;
+    if (dup && !await customConfirm('Duplicate WIP?', `WIP #${wip} is already logged (dated ${dup.date}). Log this as another entry anyway?`)) return;
   }
   const existingIdx = appData.jobs.findIndex(j => String(j.id) === id), givenVal = $('givenHrsInput').value.trim();
   const jobRecord = {
@@ -844,146 +844,142 @@ $('jobForm').addEventListener('submit', async e => {
     comment: existingIdx > -1 ? (appData.jobs[existingIdx].comment || '') : ''
   };
   if (existingIdx > -1) appData.jobs[existingIdx] = jobRecord; else appData.jobs.push(jobRecord);
-  saveData(); resetForm();
 
-  const d = new Date(jobRecord.date + 'T00:00:00');
-  if (!Number.isNaN(d.getTime())) {
-    const wasNew = !appData.years.includes(d.getFullYear());
-    ensureYearInAppData(d.getFullYear());
-    if (wasNew) renderYearOptions(d.getFullYear()); else $('yearSelect').value = String(d.getFullYear());
-    $('monthSelect').value = String(d.getMonth());
+  const jobDateObj = new Date(jobRecord.date + 'T00:00:00');
+  if (!Number.isNaN(jobDateObj.getTime())) {
+    const jy = jobDateObj.getFullYear(), jm = jobDateObj.getMonth(), wasNew = !appData.years.includes(jy);
+    ensureYearInAppData(jy);
+    if (wasNew) renderYearOptions(jy); else $('yearSelect').value = String(jy);
+    $('monthSelect').value = String(jm);
   }
-  refreshUI(); showToast(existingIdx > -1 ? 'Job updated' : 'Job saved', 'success');
+  saveData(); resetForm(); refreshUI();
+  showToast(isEdit ? 'Job entry updated' : 'Job entry logged', 'success');
 });
 
-// ========== CSV & JSON IMPORT / EXPORT ==========
+// ========== CSV & JSON IMPORT/EXPORT ==========
+function parseCSVLine(line) {
+  const result = []; let current = '', inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { if (inQuotes && line[i + 1] === '"') { current += '"'; i++; } else inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { result.push(current.trim()); current = ''; }
+    else current += ch;
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function normalizeCSVDate(rawDate) {
+  if (!rawDate) return getLocalDateISO();
+  const s = rawDate.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const parts = s.split(/[\/\-]/);
+  if (parts.length === 3) {
+    let [a, b, c] = parts.map(p => p.trim());
+    if (c.length === 4) { const day = a.padStart(2, '0'), month = b.padStart(2, '0'); if (!Number.isNaN(new Date(`${c}-${month}-${day}T00:00:00`).getTime())) return `${c}-${month}-${day}`; }
+    if (a.length === 4) return `${a}-${b.padStart(2, '0')}-${c.padStart(2, '0')}`;
+  }
+  const d = new Date(s);
+  return !Number.isNaN(d.getTime()) ? getLocalDateISO(d) : getLocalDateISO();
+}
+
+function detectCSVDelimiter(text) {
+  const firstLine = (text.split(/\r?\n/).find(l => l.trim().length > 0) || '');
+  return (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ';' : ',';
+}
+
+function parseCSVRows(text) {
+  const delim = detectCSVDelimiter(text);
+  return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+    if (delim === ',') return parseCSVLine(line);
+    return line.split(delim).map(cell => cell.trim().replace(/^"(.*)"$/, '$1'));
+  });
+}
+
 $('importCsvBtn').addEventListener('click', () => {
   const file = $('csvFileInput').files[0];
-  if (!file) return showToast('Please select a CSV file first', 'warning');
-  const activeTech = getActiveTechnician(), targetMatch = (activeTech.match || activeTech.name).toLowerCase().trim();
+  if (!file) return showToast('Choose a CSV file first', 'warning');
+  const activeTech = getActiveTechnician();
   const reader = new FileReader();
   reader.onload = e => {
-    const lines = (e.target.result || '').replace(/^\uFEFF/, '').split(/\r\n|\n/);
-    if (lines.length < 2) return showToast('CSV appears empty', 'error');
+    const rows = parseCSVRows(e.target.result);
+    if (!rows.length) return showToast('CSV file is empty', 'error');
+    const firstCells = rows[0].map(c => c.toLowerCase());
+    const hasHeader = firstCells.includes('technician') || firstCells.includes('wip') || firstCells.includes('requested_hrs') || firstCells.includes('given_hrs');
+    const dataRows = hasHeader ? rows.slice(1) : rows;
+    let updated = 0, added = 0, skippedTech = 0;
 
-    let updatedCount = 0;
-    const seenCsvWips = new Set();
-    const normalizeCsvDate = raw => {
-      const s = String(raw || '').trim();
-      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
-      const dmy = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
-      return dmy ? `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}` : null;
-    };
-    const parseHourVal = str => {
-      if (!str) return null;
-      const val = parseFloat(String(str).replace(/\u00a0/g, ' ').toLowerCase().replace(/hrs?/g, '').trim().replace(',', '.'));
-      return isNaN(val) ? null : val;
-    };
-
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (!line) continue;
-      const semiCount = (line.match(/;(?=(?:(?:[^"]*"){2})*[^"]*$)/g) || []).length;
-      const commaCount = (line.match(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/g) || []).length;
-      const splitRegex = (semiCount > commaCount && semiCount >= 4) ? /;(?=(?:(?:[^"]*"){2})*[^"]*$)/ : /,(?=(?:(?:[^"]*"){2})*[^"]*$)/;
-      const parts = line.split(splitRegex).map(p => p.trim().replace(/^["']|["']$/g, ''));
-      if (parts.length < 2) continue;
-
-      const offset = parts[1]?.toLowerCase().includes(targetMatch) && !parts[0]?.toLowerCase().includes(targetMatch) ? 1 : 0;
-      const [techName = '', fileWip = '', fileDate = '', reqStr = '', givenStr = ''] = parts.slice(offset);
-      if (!techName.toLowerCase().includes(targetMatch)) continue;
-
-      const wipKey = String(fileWip).replace(/\s*hrs?\s*$/i, '').trim();
-      if (!/^\d+$/.test(wipKey)) continue;
-
-      const fileReq = parseHourVal(reqStr), fileGiven = parseHourVal(givenStr);
-      const matchedJob = appData.jobs.find(j => String(j.wip).trim() === wipKey);
-
-      if (matchedJob) {
-        if (!seenCsvWips.has(wipKey)) {
-          if (fileGiven !== null) matchedJob.givenHrs = fileGiven;
-          if (fileReq !== null) matchedJob.reqHrs = fileReq;
-          seenCsvWips.add(wipKey);
-        } else {
-          if (fileGiven !== null) matchedJob.givenHrs = Math.round(((matchedJob.givenHrs || 0) + fileGiven) * 100) / 100;
-          if (fileReq !== null) matchedJob.reqHrs = Math.round(((matchedJob.reqHrs || 0) + fileReq) * 100) / 100;
-        }
+    dataRows.forEach(cols => {
+      if (cols.length < 4) return;
+      const techCol = (cols[0] || '').trim().toLowerCase(), wip = (cols[1] || '').trim();
+      if (!wip) return;
+      if (techCol !== activeTech.match) { skippedTech++; return; }
+      const dateStr = normalizeCSVDate(cols[2] || ''), reqHrs = parseFloat(cols[3]) || 0;
+      const givenRaw = (cols[4] ?? '').trim(), givenHrs = givenRaw === '' ? null : (parseFloat(givenRaw) || 0);
+      const existing = appData.jobs.find(j => String(j.wip).trim() === wip);
+      if (existing) {
+        if (givenHrs !== null) existing.givenHrs = givenHrs;
+        if (reqHrs > 0 && (!existing.reqHrs || existing.reqHrs === 0)) existing.reqHrs = reqHrs;
+        if (cols[2]?.trim()) existing.date = dateStr;
+        updated++;
       } else {
-        appData.jobs.push({ id: generateId(), date: normalizeCsvDate(fileDate) || getLocalDateISO(), wip: wipKey, reg: 'UNKNOWN', billingType: 'retail', categories: {}, desc: 'Imported from CSV', reqHrs: fileReq ?? 0.0, givenHrs: fileGiven, comment: '' });
-        seenCsvWips.add(wipKey);
+        appData.jobs.push({ id: generateId(), date: dateStr, wip, reg: 'UNKNOWN', billingType: 'retail', desc: 'Imported via CSV', reqHrs, givenHrs, categories: {}, comment: '' });
+        added++;
       }
-      updatedCount++;
-    }
+    });
 
-    saveData(); selectedJobIds.clear(); refreshUI();
-    showToast(`CSV processed — ${updatedCount} row(s) updated/created`, 'success');
-    $('csvFileInput').value = '';
-  };
-  reader.readAsText(file);
-});
-
-$('importJsonBtn').addEventListener('click', () => {
-  const file = $('jsonFileInput').files[0];
-  if (!file) return showToast('Select a JSON backup file first', 'warning');
-  const reader = new FileReader();
-  reader.onload = async e => {
-    try {
-      const imported = JSON.parse(e.target.result);
-      if (!Array.isArray(imported?.jobs)) return showToast('Invalid JSON backup structure', 'error');
-      if (!await customConfirm('Restore backup?', 'This will replace your current database. Continue?')) return;
-
-      const cy = new Date().getFullYear();
-      const importedYears = Array.isArray(imported.years) ? imported.years.map(Number) : [cy];
-      appData = {
-        selectedTechId: imported.selectedTechId || appData.selectedTechId || TECHNICIANS[0].id,
-        years: Array.from(new Set([...importedYears, cy])).sort((a, b) => a - b),
-        defaultDailyTarget: imported.defaultDailyTarget || 8.0,
-        monthSettings: imported.monthSettings || {},
-        jobs: imported.jobs.map((j, idx) => ({ ...j, id: String(j.id || (Date.now() + idx)), billingType: normalizeBillingType(j) })),
-        lastBackupDate: imported.lastBackupDate || appData.lastBackupDate || null,
-        dismissedBackupDate: appData.dismissedBackupDate || null
-      };
-      saveData(); selectedJobIds.clear(); renderTechnicianOptions(); renderYearOptions(cy); updateBackupStatusDisplay(); refreshUI();
-      showToast('Database restored successfully', 'success');
-    } catch (err) { showToast('Error parsing JSON: ' + err.message, 'error'); }
-    $('jsonFileInput').value = '';
+    saveData(); refreshUI(); $('csvFileInput').value = '';
+    const msg = `CSV for ${activeTech.name}: ${updated} updated, ${added} added` + (skippedTech ? ` (${skippedTech} other tech row(s) skipped)` : '');
+    showToast(msg, (updated + added) > 0 ? 'success' : 'warning', 4500);
   };
   reader.readAsText(file);
 });
 
 function downloadFile(content, filename, mimeType) {
-  const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: filename });
-  a.click(); URL.revokeObjectURL(url);
+  const blob = new Blob([content], { type: mimeType }), url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
 }
 
+$('exportJsonBtn').addEventListener('click', performJsonBackup);
+
 $('exportCsvBtn').addEventListener('click', () => {
-  const tech = getActiveTechnician();
-  const rows = appData.jobs.map(j => [`"${tech.name.replace(/"/g, '""')}"`, j.wip, j.date, j.reqHrs, j.givenHrs ?? ''].join(','));
-  downloadFile(['Technician,WIP,Date,Requested_Hrs,Given_Hrs', ...rows].join('\n'), 'workshop_efficiency_log.csv', 'text/csv');
+  const techName = getActiveTechnician().name, headers = ['Technician', 'WIP', 'Date', 'Funding_Type', 'Requested_Hrs', 'Given_Hrs', 'Description', 'Comment'];
+  const rows = appData.jobs.map(j => [techName, j.wip, j.date, normalizeBillingType(j) === 'warranty' ? 'Warranty' : 'Retail', j.reqHrs, j.givenHrs ?? '', j.desc || '', j.comment || ''].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+  downloadFile([headers.join(','), ...rows].join('\n'), `workshop_jobs_${getLocalDateISO()}.csv`, 'text/csv');
   showToast('CSV exported', 'success');
 });
 
-$('exportJsonBtn').addEventListener('click', () => performJsonBackup());
-
-// ========== KEYBOARD SHORTCUTS & INIT ==========
-document.addEventListener('keydown', e => {
-  if (e.target.matches('input, textarea, select')) { if (e.key === 'Escape') e.target.blur(); return; }
-  if (e.key === 'Escape') {
-    const openModal = ['promptModal', 'confirmModal', 'historyModal', 'settingsModal', 'csvInfoSplash', 'wipChartInfoSplash', 'billingChartInfoSplash', 'jsonInfoSplash', 'addYearSplash'].map(id => $(id)).find(el => el && !el.classList.contains('hidden'));
-    if (openModal) { openModal.classList.add('hidden'); if (openModal.id === 'addYearSplash') pendingNextYear = null; }
-  } else if (e.key === '/') { e.preventDefault(); switchView('tracker'); $('searchInput').focus(); }
-  else if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); switchView('tracker'); $('wipInput').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+$('importJsonBtn').addEventListener('click', async () => {
+  const file = $('jsonFileInput').files[0];
+  if (!file) return showToast('Select a JSON backup file first', 'warning');
+  if (!await customConfirm('Restore backup?', 'This will replace current jobs and settings with the selected JSON backup.')) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed || !Array.isArray(parsed.jobs)) return showToast('Invalid backup file structure', 'error');
+      appData = { ...appData, ...parsed, years: Array.isArray(parsed.years) && parsed.years.length ? parsed.years.map(Number) : [new Date().getFullYear()], monthSettings: parsed.monthSettings || {}, jobs: parsed.jobs };
+      saveData(); renderTechnicianOptions(); renderYearOptions(getHighestYear()); updateBackupStatusDisplay(); checkTuesdayFridayBackupReminder(); refreshUI();
+      $('jsonFileInput').value = ''; showToast('JSON backup restored successfully', 'success');
+    } catch (err) { showToast('Could not parse JSON file', 'error'); }
+  };
+  reader.readAsText(file);
 });
 
-$('regInput').addEventListener('blur', () => { $('regInput').value = $('regInput').value.trim().toUpperCase(); });
-
+// ========== INITIALIZATION ==========
 (function init() {
-  applyTheme(currentThemeId, false); applyBgTexture(bgTextureEnabled);
-  const today = new Date(), currentYear = today.getFullYear();
+  applyTheme(currentThemeId, false);
+  applyBgTexture(bgTextureEnabled);
   $('monthSelect').innerHTML = MONTHS.map((name, idx) => `<option value="${idx}">${name}</option>`).join('');
-  ensureYearInAppData(currentYear);
-  renderTechnicianOptions(); renderYearOptions(currentYear);
-  $('monthSelect').value = String(today.getMonth()); $('jobDate').value = getLocalDateISO(today);
-  setBillingType('retail'); renderCategorySelectorForm(); updateBackupStatusDisplay(); checkTuesdayFridayBackupReminder(); refreshUI();
+  const now = new Date();
+  ensureYearInAppData(now.getFullYear());
+  renderTechnicianOptions();
+  renderYearOptions(now.getFullYear());
+  $('monthSelect').value = String(now.getMonth());
+  $('jobDate').value = getLocalDateISO(now);
+  setBillingType('retail');
+  renderCategorySelectorForm({});
+  updateBackupStatusDisplay();
+  checkTuesdayFridayBackupReminder();
+  refreshUI();
 })();
