@@ -368,7 +368,7 @@ body[data-theme="ish"] .kpi-delta { background: rgba(14, 13, 18, 0.72); border-c
 
 /* Hours vs Target Section: Cropped Gothic Arch Image + Subtle Dark Scrim */
 .ish-arch-bg-img,
-.ish-arch-filigree { display: none; }
+.ish-arch-filigree { display: none !important; }
 
 body[data-theme="ish"] .chart-panel {
   position: relative;
@@ -402,7 +402,7 @@ body[data-theme="ish"] .chart-panel::after {
 }
 
 body[data-theme="ish"] .chart-panel .ish-arch-bg-img {
-  display: block;
+  display: block !important;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -415,7 +415,7 @@ body[data-theme="ish"] .chart-panel .ish-arch-bg-img {
 
 body[data-theme="ish"].no-bg-texture .chart-panel .ish-arch-bg-img,
 body[data-theme="ish"].no-bg-texture .chart-panel::before {
-  display: none;
+  display: none !important;
 }
 
 body[data-theme="ish"] .chart-panel > :not(.ish-arch-bg-img) {
