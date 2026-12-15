@@ -817,6 +817,11 @@ function resetForm() {
 }
 
 $('cancelEditBtn').addEventListener('click', resetForm);
+// Registration box: force capitals as you type (keeps the cursor where it was)
+$('regInput').addEventListener('input', e => {
+  const el = e.target, start = el.selectionStart, end = el.selectionEnd, up = el.value.toUpperCase();
+  if (el.value !== up) { el.value = up; try { el.setSelectionRange(start, end); } catch (_) {} }
+});
 
 $('saveSettingsBtn').addEventListener('click', () => {
   const { year, month: m } = getSelectedPeriod();
@@ -869,18 +874,31 @@ function parseCSVLine(line) {
   return result;
 }
 
+// Returns a YYYY-MM-DD string, or null when the date can't be understood.
+// It NEVER falls back to today's date, so a bad cell can't silently re-date a job.
 function normalizeCSVDate(rawDate) {
-  if (!rawDate) return getLocalDateISO();
-  const s = rawDate.trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-  const parts = s.split(/[\/\-]/);
-  if (parts.length === 3) {
-    let [a, b, c] = parts.map(p => p.trim());
-    if (c.length === 4) { const day = a.padStart(2, '0'), month = b.padStart(2, '0'); if (!Number.isNaN(new Date(`${c}-${month}-${day}T00:00:00`).getTime())) return `${c}-${month}-${day}`; }
-    if (a.length === 4) return `${a}-${b.padStart(2, '0')}-${c.padStart(2, '0')}`;
+  let s = String(rawDate ?? '').replace(/^\uFEFF/, '').replace(/^"|"$/g, '').trim();
+  if (!s) return null;
+  const iso = (y, m, d) => {
+    y = Number(y); m = Number(m); d = Number(d);
+    if (y < 100) y += 2000;
+    const t = new Date(y, m - 1, d);
+    if (t.getFullYear() !== y || t.getMonth() !== m - 1 || t.getDate() !== d) return null;
+    return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  };
+  s = s.replace(/[T\s]+\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\s*(am|pm)?Z?$/i, '').trim(); // drop any time part
+  let m;
+  if ((m = s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/))) return iso(m[1], m[2], m[3]);          // 2026-12-08
+  if ((m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})$/))) return iso(m[3], m[2], m[1]);   // UK: 08/12/2026
+  if (/^\d{5}(\.\d+)?$/.test(s)) {                                                                       // Excel serial number
+    const t = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000);
+    return iso(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
   }
-  const d = new Date(s);
-  return !Number.isNaN(d.getTime()) ? getLocalDateISO(d) : getLocalDateISO();
+  if (/[a-z]/i.test(s)) {                                                                                  // 8 Dec 2026 / 8th December 2026
+    const d = new Date(s.replace(/(\d)(st|nd|rd|th)\b/i, '$1'));
+    if (!Number.isNaN(d.getTime())) return iso(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+  return null;
 }
 
 function detectCSVDelimiter(text) {
@@ -902,12 +920,12 @@ $('importCsvBtn').addEventListener('click', () => {
   const activeTech = getActiveTechnician();
   const reader = new FileReader();
   reader.onload = e => {
-    const rows = parseCSVRows(e.target.result);
+    const rows = parseCSVRows(String(e.target.result).replace(/^\uFEFF/, ''));
     if (!rows.length) return showToast('CSV file is empty', 'error');
     const firstCells = rows[0].map(c => c.toLowerCase());
     const hasHeader = firstCells.includes('technician') || firstCells.includes('wip') || firstCells.includes('requested_hrs') || firstCells.includes('given_hrs');
     const dataRows = hasHeader ? rows.slice(1) : rows;
-    let updated = 0, added = 0, skippedTech = 0;
+    let updated = 0, added = 0, skippedTech = 0, badDates = 0;
 
     dataRows.forEach(cols => {
       if (cols.length < 4) return;
@@ -920,16 +938,17 @@ $('importCsvBtn').addEventListener('click', () => {
       if (existing) {
         if (givenHrs !== null) existing.givenHrs = givenHrs;
         if (reqHrs > 0 && (!existing.reqHrs || existing.reqHrs === 0)) existing.reqHrs = reqHrs;
-        if (cols[2]?.trim()) existing.date = dateStr;
+        // Existing jobs keep the date they were logged with - the CSV only fills in hours.
         updated++;
       } else {
-        appData.jobs.push({ id: generateId(), date: dateStr, wip, reg: 'UNKNOWN', billingType: 'retail', desc: 'Imported via CSV', reqHrs, givenHrs, categories: {}, comment: '' });
+        if (!dateStr) badDates++;
+        appData.jobs.push({ id: generateId(), date: dateStr || getLocalDateISO(), wip, reg: 'UNKNOWN', billingType: 'retail', desc: 'Imported via CSV', reqHrs, givenHrs, categories: {}, comment: '' });
         added++;
       }
     });
 
     saveData(); refreshUI(); $('csvFileInput').value = '';
-    const msg = `CSV for ${activeTech.name}: ${updated} updated, ${added} added` + (skippedTech ? ` (${skippedTech} other tech row(s) skipped)` : '');
+    const msg = `CSV for ${activeTech.name}: ${updated} updated, ${added} added` + (skippedTech ? ` (${skippedTech} other tech row(s) skipped)` : '') + (badDates ? ` - ${badDates} new row(s) had an unreadable date and were set to today` : '');
     showToast(msg, (updated + added) > 0 ? 'success' : 'warning', 4500);
   };
   reader.readAsText(file);

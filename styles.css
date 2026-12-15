@@ -242,6 +242,8 @@ body.no-bg-texture::before { opacity: 0; }
 body[data-theme="original"] .top-bar { border-bottom: 1.5px solid rgba(0, 224, 198, 0.45); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(0, 224, 198, 0.45); }
 body[data-theme="ish"] .top-bar { border-bottom: 2px solid #8a7552; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85), inset 0 -1px 0 rgba(216, 194, 150, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
 .header-inner { max-width: 640px; margin: 0 auto; }
+@media (min-width: 700px) { .header-inner { max-width: 760px; } }
+@media (min-width: 960px) { .header-inner { max-width: 1240px; padding: 0 12px; } }
 .header-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .header-title h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 body[data-theme="ish"] .header-title h1 { font-family: "Cinzel", Georgia, serif; font-size: 1.18rem; font-weight: 700; letter-spacing: 0.03em; color: #efe5cf; text-shadow: 0 2px 3px #000, 0 0 12px rgba(0, 0, 0, 0.9); }
@@ -260,6 +262,24 @@ body[data-theme="ish"] .cog-btn { border-radius: 5px; border: 2px solid #96815b;
 
 /* Layout & Cards */
 .container { padding: 14px 12px; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+/* Wider layout for tablets / desktops (screen only - print rules below still win) */
+@media screen and (min-width: 700px) { .container { max-width: 760px; } }
+@media screen and (min-width: 960px) {
+  .container { max-width: 1240px; }
+  #trackerView:not(.hidden) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  #trackerView > #telemetryCard { grid-column: 1; grid-row: 1; }
+  #trackerView > #jobFormCard { grid-column: 1; grid-row: 2; }
+  #trackerView > #jobLogCard { grid-column: 2; grid-row: 1 / span 2; }
+  #reportView:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  #reportView > .print-sheet-header, #reportView > .report-toolbar { grid-column: 1 / -1; }
+}
+
+/* Registration box: always capitals */
+#regInput { text-transform: uppercase; }
+#regInput::placeholder { text-transform: uppercase; }
 body[data-theme="ish"] .container { gap: 16px; }
 .card { background: var(--card); backdrop-filter: blur(5px); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-card); position: relative; overflow: hidden; }
 .card::after { content: ''; position: absolute; top: 0; left: 6%; right: 6%; height: 1px; background: var(--metallic-sheen); opacity: 0.72; pointer-events: none; }
