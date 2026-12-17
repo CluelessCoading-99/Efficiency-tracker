@@ -61,7 +61,7 @@ body[data-theme="original"] {
 
 /* 2. Ish Theme (stone-texture.jpg + Gothic filigree, SVG angled end-caps & unified brass/stone frames) */
 body[data-theme="ish"] {
-  --ish-stone-img: url("./stone-texture.jpg");
+  --ish-stone-img: url("./images/stone-texture.jpg");
 
   /* Crisp non-stretching Gothic scroll filigree on left & right ends */
   --ish-btn-filigree:
