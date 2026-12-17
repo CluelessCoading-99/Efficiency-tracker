@@ -610,6 +610,28 @@ function renderJobList(monthJobs, selectedYear, selectedMonth) {
   });
 
   currentRenderedJobs = filtered;
+
+  // Today's hours pill (only when the "Today" filter is active and not searching)
+  // The pill lives in the spare cell of the checklist grid on the Log New Job form
+  let pill = $('todayHoursPill');
+  const pillHost = $('categoryCheckboxesContainer');
+  if (!pill) { pill = document.createElement('div'); pill.id = 'todayHoursPill'; pill.className = 'today-hours-pill tabular hidden'; }
+  if (pill.parentNode !== pillHost) pillHost.appendChild(pill);   // re-attach if the checklist grid was rebuilt
+  if (pill) {
+    const showPill = filter === 'today' && !isSearching;
+    pill.classList.toggle('hidden', !showPill);
+    if (showPill) {
+      const now = new Date(), cfg = getMonthConfig(now.getFullYear(), now.getMonth());
+      const dayTarget = parseFloat(cfg.dailyTarget) || 8.0;
+      const dayReq = filtered.reduce((t, j) => t + (parseFloat(j.reqHrs) || 0), 0);
+      const dayGiven = filtered.reduce((t, j) => t + (parseFloat(j.givenHrs) || 0), 0);
+      const pct = Math.max(0, Math.min(100, dayTarget > 0 ? (dayReq / dayTarget) * 100 : 0));
+      pill.style.setProperty('--pct', pct.toFixed(1) + '%');
+      pill.classList.toggle('is-full', dayReq >= dayTarget && dayTarget > 0);
+      pill.innerHTML = `<span class="thp-label">Today</span><span class="thp-main">${dayReq.toFixed(1)} / ${dayTarget.toFixed(1)}h</span><span class="thp-sub">${dayGiven.toFixed(1)}h given</span>`;
+      pill.title = `Requested ${dayReq.toFixed(2)}h of ${dayTarget.toFixed(1)}h daily target · Given ${dayGiven.toFixed(2)}h`;
+    }
+  }
   $('searchScopeNote').classList.toggle('hidden', !isSearching);
   if (isSearching) $('searchScopeText').textContent = `Showing ${filtered.length} match(es) across all logged entries`;
 
