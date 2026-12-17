@@ -1299,39 +1299,24 @@ body[data-theme="original"] .kpi-box.emerald-border { border-color: rgba(148, 16
 body[data-theme="original"] .kpi-label { color: #cbd5e1; }
 body[data-theme="original"] .job-item { border-color: rgba(148, 163, 184, 0.30); }
 
+/* Today's hours pill: sits in the spare cell of the checklist grid, shown only on the "Today" filter */
+.today-hours-pill { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; min-height: 36px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; background: var(--secondary-btn-bg); border: 1px solid var(--border-cyan); color: var(--text); --pct: 0%; }
+.today-hours-pill::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--pct); background: rgba(34, 211, 238, 0.24); transition: width 0.4s ease; pointer-events: none; }
+.today-hours-pill > span { position: relative; z-index: 1; }
+.thp-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+.thp-main { color: var(--cyan); font-size: 0.92rem; }
+.thp-sub { font-weight: 600; font-size: 0.74rem; color: var(--text-secondary); padding-left: 8px; border-left: 1px solid var(--border); }
+.today-hours-pill.is-full { border-color: var(--emerald-bright); }
+body[data-theme="original"] .today-hours-pill { background: var(--charcoal); border: 1px solid rgba(0, 0, 0, 0.50); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 rgba(255,255,255,.30), 0 3px 9px rgba(0,0,0,.40); }
+body[data-theme="original"] .today-hours-pill::before { background: linear-gradient(180deg, rgba(95,223,208,.55), rgba(31,179,164,.45)); }
+body[data-theme="original"] .thp-main { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+body[data-theme="ish"] .today-hours-pill { border: 1.5px solid #c4ad80; }
+@media print { .today-hours-pill { display: none !important; } }
+
 @media print {
   @page { margin: 12mm; }
   body { background: #fff !important; color: #111 !important; padding: 0 !important; font-size: 10.5pt; }
   body::before, body::after, .ish-arch-bg-img, .ish-arch-filigree, .ish-track-cap, .top-bar, .view-tabs, .backup-banner, #telemetryCard, #reportView, #jobFormCard, .search-box, .search-scope-note, .batch-bar, .job-actions, .job-checkbox, .cog-btn, .period-nav-btn, .today-btn, #toastContainer, .modal-backdrop, .list-controls, .list-header, .year-add-inside-btn, .form-actions, .report-toolbar, .info-btn { display: none !important; }
   .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
   #jobLogCard { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-  #jobLogCard::after { display: none !important; }
-  .print-sheet-header { display: block !important; border-bottom: 2px solid #222; padding-bottom: 10px; margin-bottom: 14px; }
-  .print-sheet-title { font-size: 16pt; font-weight: 800; color: #111; margin-bottom: 3px; }
-  .print-sheet-meta { font-size: 9.5pt; color: #444; margin-bottom: 8px; }
-  .print-sheet-totals { display: flex; gap: 18px; flex-wrap: wrap; background: #f3f4f6 !important; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 10pt; color: #111; }
-  body.print-selected-only .job-item:not(.is-selected-for-print) { display: none !important; }
-  .job-item { background: #fff !important; border: 1px solid #cbd5e1 !important; border-left-width: 5px !important; border-radius: 8px !important; padding: 10px 12px !important; break-inside: avoid; box-shadow: none !important; }
-  .job-item.pending, .job-item.flag-amber { border-left-color: #d97706 !important; }
-  .job-item.flag-green { border-left-color: #059669 !important; }
-  .job-item.flag-red { border-left-color: #dc2626 !important; }
-  .job-item.flag-blue, .job-item.flag-blue-soft { border-left-color: #2563eb !important; }
-  strong, .job-desc, .job-title-group, .reg-link, .job-metrics, .job-metrics span, .billing-card-btn, .wip-warranty-tag { color: #111 !important; text-decoration: none !important; border-bottom: none !important; }
-  .billing-card-btn, .tag, .flag-badge { background: #f1f5f9 !important; color: #1e293b !important; border: 1px solid #94a3b8 !important; }
-  .wip-pill { background: #e2e8f0 !important; color: #0f172a !important; border: 1px solid #64748b !important; }
-  .speech-bubble { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; font-weight: 500; }
-  .speech-bubble::before { display: none !important; }
-  body.print-include-history .print-vehicle-history { display: block !important; margin-top: 10px; padding-top: 9px; border-top: 1px dashed #94a3b8; }
-  .print-vh-title { font-size: 8.8pt; font-weight: 800; color: #111; margin-bottom: 5px; }
-  .print-vh-table { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
-  .print-vh-table th, .print-vh-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; color: #111; vertical-align: top; }
-  .print-vh-table th { background: #f1f5f9 !important; font-weight: 700; }
-  .print-vh-empty { font-size: 8.5pt; color: #475569; font-style: italic; }
-  body.print-report-mode #jobLogCard { display: none !important; }
-  body.print-report-mode #reportView { display: flex !important; flex-direction: column !important; }
-  body.print-report-mode #reportView .card { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
-  body.print-report-mode #reportView .card::after { display: none !important; }
-  body.print-report-mode #reportView h2, body.print-report-mode #reportView .pie-center-num, body.print-report-mode #reportView .legend-name, body.print-report-mode #reportView .legend-count, body.print-report-mode #reportView .report-table td, body.print-report-mode #reportView .report-table tfoot td { color: #111 !important; }
-  body.print-report-mode #reportView .hint, body.print-report-mode #reportView .legend-rule, body.print-report-mode #reportView .pie-center-lbl { color: #475569 !important; }
-  body.print-report-mode #reportView .legend-card, body.print-report-mode #reportView .report-table-wrap, body.print-report-mode #reportView .report-table th, body.print-report-mode #reportView .report-table tfoot td { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #111 !important; }
-}
+  #jo
